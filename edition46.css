@@ -289,9 +289,9 @@ dialog#consult.bay46 .ask-heading h2{font:600 32px/1.3 var(--mincho);margin:0}
  .bay46 .letter-layer,.frame46 img,.tab46 a:after{transition:none}
 }
 /* 讓照片保留完整邊界，線條和剪影從照片向紙邊延伸。 */
-body .world-ink .ink-cover .vista-window,body .world-ink .ink-spot .ink-spot-photo{clip-path:none!important;mask:none!important;border-radius:0;overflow:hidden}
+body .world-ink .ink-cover .vista-window{clip-path:none!important;mask:none!important;border-radius:0;overflow:hidden}
 .world-ink .ink-cover .vista-window{inset:4% 1.5% 2%}
-.world-ink .ink-photo-mount::before,.world-ink .ink-photo-mount::after,.world-ink .ink-spot-mount::before,.world-ink .ink-spot-mount::after,.world-ink .ink-cover-sketch:before{display:none}
+.world-ink .ink-photo-mount::before,.world-ink .ink-photo-mount::after,.world-ink .ink-cover-sketch:before{display:none}
 .world-ink .ink-cover .horizon{opacity:.42}
 .world-ink .ink-photo-mount .margin-art:not(.horizon){scale:1.042;opacity:.78}
 .world-ink .ink-cover .ink-cover-sketch{color:var(--ink-type);width:clamp(85px,16%,140px);inset:auto auto -7% -8%;filter:none;--ink-sketch-angle:0deg}

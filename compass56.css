@@ -1,0 +1,236 @@
+/* 世界之門 ‧ 進入旅誌前可先在圖上決定走法 */
+.bar-map56{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:500 15px/1.3 var(--label-face);letter-spacing:.06em;color:inherit;min-height:44px}
+.bar-map56 .ic{width:21px;height:21px;stroke:currentColor;stroke-width:1.45;fill:none}
+.bar-map56:is(:hover,:focus-visible){color:#ad4823}
+.bar-map56:is(:hover,:focus-visible) svg{transform:rotate(-9deg)}
+.bar-map56 svg{transition:transform .3s}
+.locator56{position:relative;display:block;isolation:isolate;width:100%;aspect-ratio:460/400;container-type:inline-size;color:#fffbeb;--copper56:#ffd285}
+.locator56>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.graticule56{opacity:.29}
+.terrain56{stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round;stroke:var(--copper56)}
+.terrain56 .land56{fill:#183f39;fill-opacity:.88;stroke:#efd7a2;stroke-width:1.3}
+.terrain56 .river56{stroke:#a5e6dd;stroke-width:4.5}
+.local56 .terrain56{mask-image:radial-gradient(ellipse 37% 39%,#000 65%,transparent 99%)}
+.local56 .land56{fill-opacity:.67}
+.chart-ski .land56,.chart-diving .land56{fill:#254e65}
+.chart-turkey .land56,.chart-egypt .land56{fill:#79472e}
+.chart-korea .land56{fill:#205366}
+.trail56{stroke:#ffce7a;stroke-width:2;stroke-linecap:round;stroke-dasharray:2 6;stroke-linejoin:round}
+.leader56{stroke:#fff5d7;stroke-width:1.15;opacity:.7}
+.locator56 a{display:contents;color:inherit;cursor:pointer}
+.locator56 a i,.locator56 a span{position:absolute;translate:-50% -50%}
+.locator56 a span{left:var(--lx);top:var(--ly);font:600 clamp(15px,4.65cqw,24px)/1.28 var(--mincho);text-align:center;display:grid;align-content:center;justify-items:center;gap:.19em;letter-spacing:.055em;min-width:45px;min-height:44px;white-space:nowrap;padding-inline:.2em;transition:color .23s,transform .35s}
+.locator56 a small{font:italic 500 max(12px,.8em)/1 Georgia,serif;color:var(--copper56);letter-spacing:.02em}
+.locator56 a i{left:var(--ax);top:var(--ay);width:clamp(8px,2.4cqw,12px);aspect-ratio:1;border:1.8px solid #fffbdb;border-radius:50%;background:#be532f;box-shadow:0 0 0 2px #17282978;transition:scale .28s}
+.locator56 a i:after{content:"";position:absolute;inset:-6px}
+.locator56 a:is(:hover,:focus-visible) i{background:#ffc24d;scale:1.46;z-index:2}
+.locator56 a:is(:hover,:focus-visible) span{color:var(--copper56);transform:translateY(-3px)}
+:is(.locator56,.islands52) a:focus-visible span{outline:2px solid currentColor;outline-offset:1px}
+#map52{--mapbg:#153635;isolation:isolate;background:var(--mapbg);color:#fffae6;padding:clamp(18px,4.5vw,32px);max-width:96vw;width:min(94vw,574px,87dvh);max-height:92dvh;overflow:auto;overscroll-behavior:contain}
+#map52:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 70% 60% at 95% 15%,#ffffff14,transparent),repeating-radial-gradient(ellipse 90% 29% at 3% 103%,#e6c88517 0 1px,transparent 1px 12px);mask-image:linear-gradient(155deg,transparent 54%,#000)}
+#map52[data-chart=japan],#map52[data-chart=vietnam]{--mapbg:#532a22}
+#map52[data-chart=korea],#map52[data-chart=ski]{--mapbg:#122f42}
+#map52[data-chart=egypt],#map52[data-chart=turkey]{--mapbg:#402925}
+#map52[data-chart=diving]{--mapbg:#093947}
+#map52 .map-name56{display:block;color:#efd197;font:italic 18px Georgia;letter-spacing:.045em}
+#map52 h2{margin:5px 35px 0 0;font-size:clamp(22px,5vw,29px);letter-spacing:.08em}
+#map52 .dismiss{top:12px;right:12px;min-width:44px;min-height:44px}
+#map52 .map-note56{border-top:1px solid #ffd99955;padding:15px 0 0;text-align:center;font:500 14px var(--label-face);letter-spacing:.11em}
+#map52 .islands52 a span{text-shadow:none}
+#map52[open] .sheet-map56{animation:fold56 .44s cubic-bezier(.24,.77,.33,1)}
+@keyframes fold56{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media(min-width:1024px){
+ .home #atlas .arrival-art:not([data-opening=japan]){--px:50%;--size:min(82svh,44vw)}
+ .home #atlas .arrival-art:not([data-opening=japan]) .arrival-copy{margin-left:5%;width:30%;padding:28svh 0 10svh}
+ .home #atlas .arrival-art:not([data-opening=japan]) .arrival-copy h2{font-size:min(3.35vw,6.7svh);letter-spacing:.035em;text-wrap:balance}
+ .home #atlas .arrival-note{font-size:clamp(15px,1.08vw,19px);text-wrap:pretty}
+ .home #atlas .arrival-art:not([data-opening=japan]) .arrival-view:before{background:linear-gradient(90deg,#0c171db0,transparent 45%),linear-gradient(270deg,#0e171ee0,transparent 49%),linear-gradient(0deg,#0a151ab0,transparent 60%)}
+ .home #atlas .arrival-art:not([data-opening=japan]) .city-type{top:11%;height:35%;opacity:.3}
+ .home #atlas .arrival-art:not([data-opening=japan]) .japan-quick52{right:2%;bottom:12%;width:min(32vw,58svh)}
+ .japan-quick52 .locator56 a span{text-shadow:0 1px 3px #091a18,0 1px 11px #0e2019}
+ .japan-quick52 .locator56:before{content:"";position:absolute;inset:-8% -3%;background:radial-gradient(ellipse closest-side,#09191485,transparent);z-index:-1}
+}
+@media(max-width:1023px){
+ .home #atlas .arrival-copy .walk-on{margin-top:5px;gap:0;padding:10px 0;min-height:44px}
+ .home #atlas .arrival-copy .walk-on .ic{display:none}
+ .home #atlas .arrival-copy .opens52{min-height:44px;font-size:15px}
+ .bar-map56{min-width:36px}
+ .bar-map56 span{display:none}
+ .guide-bar .guide-bar-inner nav{gap:clamp(7px,2.4vw,19px)}
+}
+@media(max-width:550px){
+ .guide-bar .guide-bar-inner{width:94%;column-gap:5px}
+ .guide-bar .guide-bar-inner nav{gap:7px;white-space:nowrap}
+ .guide-bar .guide-country{padding:0 4px;gap:3px}
+ .guide-bar .bar-map56{min-width:31px}
+ .guide-bar:has([href="#plan-korea"]) .guide-home img{width:50px}
+ .guide-bar nav [data-busan-open],.guide-bar nav a{font-size:13px!important}
+ .home #atlas .arrival-copy .opens52{margin-right:16px}
+ #map52 .map-name56,#map52 h2{margin-left:5px}
+}
+@media(max-width:369px){
+ .guide-bar .guide-bar-inner nav{gap:6px}
+ .guide-bar:has([href="#plan-korea"]) .guide-home{display:none}
+ body .guide-bar:has([href="#plan-korea"]) .guide-bar-inner{display:flex;justify-content:space-between}
+ .guide-bar .guide-country{font-size:13px}
+ .home #atlas .arrival-copy .walk-on,.home #atlas .arrival-copy .opens52{font-size:14px}
+ .home #atlas .arrival-copy .opens52{margin-right:11px}
+}
+@media(max-height:480px) and (orientation:landscape){#map52{width:min(88vw,455px)}}
+@media(prefers-reduced-motion:reduce){#map52[open] .sheet-map56,.locator56 *,.bar-map56 svg{transition:none;animation:none}}
+
+/* 一張由泉水轉到南岸的跨頁。 */
+.guide-bali .world-ink{--ink-paper:#f6efdc;--ink-type:#203f32;--ink-mark:#974628;background:var(--ink-paper)}
+.guide-bali .isle56{isolation:isolate;overflow:clip;position:relative;display:block;background:#0b392f;color:#fffbeb;padding:0;min-height:0}
+.isle56:before,.isle56:after{position:absolute;content:"";z-index:-1;pointer-events:none}
+.isle56:before{inset:0;background:radial-gradient(ellipse at 68% 92%,#76904388,transparent 64%),url(media/washi.svg);opacity:.62;mix-blend-mode:screen}
+.isle56:after{inset:0;background:url(media/folio47/batik.svg) 0 0/208px;opacity:.32;filter:brightness(2.3);mask-image:linear-gradient(119deg,#000,transparent 23%,transparent 57%,#000)}
+.isle-inner56{width:var(--measure52);margin:auto;display:grid;grid-template-columns:37% 60%;align-items:center;justify-content:space-between;padding:clamp(65px,5.9vw,113px) 0 clamp(38px,3.8vw,80px)}
+.isle56 .guide-deck{position:relative;z-index:1;padding:0;text-align:left;width:auto;color:inherit}
+.isle56 .isle-line56{display:flex;align-items:center;gap:17px;font:500 clamp(15px,1.18vw,19px) var(--label-face);letter-spacing:.17em;color:#f7ce87}
+.isle-line56 span{display:inline-block;width:43px;height:1px;background:currentColor}
+.isle56 .guide-deck h2{margin:.37em 0 .4em;font:600 clamp(35px,4.18vw,76px)/1.36 var(--mincho);color:#fff5d9;letter-spacing:.054em;white-space:nowrap}
+.isle56 .guide-deck p:not(.isle-line56){font:400 clamp(15px,1.15vw,20px)/2 var(--tc);max-width:21em;letter-spacing:.055em;color:#fffcf2}
+.isle-links56{display:flex;gap:clamp(18px,2.15vw,44px);align-items:center;margin-top:1.6em}
+.isle-links56 :is(a,button){display:inline-flex;align-items:center;gap:.7em;white-space:nowrap;min-height:46px;border-bottom:1px solid #efc37caa;color:#ffdd96;font:500 clamp(15px,1.16vw,19px)/1.5 var(--label-face);letter-spacing:.05em}
+.isle-links56 .ic,.entry56 .ic{height:24px;width:24px;transition:translate .32s}
+.isle-links56 button .ic{width:20px}
+.isle-links56 :is(a,button):hover .ic,.entry56:hover .ic{translate:4px 0}
+.isle56 .guide-cover.isle-view56{position:relative;aspect-ratio:1.49;display:block;isolation:isolate;overflow:visible;margin:0;padding:0;min-height:0;width:100%;background:none}
+.isle56 .isle-view56>*{position:absolute;display:block;pointer-events:none}
+.isle56 .isle-view56 .isle-photo56{inset:3% 0 3% -1%;z-index:1;mask:url(media/print48/washi.webp) 50% / 100% 100% no-repeat;clip-path:ellipse(65.5% 64% at 56% 53%)}
+.isle56 .isle-photo56 img{width:100%;height:100%;object-fit:cover;object-position:50% 56%}
+.isle56 .isle-view56 .isle-name56{left:0;top:-2%;font:400 clamp(75px,8vw,172px)/1 Script47,cursive;color:#f8d797;z-index:3;rotate:-11deg}
+.isle56 .isle-view56 .disc56{width:47%;aspect-ratio:1;left:10%;top:-4%;background:repeating-linear-gradient(180deg,#f0ac4c 0px 2px,transparent 2px 4px);border-radius:50%;z-index:0}
+.isle56 .isle-view56 .palm56{top:-28%;right:-23%;width:60%;aspect-ratio:1.38;background:url(media/atlas56/palm.svg) 0 0/contain no-repeat;transform:scaleX(-1) rotate(16deg);z-index:3;transform-origin:50% 43%}
+.isle56 .isle-view56 .petal56{bottom:4%;left:4%;width:14%;aspect-ratio:1;background:url(media/atlas56/flower.svg) center/contain no-repeat;filter:drop-shadow(3px 6px 5px #15221970);z-index:4}
+.isle56 .isle-view56 .petal56:after{content:"";position:absolute;inset:55% -42% -15% 75%;background:inherit;rotate:36deg}
+.isle56 .isle-view56 .isle-stroke56{z-index:2;inset:auto 15% -10% -38%;height:36%;background:url(media/atlas56/subak.svg) center/contain no-repeat;mask-image:linear-gradient(90deg,transparent,#000 31% 78%,transparent)}
+.isle56 .isle-view56 figcaption{inset:auto 4% -2% auto;font:500 14px var(--label-face);color:#f8edcc;letter-spacing:.09em}
+.isle-view56 figcaption span{font:italic 18px Georgia;letter-spacing:.045em;margin-right:9px}
+.isle-south56{isolation:isolate;position:relative;overflow:clip;scroll-margin-top:var(--bar52);padding:clamp(52px,5vw,100px) 0;background:linear-gradient(176deg,#f5ecd3 35%,#d8e4d9 85%)}
+.isle-south56:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(ellipse 98% 57% at 6% 20%,transparent 0 19px,#5777482a 19px 20px);mask-image:linear-gradient(145deg,#000,transparent 37%)}
+.isle-south56:after{content:"";position:absolute;inset:auto 0 0;height:46%;z-index:-1;background:url(media/folio47/bay.svg) bottom/100% 100% no-repeat;opacity:.33;mask-image:linear-gradient(0deg,#000,transparent)}
+.isle-south56 h3{position:absolute;left:50%;translate:-50% 0;writing-mode:vertical-rl;font:500 clamp(29px,2.9vw,48px)/1.25 var(--mincho);letter-spacing:.14em;padding:.66em 0;border-block:0;border-inline:1px solid #8d6f456b;color:#154537;outline:none}
+.isle-plates56{width:var(--measure52);margin:auto;display:grid;grid-template-columns:43% 43%;justify-content:space-between}
+.entry56{margin:0;position:relative;isolation:isolate}
+.entry56:nth-child(2){margin-top:14%}
+.entry56 .ink-spot-photo{display:block;position:relative;aspect-ratio:1.55;overflow:hidden;clip-path:ellipse(89% 88% at 27% 76%)}
+.entry56:nth-child(2) .ink-spot-photo{clip-path:ellipse(87% 88% at 73% 23%)}
+.entry56 .ink-spot-photo img{width:100%;height:100%;object-fit:cover;transition:scale .8s cubic-bezier(.2,.7,.4,1)}
+.entry56:hover .ink-spot-photo img{scale:1.045}
+.entry56:first-child:before{content:"";position:absolute;z-index:-1;top:-4%;right:-3%;width:47%;height:40%;background:url(media/folio47/batik.svg) right top/118px;opacity:.66}
+.entry56:first-child:after{content:"";position:absolute;z-index:2;top:13%;right:-5%;width:21%;aspect-ratio:.72;background:url(media/atlas56/meru.svg) bottom/contain no-repeat;pointer-events:none}
+.entry56:nth-child(2):after{content:"";position:absolute;z-index:-1;inset:0 0 0 -11%;background:url(media/atlas56/subak.svg) left 42%/80% auto no-repeat}
+.entry56 figcaption{padding:20px 1% 0 0}
+.entry56 figcaption p:first-child{color:#8e411d;font:500 15px var(--label-face);letter-spacing:.09em}
+.entry56 figcaption i{font:italic 23px Georgia;letter-spacing:.03em;margin-right:11px}
+.entry56 h4{font:600 clamp(23px,2.18vw,36px)/1.45 var(--mincho);margin:7px 0 8px}
+.entry56 h4 a{display:flex;align-items:center;gap:.8em}
+.entry56 figcaption p:last-child{font:400 clamp(15px,1.12vw,19px)/1.93 var(--tc);letter-spacing:.048em}
+@media(max-width:850px){
+ .isle-inner56{display:flex;flex-direction:column-reverse;align-items:stretch;padding:62px 0 28px;gap:24px}
+ .isle56 .guide-cover.isle-view56{aspect-ratio:1.63}
+ .isle56 .isle-view56 .isle-name56{font-size:15.5vw;top:-5%;left:1%}
+ .isle56 .isle-view56 .palm56{right:-18%}
+ .isle56 .guide-deck h2{font-size:clamp(29px,7.65vw,47px);margin-block:.38em}
+ .isle56 .guide-deck p:not(.isle-line56){max-width:38em;line-height:1.82}
+ .isle-links56{margin-top:11px;gap:26px}
+ .isle56 .isle-view56 figcaption{font-size:13px;right:0;bottom:-5%}
+ .isle-view56 figcaption span{font-size:16px}
+ .isle-south56{padding:30px 0 35px}
+ .isle-south56 h3{position:static;writing-mode:initial;translate:none;display:block;border:0;padding:0 0 24px;margin-left:5.5%;font-size:25px}
+ .isle-plates56{width:83%;display:block}
+ .entry56:nth-child(2){margin:26px 0 0 5%}
+ .entry56:first-child{margin-left:-4%}
+ .entry56 figcaption{padding-top:10px}
+ .entry56 h4{font-size:22px}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+ .isle56 .isle-view56 .palm56,.isle56 .isle-photo56 img,.isle56 .isle-view56 .petal56{transition:translate 1.4s,rotate 1.6s,scale 1.7s}
+ .isle56:hover .palm56{rotate:-3deg}
+ .isle56:hover .isle-photo56 img{scale:1.04}
+ .isle56:hover .petal56{translate:5% -3%;rotate:9deg}
+}
+
+/* Small-screen titles sit below the sticky guide rail. */
+.guide-bali .isle56{padding-top:var(--bar52)}
+.guide-bali .isle56:before{opacity:.16}
+.guide-bali .isle56 .isle-view56 figcaption{background:none;padding:0}
+.isle-south56 .isle-plates56 .entry56:nth-child(n){grid-column:auto;grid-row:auto}
+.isle-south56 .isle-plates56 .entry56 .ink-spot-photo{aspect-ratio:1.56;clip-path:ellipse(89% 88% at 27% 76%)}
+.isle-south56 .isle-plates56 .entry56:nth-child(2) .ink-spot-photo{clip-path:ellipse(88% 88% at 73% 23%)}
+.isle-south56 .isle-plates56 .entry56 figcaption{padding:20px 1% 0 0}
+.isle-south56 .isle-plates56 .entry56 h4{font-size:clamp(22px,2.1vw,35px);color:var(--ink-type)}
+/* 依當地線條區分折頁，標題與對應照片都可選日。 */
+.world-ink .ink-spot-photo{display:block}
+.world-ink .ink-spots .ink-place i{font:italic 1.4em Georgia;letter-spacing:.02em;margin-right:.65em}
+.world-ink .ink-spots .ink-spot-photo img{transition:scale .7s cubic-bezier(.22,.6,.32,1)}
+.world-ink .ink-spot-mount:focus-within{outline:2px solid var(--ink-mark);outline-offset:4px}
+.world-ink .ink-spots .ink-spot:hover img{scale:1.046}
+.world-ink .ink-spots .ink-spot-mount:before,.world-ink .ink-spots .ink-spot-mount:after{pointer-events:none}
+.world-ink .ink-spots .ink-spot-mount:before{opacity:.6;inset:0;clip-path:none;transform:none}
+.world-ink .ink-spots .ink-spot-mount:after{background:none;inset:auto;transform:none}
+.guide-taiwan .ink-spots .ink-spot-mount:before{inset:-14% -6% 0 -5%;background:url(media/folio47/taiwan.svg) 100% 0/auto 100% no-repeat}
+.guide-taiwan .world-ink .ink-spots figure:nth-child(n) .ink-spot-photo{clip-path:none;mask:url(media/print48/washi.webp) center/100% 100%}
+.guide-malaysia .ink-spots .ink-spot-mount:before{inset:-5% -4% 10% 42%;background:url(media/folio47/tile.svg) right/88px}
+.guide-malaysia .world-ink .ink-spots figure:nth-child(1) .ink-spot-photo{clip-path:ellipse(80% 94% at 33% 86%)}
+.guide-malaysia .world-ink .ink-spots figure:nth-child(2) .ink-spot-photo{clip-path:ellipse(83% 97% at 78% 79%)}
+.guide-egypt .ink-spots .ink-spot-mount:before{inset:-7% 49% 12% -3%;background:repeating-linear-gradient(0deg,#a86325 0px 2px,transparent 2px 5px);clip-path:circle(48% at 50% 50%)}
+.guide-egypt .world-ink .ink-spots figure:nth-child(1) .ink-spot-photo{clip-path:polygon(0 32%,51% 2%,92% 18%,100% 14%,100% 100%,0 100%)}
+.guide-egypt .world-ink .ink-spots figure:nth-child(2) .ink-spot-photo{clip-path:ellipse(77% 99% at 69% 90%)}
+.guide-turkey .ink-spots .ink-spot-mount:before{inset:-8% -7% 0 -4%;background:url(media/folio47/turkey.svg) 50% 50%/100% auto no-repeat}
+.guide-turkey .world-ink .ink-spots figure:nth-child(n) .ink-spot-photo{clip-path:ellipse(65% 95% at 48% 87%)}
+.guide-turkey .world-ink .ink-spots figure:nth-child(2) .ink-spot-photo{clip-path:none;mask:url(media/print48/washi.webp) center/100% 100%}
+.guide-china .ink-spots .ink-spot-mount:before{background:url(media/folio47/jiangnan.svg) center/auto 100%;inset:-14% -3% 0 -3%}
+.guide-china .world-ink .ink-spots figure:nth-child(n) .ink-spot-photo{clip-path:none;mask:url(media/print48/washi.webp) center/100% 100%}
+.guide-diving .ink-spots .ink-spot-mount:before{inset:-8% -5% 8% 40%;background:url(media/folio47/spray.svg) center/80px}
+.guide-diving .world-ink .ink-spots figure:nth-child(n) .ink-spot-photo{clip-path:none;mask:url(media/field/swell53.svg) center/100% 100%}
+@media(max-width:850px){
+ .isle-south56 .isle-plates56 .entry56 figcaption{padding-top:12px}
+ .isle-south56 .isle-plates56 .entry56:nth-child(2){margin:24px 0 0 4%}
+ .isle-south56 .isle-plates56 .entry56:first-child{margin-left:-4%}
+ .guide-bali .isle56 .isle-inner56{padding-top:45px}
+ .home #atlas [data-opening=bali] .vista-sky{opacity:.46}
+}
+@media(prefers-reduced-motion:reduce){.world-ink .ink-spot-photo img{transition:none!important;scale:1!important}}
+
+/* 目錄上的標點與停靠地名一起操作，避免小畫面上點到隔壁的村落。 */
+.locator56:not(.local56) .land56{fill:#7b8962;fill-opacity:.61;stroke-width:1.7;stroke:#f7dc9b}
+.chart-korea.locator56 .land56,.chart-diving.locator56 .land56{fill:#548894}
+.local56 .terrain56{mask-image:radial-gradient(ellipse 43% 45%,#000 53%,transparent 100%)}
+.local56 .land56{fill:#968b63;fill-opacity:.48}
+.chart-ski .land56{fill:#7097a9}
+.chart-egypt .land56,.chart-turkey .land56{fill:#b88760}
+.local56 .graticule56{opacity:.5}
+.local56 .terrain56 .river56{stroke-width:2.25;opacity:.75}
+.locator56 .leader56{stroke-width:1;stroke:#ffe9bb}
+.locator56 span,.locator56 span small{isolation:isolate}
+.locator56 a span:after{content:"";position:absolute;left:14%;right:14%;bottom:0;height:1px;background:#eec783;transform:scaleX(0);transition:transform .3s}
+.locator56 a:is(:focus-visible,:hover,[aria-current]) span:after{transform:none}
+.locator56 a[aria-current] span{color:#ffe6ac}
+.locator56 a:is(:focus-visible,:hover,[aria-current]) i{z-index:3;background:#ffab4b;outline:1px solid #fde7be;outline-offset:3px}
+#map52 .map-name56{font:400 21px/1.25 Script47,cursive}
+#map52 .map-note56{padding:14px 0 0;letter-spacing:.105em;color:#ffebc6}
+#map52 .map-note56:empty{display:none}
+#map52 h2{font-weight:600}
+#map52 .islands52 a[aria-current] span{color:#ffdd8f;text-decoration:underline;text-underline-offset:6px}
+@media(max-width:360px){
+ .locator56 a span{font-size:13px}
+ .locator56 a span small{font-size:12px}
+ .guide-bar nav [data-busan-open],.guide-bar nav a{font-size:12px!important}
+ .guide-bar .guide-bar-inner{column-gap:3px;width:96%}
+ .guide-bar .guide-country{gap:1px;padding:0 2px}
+ .home #atlas .arrival-art .arrival-copy{width:91%;margin-left:5%}
+}
+@media(min-width:1024px) and (max-width:1240px){
+ .home #atlas .arrival-art:not([data-opening=japan]) .japan-quick52{width:min(34vw,60svh)}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #map52{max-height:96dvh;width:min(94vw,846px);padding:18px}
+ #map52[open]{display:grid;grid-template-columns:.85fr 1.4fr;grid-template-rows:1fr min-content 1fr;align-items:center;column-gap:5px}
+ #map52 .sheet-map56{width:min(43vw,94svh);grid-column:2;grid-row:1/4;margin:auto}
+ #map52 .map-name56{align-self:end;margin-left:0}
+ #map52 h2{margin:8px 0 0;font-size:20px}
+ #map52 .map-note56{align-self:start;text-align:left;font-size:13px;margin:10px 0 0}
+}

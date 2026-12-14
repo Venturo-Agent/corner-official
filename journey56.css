@@ -1,0 +1,144 @@
+/* 景點原名是旅人到了現場可以直接帶走的地圖搜尋。 */
+a.landmark56{display:inline-flex;align-items:center;gap:8px;min-height:42px;max-width:100%;margin-top:5px;color:inherit;font:500 clamp(14px,1.04vw,17px)/1.5 var(--label-face);letter-spacing:.03em;text-decoration:none;text-align:left;vertical-align:top}
+.landmark56 svg,.landmark56 i{flex:none}
+.landmark56 span{border-bottom:1px solid currentColor;overflow-wrap:anywhere}
+.landmark56 i{font:400 16px/1 Arial;transition:translate .2s}
+a.landmark56:hover i{translate:2px -3px}
+.walk52 aside a.landmark56{color:var(--accent52)}
+.walk52 aside{position:relative}
+.field52:not(.field-ski) .walk52 li{padding-bottom:5px}
+.field52:not(.field-ski) .kitchen52{gap:6.6%;grid-template-columns:37% 1fr}
+.field52:not(.field-ski) .kitchen52 figcaption{padding-top:3%}
+.field52:not(.field-ski) .kitchen52 strong{margin-top:.2em;line-height:1.4}
+.field52 .kitchen52 img,.field52 .landscape52 img{transition:scale .68s cubic-bezier(.16,.66,.27,1)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .field52 .landscape52 button:hover img,.field52 .kitchen52 button:hover img{scale:1.055}
+}
+.field52:not(.field-ski) .rail52 a:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+.field52:is(.field-thailand,.field-japan,.field-china,.field-vietnam) .rail52 a{padding-bottom:26px}
+.field52:is(.field-thailand,.field-japan,.field-china,.field-vietnam) .move52{bottom:3px;height:22px;width:36px;pointer-events:none;background:none}
+.field52:is(.field-thailand,.field-japan,.field-china,.field-vietnam) .move52:before{display:none}
+.field52.field-vietnam .rail52 .move52{background:url(media/folio47/lantern.svg) center/contain no-repeat}
+.field52.field-china .rail52 .move52{background:url(media/folio47/egypt-1.svg) center/contain no-repeat}
+.field52.field-thailand .rail52 .move52{background:url(media/folio47/temple.svg) center/contain no-repeat}
+.field52.field-japan .rail52 .move52{width:44px;background:linear-gradient(transparent 68%,var(--paper52) 69% 76%,transparent 77% 84%,var(--paper52) 85% 93%,transparent 94%),radial-gradient(circle at 50% 57%,#ae3a23 9px,transparent 9.7px)}
+.field52.field-japan .move52:after{position:absolute;inset:65% 0 auto;content:"";height:4px;border-block:1px solid #886439}
+.field52:not(.field-ski) .rail52>div:after{content:"";position:absolute;bottom:12px;left:3%;right:3%;height:1px;pointer-events:none;background:repeating-linear-gradient(90deg,currentColor 0 3px,transparent 3px 9px);opacity:.2;z-index:-1}
+.field52 .leaf52 .sheet52{position:relative}
+.field52:is(.field-china,.field-vietnam,.field-thailand,.field-japan){--rail52:68px}
+.field52:not(.field-ski) .sheet52 .title52 h4{font-size:clamp(27px,2.57vw,44px);letter-spacing:.037em}
+.field52:is(.field-china,.field-vietnam,.field-bali,.field-taiwan) .sign52 i{font:400 clamp(25px,2.24vw,38px)/1.35 Script47,cursive;letter-spacing:0}
+.field52:is(.field-taiwan,.field-bali,.field-vietnam,.field-thailand,.field-japan,.field-diving,.field-egypt,.field-malaysia,.field-china,.field-turkey) .kitchen52 button{border:none;background-color:transparent;rotate:0deg;box-shadow:none;transform:none;overflow:visible;isolation:isolate;position:relative}
+.field52:not(.field-ski) .kitchen52 button:before{content:"";position:absolute;inset:2% -4% -5% -2%;z-index:-1;background:var(--edge52) center/100% 100% no-repeat;opacity:.75}
+.field52:not(.field-ski) .kitchen52 button img{clip-path:ellipse(49% 47% at 50% 50%);position:relative}
+.field52:not(.field-ski) .kitchen52 button{filter:drop-shadow(0 6px 4px #302b171f)}
+.field52:not(.field-ski) .leaf52:nth-of-type(even) .kitchen52 button img{clip-path:none;mask:url(media/print48/washi.webp) center / 100% 100% no-repeat}
+.field52:is(.field-vietnam,.field-thailand,.field-japan) .kitchen52 button:before{inset:7% -2% 1% -4%;background:var(--accent52);clip-path:ellipse(49% 46%);opacity:.55}
+.field52.field-japan .leaf52:nth-of-type(even) .kitchen52 button:before,.field52.field-vietnam .leaf52:nth-of-type(even) .kitchen52 button:before,.field52.field-thailand .leaf52:nth-of-type(even) .kitchen52 button:before{background:url(media/print48/wave.svg) center/44px;clip-path:none;inset:17% -2% -1% 19%}
+.field52.field-malaysia .kitchen52 button:before{background:url(media/folio47/tile.svg) center/41px;inset:12% -6% 1% 17%;rotate:9deg}
+.field-bali{--paper52:#faf5e6;--wash52:#ebeddd;--accent52:#93502d;--ink52:#193d33}
+.field-bali .leaf52:nth-of-type(n+3){--edge52:url(media/folio47/bay.svg)}
+.field-bali .leaf52:nth-of-type(4){--ink52:#ffefd4;--accent52:#f5c885;--wash52:#123f39;color:var(--ink52)}
+.field-bali .leaf52:nth-of-type(4) :is(.path52,.menu52,.walk52 ol,.ride52,.kitchen52 figcaption){color:var(--ink52)}
+.field-bali .leaf52:nth-of-type(4) :is(.menu52,.ride52,aside){border-color:#ffdb9261}
+.field-bali .leaf52:before{opacity:.18}
+.field-bali .leaf52:after{background:url(media/folio47/batik.svg) 0 0/136px;opacity:.25;mask-image:linear-gradient(132deg,#000,transparent 27%,transparent 73%,#000)}
+.field-bali .move52 img{display:none!important}
+.field-bali .rail52 .move52{height:31px;bottom:3px;background:url(media/atlas56/flower.svg) center/contain no-repeat;filter:drop-shadow(0 2px 2px #594a2487)}
+.field-bali .rail52 .move52:after{content:"";position:absolute;right:-4px;width:15px;height:9px;top:47%;background:#327152;transform:rotate(-12deg);border-radius:100% 0 100% 0;z-index:-1}
+.field-bali .rail52>div{background:url(media/atlas56/subak.svg) center calc(100% + 27px)/auto 72px repeat-x}
+.field-bali .landscape52:before{inset:-5% -4% 22% 51%;mask-image:linear-gradient(to bottom,#000,transparent)}
+.field-bali .landscape52 .offering56,.dispatch46[data-land=bali] .print47 .offering56{position:absolute;display:block;z-index:2;inset:auto -5% 13% auto;width:20%;aspect-ratio:.735;pointer-events:none;background:url(media/atlas56/meru.svg) center/contain no-repeat}
+.field-bali .landscape52:after{inset:auto 0 1% -7%;height:27%;width:85%;background:url(media/atlas56/subak.svg) center/contain no-repeat;mask-image:linear-gradient(90deg,transparent,#000 26% 78%,transparent);z-index:1}
+.field-bali .leaf52:first-of-type .landscape52 button,.dispatch46[data-land=bali] .day46:first-of-type .print47 button{clip-path:none;mask:url(media/print48/washi.webp) center/100% 100% no-repeat}
+.field-bali .leaf52:is([data-n="2"],[data-n="5"]) .offering56,.dispatch46[data-land=bali] .day46:is([data-number="2"],[data-number="5"]) .offering56{background-image:url(media/atlas56/palm.svg);width:48%;aspect-ratio:1.38;inset:-8% auto auto -6%}
+.field-bali .leaf52[data-n="2"] .landscape52 button{clip-path:ellipse(82% 92% at 78% 75%)}
+.field-bali .leaf52[data-n="3"] .landscape52 button,.field-bali .leaf52[data-n="5"] .landscape52 button{mask:url(media/field/swell53.svg) center / 100% 100% no-repeat;clip-path:none}
+.field-bali .leaf52[data-n="3"] .landscape52:before,.field-bali .leaf52[data-n="5"] .landscape52:before{background:url(media/folio47/spray.svg) center/114px}
+.field-bali .leaf52[data-n="3"] .offering56,.dispatch46[data-land=bali] .day46[data-number="3"] .offering56{background-image:url(media/folio47/bali-3.svg);inset:auto -1% 5% auto;aspect-ratio:1.3}
+.field-bali .leaf52[data-n="4"] .offering56,.dispatch46[data-land=bali] .day46[data-number="4"] .offering56{inset:auto auto 9% -3%;width:17%}
+.field-bali .leaf52[data-n="4"] .landscape52:before{inset:-4% 49% 38% -11%;background:repeating-linear-gradient(180deg,#efbd62 0 2px,transparent 2px 4px);clip-path:circle(44%);mask:none}
+.field-bali .leaf52[data-n="4"] .landscape52 button{clip-path:ellipse(91% 82% at 78% 74%)}
+.dispatch46[data-land=bali] .meal47 button:before,.field52.field-bali .kitchen52 button:before{content:"";position:absolute;inset:10% -8% -4%;clip-path:polygon(12% 13%,66% 3%,92% 7%,87% 20%,96% 12%,100% 76%,93% 64%,97% 91%,20% 99%,8% 87%,10% 67%,5% 77%,2% 30%,15% 48%,7% 19%);background:repeating-linear-gradient(65deg,#345944 0 5px,#446c49 6px,#4d784d 9px);rotate:-11deg;opacity:1}
+.field52.field-bali .kitchen52 button img,.field52.field-bali .leaf52:nth-of-type(even) .kitchen52 button img{clip-path:ellipse(48% 46%);mask:none}
+.dispatch46[data-land=bali] .meal47 button:after,.field52.field-bali .kitchen52 button:after{content:"";position:absolute;inset:auto auto -1% -3%;width:25%;aspect-ratio:1;background:url(media/atlas56/flower.svg) center/contain no-repeat;pointer-events:none}
+.dispatch46[data-land=bali] .emblem47{display:none}
+@media(max-width:920px){
+ .field52:not(.field-ski) .sheet52 .title52 h4{font-size:clamp(25px,6.45vw,34px);line-height:1.47}
+ .field52:is(.field-china,.field-vietnam,.field-thailand,.field-japan){--rail52:79px}
+ .field52:is(.field-china,.field-vietnam,.field-thailand,.field-japan) .rail52 a{padding:6px 10px 30px}
+ .field52:is(.field-china,.field-vietnam,.field-thailand,.field-japan) .rail52 .move52{height:25px;bottom:3px}
+ .field52:not(.field-ski) .kitchen52 figcaption{padding-top:0}
+ .field52:not(.field-ski) .kitchen52{grid-template-columns:34% minmax(0,1fr);gap:7%;margin:19px 0 6px}
+ .field52 .kitchen52 strong{font-size:19px;margin-bottom:4px}
+ .field52:not(.field-ski) .kitchen52 p{line-height:1.8}
+ .field52:not(.field-ski) .landscape52 figcaption{max-width:62%;margin-inline-start:auto}
+}
+@media(prefers-reduced-motion:no-preference){
+ .field-bali .move52{transition:left .63s cubic-bezier(.21,.88,.34,1),rotate .5s}
+ .field-bali .rail52:has(a:nth-child(even)[aria-current]) .move52{rotate:15deg}
+ @supports(animation-timeline:view()){
+  .field52:not(.field-ski) .album52 .landscape52 button img{animation:frond56 linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+  .field52:not(.field-ski) .album52 .kitchen52{animation:instead56 linear both;animation-timeline:view();animation-range:entry 0% entry 65%}
+ }
+}
+@keyframes frond56{from{transform:scale(1.05)}to{transform:scale(1)}}
+@keyframes instead56{from{opacity:.78;translate:0 15px}to{opacity:1;translate:0 0}}
+
+/* 地圖與分享連結直達已選行程。切換路線仍可使用頂端的選路線與地圖。 */
+.korea-plan .korea-plan-sheet{scroll-margin-top:var(--kr-bar)}
+.field-bali .kitchen52 figcaption strong{color:var(--ink52)}
+.field-bali .leaf52:not([data-n="4"]) .kitchen52 figcaption{color:#415447}
+@media(max-width:740px){
+ .field-bali .leaf52:after{mask-image:linear-gradient(160deg,#0003,transparent 15%,transparent 77%,#0009)}
+}
+/* 餐桌和床位由同一份資料在長卷與獨立行程呈現。 */
+:is(.field-bali,.dispatch46) .table56{display:block;min-width:0;margin:.3em 0 0;color:var(--ink52,#22473d);font:400 .93rem/1.72 var(--sans, sans-serif);text-align:left;overflow-wrap:anywhere}
+details.table56 summary{cursor:pointer;display:flex;align-items:center;gap:.5em;padding:8px 1px 6px;min-height:42px;list-style:none;border-bottom:1px solid currentColor;transition:color .22s}
+.table56 summary::-webkit-details-marker{display:none}
+.table56 summary span{font-size:.8rem;flex:none}
+.table56 summary:after{content:"";width:.45em;height:.45em;border:solid currentColor;border-width:0 1.4px 1.4px 0;transform:rotate(45deg);transition:transform .25s;flex:none;margin:0 .3em .3em auto}
+.table56[open] summary:after{transform:translateY(.3em) rotate(225deg)}
+.table56 summary:is(:hover,:focus-visible){color:var(--accent52,#904928)}
+:is(.kitchen52,.meal47) .table56 summary b{font:600 1rem/1.28 Georgia,serif;color:inherit;margin:0;padding:0}
+.table56>div{padding-top:9px}
+.table56>div i{font:italic 1.2rem Georgia,serif}
+:is(.kitchen52,.meal47) .table56>div p{font:inherit;color:inherit}
+.table56 a,.nights56 a{text-underline-offset:4px;text-decoration:underline;text-decoration-thickness:1px;color:inherit}
+.table56 a.address56{display:block;padding:5px 0 10px;font:500 .92rem/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+.table56>div>span{font-size:.83rem}
+.nights56{max-width:100%;padding:clamp(40px,5vw,88px) max(5.8vw,(100% - 1240px)/2);background:#123e35;color:#fff6dc;position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:28fr 68fr;gap:32px 4%;scroll-margin-top:90px}
+.nights56:before{content:"";position:absolute;inset:0 auto 25% 0;width:min(40vw,570px);pointer-events:none;z-index:-1;opacity:.22;background:url(media/folio47/batik.svg) left/135px;mask-image:linear-gradient(125deg,#000 0%,transparent 65%)}
+.nights56 header{position:relative}
+.nights56 header:after{content:"";display:block;width:68%;height:72px;background:url(media/atlas56/subak.svg) left center/cover;opacity:.8;margin-top:15px}
+.nights56 h2,.nights56 h3{margin:0;color:inherit;letter-spacing:.04em;font-family:"Noto Serif TC",serif;font-weight:500;text-wrap:balance}
+.nights56 h2{font-size:clamp(1.65rem,2.65vw,3rem);line-height:1.55}
+.nights56 h3{font-size:clamp(1.15rem,1.55vw,1.58rem);line-height:1.36}
+.nights56 p{font-size:clamp(.97rem,1.09vw,1.1rem);line-height:1.88;letter-spacing:.02em;color:inherit;margin:.76em 0 0}
+.nights56 header p,.nights56 article p:first-child,.nights56 .flight56 small{color:#f6c685;display:block;margin:0 0 12px;font-size:.93rem;letter-spacing:.09em}
+.nights56 .bed56{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7%}
+.nights56 .bed56 h3 a{font-family:Georgia,serif;text-decoration-color:#edce986e;letter-spacing:0}
+.nights56 .bed56 a:hover,.nights56 .flight56 a{color:#ffe3a7}
+.nights56 .flight56{grid-column:1/-1;display:grid;grid-template-columns:28fr 68fr;gap:4%;border-top:1px solid #fff1cd50;padding-top:26px;scroll-margin-top:90px}
+.nights56 .flight56 p{margin:0}
+.nights56 .flight56 a{display:inline-block;white-space:nowrap}
+.nights56 .flight56 span{font:italic .84em Georgia,serif;letter-spacing:.01em;white-space:nowrap}
+.nights56 p.note56{grid-column:1/-1;font-size:.88rem;color:#ecdcbc;margin:0}
+@media(max-width:870px){
+ .nights56{display:block;padding:36px 6%}
+ .nights56 .bed56,.nights56 .flight56{display:block}
+ .nights56 header:after{position:absolute;bottom:4px;right:0;width:41%;height:64px}
+ .nights56 .bed56 article,.nights56 .flight56{margin:23px 0;padding-top:21px;border-top:1px solid #fff1cd50}
+ .nights56 .flight56 p{margin-top:10px}
+ .nights56 .bed56 h3,.nights56 .flight56 h3{font-size:1.29rem}
+ .nights56:before{inset:0 0 0 auto;width:80%;mask-image:linear-gradient(220deg,#000,transparent 25%)}
+}
+.field-bali :is(.nights56,.flight56){scroll-margin-top:calc(var(--bar52,65px) + 94px)}
+.dispatch46[data-land=bali] .day46 .meal47 button{position:relative;isolation:isolate;overflow:visible;background:none;box-shadow:none;border:0;transform:none;filter:drop-shadow(0 6px 4px #302b171f);align-self:start;margin-top:4px}
+.dispatch46[data-land=bali] .meal47 button img{clip-path:ellipse(49% 47%);position:relative}
+@media(max-width:680px){
+ :is(.kitchen52,.meal47) details.table56 summary{display:grid;grid-template-columns:minmax(0,1fr) 13px;row-gap:2px;line-height:1.3}
+ :is(.kitchen52,.meal47) details.table56 summary span{grid-column:1;align-self:end}
+ :is(.kitchen52,.meal47) details.table56 summary b{grid-column:1}
+ :is(.kitchen52,.meal47) details.table56 summary:after{grid-column:2;grid-row:1/3}
+}

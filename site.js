@@ -19,7 +19,7 @@
    el.scrollIntoView({behavior:motion.matches?'instant':'smooth',block:'start'});
    if(location.hash!==href)history.pushState({},'',href);
  };
- all('a[href^="#"]:not(.consult):not([data-leaf52])').forEach(a=>a.onclick=e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();navigate(a.hash)});
+ all('a[href^="#"]:not(.consult):not([data-leaf52]):not([data-stop56])').forEach(a=>a.onclick=e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();navigate(a.hash)});
  const form=$('#consult form'), draft=$('.draft'), message=$('textarea',draft);
  const party = form.elements.namedItem('size');
  const stepButtons = all('[data-step]',form);

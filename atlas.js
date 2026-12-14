@@ -771,6 +771,16 @@
      if(target&&!load)target.scrollIntoView({block:'start',behavior:'instant'});
    }
  }
+ document.addEventListener('locate56',e=>{
+   const {hash,keyboard}=e.detail;
+   const place=document.getElementById(hash.slice(1));
+   const guide=place?.closest('[data-guide]');
+   if(!guide||!place.matches('.leaf52,.korea-plan-sheet'))return;
+   const url=new URL(location.href);url.searchParams.delete('area');url.hash=hash;
+   if(location.href!==url.href)history.pushState({world:guide.dataset.guide,section:'day'},'',url);
+   changeHistory(false);
+   if(keyboard)place.querySelector('h4[tabindex],h3[tabindex]')?.focus({preventScroll:true});
+ });
  all('.shelf a[href^="#plan-sheet-"]').forEach(link=>link.onclick=e=>{
    if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
    e.preventDefault();

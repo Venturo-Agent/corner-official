@@ -58,14 +58,44 @@
    };
    window.addEventListener('pointerup',release);strip.addEventListener('pointercancel',release);
    japan.addEventListener('select52',e=>align(regions.find(el=>el.dataset.area===e.detail),true));
-   all('[data-map52]').forEach(b=>b.onclick=()=>map.showModal());
-   all('[data-pin52]').forEach(link=>link.onclick=e=>{
-     if(e.ctrlKey||e.altKey||e.shiftKey||e.metaKey)return;
+   const panel=$('.sheet-map56',map);
+   const section=key=>$('[data-opening="'+key+'"]');
+   const guide=()=>$('.destination-guide:not([hidden])')?.dataset.guide;
+   const title=$('#map-title52'), close=$('.dismiss',map);
+   all('[data-map52]').forEach(button=>button.onclick=()=>{
+     const id=button.closest('[data-opening]')?.dataset.opening||guide()||'japan';
+     const chart=$('.japan-quick52 nav',section(id));
+     if(!chart)return;
+     title.textContent=chart.dataset.title56||'日本八區';
+     $('.map-name56',map).textContent=chart.dataset.en56||'Japan';
+     $('.map-note56',map).textContent=['japan','korea','thailand'].includes(id)?'選地區，查看行程':'點地名，跳到當天行程';
+     close.setAttribute('aria-label','關閉'+title.textContent+'地圖');
+     map.dataset.chart=id;
+     panel.replaceChildren(chart.cloneNode(true));
+     const source56=$('#destination-'+id);
+     const current=id==='korea'?$('.korea-plan-sheet:not([hidden])',source56)?.id.replace('plan-sheet-','')
+       :$('[data-area][aria-current]',source56)?.dataset.area||$('.rail52 a[aria-current]',source56)?.hash.slice(1);
+     if(button.closest('.guide-bar,.destination-guide')&&current){
+       const stop=$('[data-pin52="'+current+'"],[data-stop56="'+current+'"]',panel);
+       stop?.setAttribute('aria-current','location');
+     }
+     map.showModal();map.scrollTop=0;
+   });
+   // Native links remain shareable, including when opened in a new tab.
+   document.addEventListener('click',e=>{
+     const link=e.target.closest('[data-pin52],[data-stop56]');
+     if(!link||e.ctrlKey||e.altKey||e.shiftKey||e.metaKey||e.defaultPrevented)return;
      e.preventDefault();
      if(map.open)map.close();
      document.dispatchEvent(new Event('cancel-travel'));
-     japan.dispatchEvent(new CustomEvent('mapchoice52',{detail:link.dataset.pin52}));
+     if(link.dataset.pin52||link.hash==='#plan-thailand'){
+       const group=link.dataset.pin52?japan:$('.atlas-thailand');
+       group.dispatchEvent(new CustomEvent('mapchoice52',{detail:link.dataset.pin52||link.dataset.stop56}));
+       return;
+     }
+     document.dispatchEvent(new CustomEvent('locate56',{detail:{hash:link.hash,keyboard:!e.detail}}));
    });
+
  }
  // The day links are anchors, so back, reload and sharing all refer to the same spread.
  const bar=$('.guide-bar'), top=$('.mast');
