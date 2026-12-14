@@ -1,0 +1,40 @@
+.home .dial .gate-label{font:inherit;margin:0;text-align:center}
+.travel-help{padding:clamp(44px,6vw,94px) 7.5vw;color:#193a3d;background:#faf7ee;border-top:1px solid #193a3d22;position:relative}
+.travel-help :is(h1,h2){font:600 clamp(26px,2.7vw,43px)/1.5 var(--mincho,serif);letter-spacing:.05em;text-wrap:balance;color:inherit}
+.travel-help p{max-width:41em;font-size:clamp(16px,1.25vw,19px);line-height:2;letter-spacing:.045em;margin:20px 0;text-wrap:pretty}
+.travel-help div{display:flex;flex-wrap:wrap;gap:12px 32px}
+.travel-help a,.prose a{color:#984522;line-height:2.1;text-decoration:underline;text-underline-offset:.32em}
+.travel-help a:hover,.travel-help a:focus-visible{color:#193a3d}
+.offices.segments{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sec-head h1.h2cn{margin-bottom:0;text-wrap:balance;color:#faf7ee}
+#top .sec-head .lead{color:#f4eee4;text-wrap:pretty}
+.sec .prose a{color:#f2d8ab}
+.sec .prose h3{font-size:22px;line-height:1.6}
+.sec .sub-cta{flex-wrap:wrap}
+@media(max-width:850px){
+ .offices.segments{grid-template-columns:1fr}
+ #top .display.one-line{white-space:normal}
+ #top .sec-head .lead{font-size:17px}
+ .sec .sub-cta{gap:18px}
+ .travel-help div{align-items:start;flex-direction:column;gap:8px}
+}
+.home .travel-help{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+.travel-help .phrase{display:inline-block}
+.sec .sec-head .h2cn,.sec .prose,.sec .office .of-body,.sec .tl-node p,.sec .sub-cta .lnk{color:#faf7ee}
+.sec .tl-node h3{color:white}
+.sec .prose{margin-top:32px}
+.sec .prose h3{margin-bottom:14px;text-wrap:balance}
+.sec .prose p{line-height:2}
+.sec .sec-head .sub-cta{margin-top:26px}
+.sec .sec-head .sub-cta .lnk{font-size:15px}
+#top .sec-head{margin-bottom:20px}
+.page-bg .pb-veil{background:linear-gradient(150deg,rgba(6,15,14,.76),rgba(10,22,18,.54))}
+@media(max-width:760px){
+ .sec .sec-head .h2cn{font-size:23px;line-height:1.65;text-wrap:balance}
+ .sec#top{padding-top:17vh!important}
+ .subfoot{padding-inline:18px;text-wrap:balance}
+ .sec .sub-cta .btn-primary{padding:14px 20px}
+ .travel-help :is(h1,h2){font-size:24px}
+ .home .travel-help{padding-bottom:calc(134px + env(safe-area-inset-bottom))}
+}
+.sec-head .display.one-line{font-weight:400;line-height:1;letter-spacing:-.01em}

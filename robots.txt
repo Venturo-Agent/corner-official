@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /_archive/
+Disallow: /demo/
+
+Sitemap: https://www.cornertravel.com.tw/sitemap.xml
