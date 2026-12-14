@@ -1,0 +1,372 @@
+@font-face{font-family:Lora;font-style:italic;src:url("media/Lora-Italic.ttf") format("truetype");font-display:swap}
+/* Korea · one coastal panorama. Scene masks follow the photographed silhouettes. */
+@font-face {font-family:"Corner Hand";src:url("media/NothingYouCouldDo-Regular.ttf") format("truetype");font-display:swap}
+@font-face {font-family:"Corner Ink";src:url("media/brush.woff2?v=49") format("woff2");font-weight:700;font-display:swap}
+.guide-korea {
+ --kr-paper:#faf8f1;--kr-ink:#183a43;--kr-red:#a13c26;--kr-muted:#486165;--kr-line:#30546138;
+ --kr-hand:"Corner Hand",Gloock,serif;--kr-max:min(88vw,1350px);--kr-bar:65px;--kr-stations:74px;
+ background:var(--kr-paper);color:var(--kr-ink);font-family:var(--tc);
+}
+.guide-korea [lang=ko]{font-family:var(--tc);word-break:keep-all;letter-spacing:.035em}
+.guide-korea :where(p,li){font-size:1rem;letter-spacing:0;line-height:1.78}
+.korea-plan {position:relative;background:transparent;padding:0}
+.korea-legacy-anchor{position:absolute;inset:0 auto auto;scroll-margin-top:var(--kr-bar)}
+.korea-mural {
+ isolation:isolate;overflow:clip;width:100%;min-height:0;display:block;
+ padding:clamp(32px,3.35vw,64px) 0 clamp(30px,3vw,58px);
+ color:var(--kr-ink);background:#fffdf7;
+}
+.korea-mural .guide-cover {position:absolute;inset:0;z-index:-1;aspect-ratio:auto;pointer-events:none}
+.korea-mural .guide-cover img {height:106%;object-fit:fill;opacity:.72;filter:saturate(.85)}
+.korea-mural .guide-deck{position:relative;padding:0;display:flex;justify-content:center}
+.korea-mural .guide-deck h2{position:relative;display:inline-block;max-width:none;margin:0 auto;color:var(--kr-ink);
+ font:700 clamp(4.25rem,6.7vw,7.5rem)/1 "Corner Ink",var(--mincho);letter-spacing:.02em;transform:rotate(-3deg)}
+.korea-mural h2 .korea-roman{position:absolute;right:100%;top:51%;transform:rotate(-12deg);font:normal .46em/1 var(--kr-hand);color:#845c2b;letter-spacing:0}
+.korea-mural h2 .korea-seal {position:absolute;left:102%;top:41%;color:#fff9df;background:#ad4127;writing-mode:vertical-rl;padding:.15em .12em;letter-spacing:.025em;
+ font:600 .195em/1.02 var(--mincho);outline:1px solid #ad4127;outline-offset:1px;transform:rotate(7deg)}
+.korea-route-selector {
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(97vw,1610px);min-width:0;
+ margin:clamp(2px,.55vw,11px) auto 0;padding:0;border:none;
+}
+.korea-legend,.korea-route-option input{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.korea-mural :is(label,a).guide-plan-option {
+ display:flex;position:relative;align-items:center;justify-content:flex-end;flex-direction:column;
+ gap:0;isolation:isolate;min-width:0;padding:0;text-align:center;border:0;border-radius:0;
+ color:var(--kr-ink);background:transparent;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent
+}
+.korea-route-option:has(input:focus-visible){outline:2px solid var(--kr-red);outline-offset:-2px}
+.kr-landmark{display:block;flex:none;width:96%;height:auto;overflow:visible;pointer-events:none;transition:transform .63s var(--ease);transform-origin:50% 80%}
+.korea-route-option--busan .kr-landmark{width:97%;transform:translate(-3%,3%)}
+.korea-route-option--seoul .kr-landmark{width:93%;transform:translateY(1%)}
+.korea-route-option--jeju .kr-landmark{width:95%;transform:translate(3%,2%)}
+.korea-route-option--jeju .kr-subject{filter:saturate(1.35) contrast(1.15)}
+.korea-route-option-copy{display:block;flex:none;position:relative;z-index:1}
+.korea-mural .korea-route-option strong{display:inline-block;position:relative;color:inherit;
+ font:600 clamp(1.55rem,2.12vw,2.45rem)/1.45 var(--mincho);letter-spacing:.1em;transition:color .33s}
+.korea-mural .korea-route-option small{font:400 clamp(.9rem,1.12vw,1.13rem)/1.6 var(--tc);color:#3f5353;margin-top:1.12em}
+/* Draw the curve itself. Rounded nibs survive mid-stroke reversals and narrow screens. */
+.kr-pen{
+ display:block;position:absolute;left:-7%;top:96%;width:112%;height:.49em;
+ overflow:visible;pointer-events:none;fill:var(--kr-red);
+ opacity:var(--ink-load,0);transition:opacity .2s ease-out
+}
+.kr-pen path[pathLength]{
+ fill:none;stroke-linecap:round;stroke-dasharray:100 108;stroke-dashoffset:var(--nib,104);
+ transition:stroke-dashoffset var(--brush-time,.23s) cubic-bezier(.3,.54,.28,1)
+}
+.kr-pen .kr-bristle{stroke:var(--kr-red);stroke-width:1.24;opacity:.87;transition-delay:var(--bristle-lag,0s)}
+.korea-mural .korea-route-option:has(input:is(:checked,:focus-visible)) strong{
+ color:var(--kr-red);--nib:0;--ink-load:1;--brush-time:.41s;--bristle-lag:.075s
+}
+.kr-disc,.kr-fly,.kr-leaf,.kr-boat,.kr-bough,.kr-flower,.kr-ripple{transition:translate .82s var(--ease),rotate .82s var(--ease);transform-box:fill-box;transform-origin:50% 100%}
+@media (hover:hover) and (pointer:fine) {
+ .korea-mural .korea-route-option:hover strong{
+  color:var(--kr-red);--nib:0;--ink-load:.75;--brush-time:.41s;--bristle-lag:.075s
+ }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+ .korea-mural .korea-route-option--busan:hover .kr-landmark{transform:translate(-2%,0%) scale(1.045)}
+ .korea-mural .korea-route-option--seoul:hover .kr-landmark{transform:translateY(-1%) scale(1.045)}
+ .korea-mural .korea-route-option--jeju:hover .kr-landmark{transform:translate(3%,0%) scale(1.04)}
+ .korea-route-option:hover .kr-fly{translate:18px -12px}
+ .korea-route-option:hover .kr-disc{translate:0 -12px}
+ .korea-route-option:hover .kr-ripple{translate:-12px 4px}
+ .korea-route-option:hover .kr-bough{rotate:-5deg}
+ .korea-route-option:hover .kr-leaf{translate:14px 74px;rotate:35deg}
+ .korea-route-option:hover .kr-flower{rotate:6deg}
+ .korea-route-option:hover .kr-boat{translate:32px -1px}
+}
+.korea-plan-sheet{position:relative;scroll-margin-top:calc(var(--kr-bar) + clamp(126px,10.6vw,186px))}
+.korea-plan-sheet:not([hidden]){animation:kr-open .6s var(--ease)}
+@keyframes kr-open{from{opacity:.35;translate:0 9px}to{opacity:1;translate:0 0}}
+.korea-photo-window{display:block;position:relative;width:100%;isolation:isolate;overflow:hidden;cursor:zoom-in;background:#dedacc;border:0;border-radius:0}
+.korea-photo-window img{position:absolute;inset:0;object-fit:cover;object-position:var(--korea-focus,50% 50%);transition:transform .8s var(--ease)}
+.korea-photo-window:hover img{transform:scale(1.038)}
+.korea-photo-window:focus-visible{outline:3px solid #ae572c;outline-offset:4px}
+.korea-plan .korea-inquiry{
+ position:relative;isolation:isolate;overflow:clip;display:inline-flex;justify-content:center;align-items:center;
+ min-height:55px;padding:13px 38px;border-radius:0;background:var(--kr-ink);color:#fffbed;
+ font:500 1.06rem/1.4 var(--label-face);letter-spacing:.03em;
+}
+.korea-plan .korea-inquiry::before{content:"";position:absolute;inset:-1px;z-index:-1;transform:translateY(100%);background:#a34026;transition:transform .46s var(--ease)}
+.korea-plan .korea-inquiry:is(:hover,:focus-visible)::before{transform:translateY(0)}
+.korea-plan .korea-inquiry:hover{background:var(--kr-ink)}
+@media(max-width:720px){
+ .guide-korea{--kr-bar:57px;--kr-stations:64px;--kr-max:calc(100% - 40px)}
+ .korea-mural{padding:26px 0}
+ .korea-mural .guide-deck h2{font-size:clamp(3.5rem,12vw,4.2rem)}
+ .korea-mural .guide-cover img{object-fit:cover;object-position:28% center;opacity:.59}
+ .korea-route-selector{grid-template-columns:1fr;width:min(100%,520px);margin:10px auto 0}
+ .korea-mural :is(label,a).guide-plan-option{flex-direction:row;justify-content:space-between;min-height:104px;padding:2px 0}
+ .korea-mural :is(label,a).korea-route-option--seoul{flex-direction:row-reverse}
+ .korea-mural .kr-landmark{width:51%}
+ .korea-route-option--seoul .kr-landmark{width:51%;transform:translate(-2%,0)}
+ .korea-mural .korea-route-option-copy{width:49%;padding-inline:2px 12px}
+ .korea-mural .korea-route-option--seoul .korea-route-option-copy{padding-inline:12px 2px}
+ .korea-mural .korea-route-option strong{font-size:clamp(1.38rem,5.8vw,1.7rem)}
+ .korea-mural .korea-route-option small{font-size:.875rem;margin-top:15px;line-height:1.5}
+ .korea-plan-sheet{scroll-margin-top:calc(var(--kr-bar) + 8px)}
+}
+@media(max-width:365px){.korea-mural .korea-route-option small{max-width:9.3em;margin-inline:auto;text-wrap:balance}}
+
+/* Route opener, with the city fading into ink. */
+.busan-trip{--kr-night:#0d253b;--kr-green:#235e61; background:var(--kr-paper)}
+.busan-trip-feature{background:var(--kr-night);position:relative;isolation:isolate;color:#fffef7;overflow:hidden}
+.kr-bridge.korea-photo-window{width:60%;height:100%;position:absolute;right:0;inset-block:0;background:#09223e;mask-image:linear-gradient(90deg,transparent,#000 48%)}
+.kr-bridge img{object-position:52% 53%}
+.busan-trip-title{position:relative;z-index:1;pointer-events:none;width:var(--kr-max);margin:auto;padding:clamp(40px,4vw,74px) 0}
+.busan-trip-title p:first-child{display:flex;align-items:center;gap:19px;font:500 1rem/1.45 var(--label-face);color:#f6d6a0}
+.busan-trip-title p:first-child span{font:400 clamp(2rem,3.3vw,3.8rem)/1.08 var(--kr-hand);transform:rotate(-7deg);color:#f3bf7c}
+.busan-trip-title h3{font:600 clamp(2.5rem,4.65vw,5.1rem)/1.25 var(--mincho);margin:18px 0 16px;letter-spacing:.028em}
+.busan-trip-title .busan-trip-deck{max-width:min(44%,27em);line-height:1.88;font-size:clamp(1rem,1.22vw,1.2rem);color:#f1f5f3}
+.kr-feature-links{display:flex;gap:28px;align-items:center;margin-top:20px;position:relative;width:fit-content;pointer-events:auto}
+.kr-feature-links button{min-height:43px;font:500 1rem/1.5 var(--label-face);position:relative;color:#fff1d1}
+.kr-feature-links button:after{content:"";height:1px;background:currentColor;opacity:.75;position:absolute;inset:auto 0 4px;transition:scale .26s var(--ease);transform-origin:left}
+.kr-feature-links button:hover:after{scale:.63 1}
+.busan-stations{position:sticky;top:var(--kr-bar);z-index:4;color:var(--kr-ink);background:#fffdf7f7;border-bottom:1px solid var(--kr-line);backdrop-filter:blur(12px)}
+.busan-stations>div{display:flex;width:min(1040px,95vw);margin:auto;height:calc(var(--kr-stations) - 1px)}
+.busan-stations a{display:flex;align-items:center;justify-content:center;position:relative;gap:.6em;flex:1 1 0;min-width:0;transition:color .3s}
+.busan-stations a span{font:italic 400 1.11rem/1.24 Lora,Georgia,serif;white-space:nowrap;color:#615b50}
+.busan-stations a strong{font:600 1.125rem/1.25 var(--mincho)}
+.busan-stations a::after{content:'';position:absolute;inset:auto 15% 0;height:2px;transform:scaleX(0);background:var(--kr-red);transition:transform .36s var(--ease)}
+.busan-stations a:is([aria-current],:hover) span,.busan-stations a:is([aria-current],:hover){color:var(--kr-red)}
+.busan-stations a:is([aria-current],:hover):after{transform:scaleX(1)}
+.busan-day{--accent-ink:var(--kr-red);--paper:var(--kr-paper);--art-size:50%;scroll-margin-top:calc(var(--kr-bar) + var(--kr-stations));background:var(--paper);position:relative;isolation:isolate}
+.busan-day--2{--paper:#edf1ec;--accent-ink:#8f3d27;--art-size:52%}
+.busan-day--3{--paper:#133c47;--kr-line:#e7e1c844;--kr-muted:#d1e0da;--accent-ink:#ffcb86;color:#fbfaf3}
+.busan-day--4{--paper:#f7f2e7;--accent-ink:#875126}
+.busan-day--5{--paper:#e8f0ef;--accent-ink:#246967}
+.kr-spread{
+ display:grid;width:var(--kr-max);margin:auto;padding:clamp(52px,5vw,88px) 0 clamp(34px,3vw,54px);
+ grid-template-columns:var(--art-size) minmax(0,1fr);column-gap:clamp(40px,6vw,96px);
+ grid-template-areas:"view title" "view route" "food route" "hotel hotel" "board board";grid-template-rows:auto auto 1fr auto auto;align-items:start;
+}
+.busan-day:nth-child(even) .kr-spread{
+ grid-template-areas:"title view" "route view" "route food" "hotel hotel" "board board";grid-template-columns:minmax(0,1fr) var(--art-size)
+}
+.kr-day-title{grid-area:title;align-self:end;padding-top:4px}
+.kr-day-title p:first-child{display:flex;align-items:center;gap:14px;font:500 1.06rem/1.4 var(--label-face);color:var(--accent-ink)}
+.kr-day-title p:first-child span:first-child{display:inline-flex;align-items:center;gap:17px;font:400 clamp(1.72rem,2.5vw,2.7rem)/1.15 var(--kr-hand);transform:rotate(-4deg)}
+.kr-day-title p:first-child span:first-child::after{content:"";height:1px;width:40px;background:currentColor;transform:rotate(4deg)}
+.kr-day-title [lang=ko]{font-size:.95rem;opacity:.92}
+.kr-day-title h4{font:600 clamp(1.88rem,2.95vw,3.15rem)/1.37 var(--mincho);letter-spacing:.005em;text-wrap:balance;margin:14px 0 12px}
+.kr-day-title h4:focus{outline:none}
+.kr-day-title .kr-path{font:500 1rem/1.75 var(--label-face);color:var(--kr-muted);text-wrap:pretty}
+.busan-day-stops{grid-area:route;list-style:none;padding:0;display:grid;align-self:start;gap:16px;margin-top:25px}
+.busan-day-stops li{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:16px}
+.busan-day-stops strong{font:500 .96rem/1.73 var(--label-face);color:var(--accent-ink);white-space:nowrap}
+.busan-day-stops p{line-height:1.78;font-size:clamp(1rem,1.15vw,1.14rem)}
+.kr-sight{grid-area:view;position:relative;min-width:0;margin:0}
+.kr-sight .korea-photo-window{aspect-ratio:1.7}
+.kr-sight figcaption{font:500 .8875rem/1.5 var(--label-face);position:absolute;top:100%;padding-top:10px;right:0;color:var(--kr-muted)}
+.busan-day--1 .kr-sight{--korea-focus:50% 60%}
+.busan-day--2 .kr-sight .korea-photo-window{aspect-ratio:1.72}
+.busan-day--3 .kr-sight .korea-photo-window{aspect-ratio:1.59}
+.busan-day--4 .kr-sight .korea-photo-window{aspect-ratio:1.67}
+.busan-day--5 .kr-sight .korea-photo-window{aspect-ratio:1.85}
+.kr-meal{grid-area:food;display:grid;grid-template-columns:41% 1fr;gap:clamp(20px,2vw,32px);position:relative;z-index:1;margin-top:5px;align-items:start}
+.kr-meal .kr-dish{aspect-ratio:1.08;transform:rotate(-4deg);margin-top:-23%;margin-left:4%;border:solid clamp(5px,.56vw,9px) #fffcf4;box-shadow:1px 7px 20px #2e220e2e;transform-origin:65% 55%;transition:transform .56s var(--ease)}
+.kr-meal .kr-dish:hover{transform:rotate(-1deg) translateY(-4px)}
+.kr-meal figcaption{padding-top:46px}
+.kr-meal .kr-mealtime{font:500 .93rem/1.45 var(--label-face);color:var(--accent-ink);margin-bottom:5px}
+.kr-meal h5{font:600 clamp(1.5rem,1.95vw,2.08rem)/1.3 var(--mincho);margin:0 0 9px;letter-spacing:.025em}
+.kr-meal h5 [lang=ko]{display:inline-block;font-size:.93rem;line-height:1.5;color:var(--kr-muted);font-weight:400;padding-left:10px}
+.kr-meal figcaption p:last-child{line-height:1.7}
+.busan-day--2 .kr-meal,.busan-day--4 .kr-meal{grid-template-columns:1fr 40%}
+.busan-day--2 .kr-sight figcaption,.busan-day--4 .kr-sight figcaption{left:0;right:auto}
+.busan-day:nth-child(even) .kr-dish{order:2;transform:rotate(4deg);margin-left:-4%;margin-top:-24%;aspect-ratio:.99}
+.busan-day:nth-child(even) .kr-dish:hover{transform:rotate(1deg) translateY(-4px)}
+.busan-day--2 .kr-dish img{object-position:53% 56%}
+.busan-day--3 .kr-meal .kr-dish{margin-left:7%;aspect-ratio:1}
+.busan-trip-hotel{grid-area:hotel;display:flex;align-items:center;gap:24px;margin-top:34px;border-top:1px solid var(--kr-line);padding-top:24px}
+.busan-trip-hotel .korea-photo-window{flex:0 0 108px;height:115px;--korea-focus:48% 10%}
+.busan-hotel-info h5{font:600 1.38rem/1.45 var(--mincho);margin:0 0 5px}
+.busan-hotel-info p{font-size:1rem;line-height:1.7}
+.busan-hotel-info p:last-child{margin-top:4px;color:var(--kr-muted);font-size:.94rem}
+.busan-hotel-info a{font-weight:500;font-family:var(--label-face);border-bottom:1px solid}
+.busan-trip-inquire{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:25px;padding:44px max(6vw,22px) 60px;text-align:center}
+.busan-trip-inquire p{color:var(--kr-muted);font-size:.94rem}
+.busan-trip-inquire .korea-inquiry{min-width:230px}
+/* The two shorter route essays retain a street detail and a second viewpoint. */
+.korea-essay{--essay-ink:#393027;--essay-muted:#665446;display:grid;grid-template-columns:1.45fr .65fr .75fr;grid-template-areas:'lead title title' 'lead notes detail';grid-template-rows:auto 1fr;align-items:start;gap:clamp(24px,3vw,54px);padding:clamp(48px,5vw,86px) max(6%,(100vw - 1350px)/2);color:var(--essay-ink);background:#e6dfd1}
+.korea-essay--jeju{--essay-ink:#173d41;--essay-muted:#43615c;grid-template-columns:1fr 1.5fr;grid-template-areas:'title lead' 'notes lead' 'detail lead';background:#e0ebdf}
+.korea-essay-title{grid-area:title}
+.korea-essay-title p,.korea-essay-photo figcaption{color:var(--essay-muted);font:500 .9375rem/1.6 var(--label-face)}
+.korea-essay-title h4,.korea-trip-overview h3{margin:10px 0 0;font:600 clamp(2rem,3.8vw,4.6rem)/1.24 var(--mincho)}
+.korea-essay-title h4 span{display:block}
+.korea-essay-main{grid-area:lead}
+.korea-essay-detail{grid-area:detail}
+.korea-essay-photo figcaption{padding-top:10px}
+.korea-essay-main button{aspect-ratio:1.18}
+.korea-essay-detail button{aspect-ratio:.85}
+.korea-essay--jeju .korea-essay-detail button{aspect-ratio:2.25}
+.korea-essay-notes{grid-area:notes}
+.korea-trip-overview{width:var(--kr-max);margin:auto;padding:48px 0 64px}
+.korea-trip-overview h3{font-size:clamp(1.9rem,3.1vw,3.1rem)}
+.korea-plan-line{display:flex;list-style:none;gap:32px;padding:0;margin:32px 0}
+.korea-plan-line li{flex:1;padding-top:13px;border-top:1px solid var(--kr-line)}
+.korea-plan-line strong{font:600 1.3rem/1.7 var(--mincho)}
+
+.guide-korea,.korea-plan{scroll-margin-top:var(--kr-bar)}
+.guide-bar nav [data-busan-open]{position:relative;min-height:44px;white-space:nowrap;font:500 .9375rem/1.4 var(--label-face)}
+.guide-bar nav [data-busan-open]::after{content:"";position:absolute;inset:auto 0 4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.guide-bar nav [data-busan-open]:hover::after{transform:scaleX(1)}
+.guide-bar:has([href="#plan-korea"]) .guide-country{border:0;border-radius:0;padding-right:0}
+.guide-bar:has([href="#plan-korea"]) .guide-country:hover{background:transparent;color:#a24226}
+.guide-bar nav a[href="#plan-korea"]::after{transform:scaleX(0)}
+.guide-bar nav a[href="#plan-korea"]:hover::after{transform:scaleX(1)}
+.busan-trip-title p:first-child span:last-child{color:#f5ddb1;font:500 1rem/1.4 var(--label-face);transform:none}
+.kr-feature-links a{font:500 1rem/1.5 var(--label-face);display:inline-flex;color:#fff1d1;align-items:center;min-height:43px;border-bottom:1px solid #fff1d18a}
+.kr-feature-links a:hover{border-color:#fff1d1}
+.kr-bridge img{object-position:54% 44%}
+.kr-sequence{grid-area:route}
+.kr-travel-note{border-top:1px solid var(--kr-line);padding-top:14px;margin-top:19px;color:var(--kr-muted);font-size:.94rem!important;line-height:1.65!important}
+.kr-travel-note strong{display:block;font:500 1rem/1.6 var(--label-face);color:var(--accent-ink);margin-bottom:3px}
+.kr-meal figcaption{margin:0;letter-spacing:0;color:inherit}
+.kr-sight figcaption{margin:0;letter-spacing:0}
+.kr-spread{grid-template-rows:auto auto 1fr auto auto}
+.busan-day--2 .kr-sight .korea-photo-window{clip-path:polygon(0 25%,5% 25%,11% 22%,17% 19%,24% 12%,30% 5%,36% 2%,49% 4%,57% 3%,61% 0,100% 0,100% 100%,0 100%);aspect-ratio:1.6}
+.busan-day--3 .kr-sight{display:grid;gap:8px;grid-template-columns:35% 1fr}
+.busan-day--3 .kr-sight .korea-photo-window{aspect-ratio:auto;height:clamp(348px,30vw,450px);--korea-focus:76% 50%}
+.busan-day--3 .kr-sight .kr-second{--korea-focus:52% 55%}
+.busan-day--4 .kr-sight .korea-photo-window{aspect-ratio:1.53}
+.busan-day .kr-meal h5 [lang=ko]{padding-left:0;margin-left:10px}
+.kr-provisions{grid-area:board;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-top:19px;margin-top:clamp(26px,2.5vw,40px);border-top:1px solid var(--kr-line);gap:16px}
+.kr-provisions div{display:flex;gap:14px;align-items:baseline}
+.kr-provisions dt{display:inline-block;color:var(--accent-ink);font:500 .94rem/1.5 var(--label-face);white-space:nowrap}
+.kr-provisions dd{font:400 1rem/1.6 var(--tc);text-wrap:balance}
+.kr-brief{padding:0 clamp(22px,3.5vw,48px) 32px;width:min(96vw,845px);color:#183941;background:#fcfaf3;font:400 1rem/1.6 var(--tc);border-radius:0;max-height:91dvh}
+.kr-brief-head{display:flex;position:sticky;top:0;z-index:1;align-items:center;justify-content:space-between;background:#fcfaf3;gap:16px;padding:24px 0 10px}
+.kr-brief-head h2{margin:0;font:600 clamp(1.7rem,2.8vw,2.34rem)/1.4 var(--mincho);color:#183941}
+.kr-brief .dismiss{position:static;border-radius:0;flex:none}
+.kr-brief .dismiss:focus-visible{background:#eae7db;outline:1px solid #476662;outline-offset:-4px}
+.guide-bar nav [data-busan-open]:focus-visible{outline:none;color:#713220;box-shadow:inset 0 -3px #95432c}
+.kr-brief>p{line-height:1.65;font-size:1rem;letter-spacing:0;color:#814632}
+.kr-brief ol,.kr-brief dl{list-style:none;margin:21px 0 0;padding:0}
+.kr-brief ol a{display:grid;align-items:center;gap:18px;grid-template-columns:66px 15% minmax(0,1fr);padding:13px 0;border-top:1px solid #1d41412e;transition:background-color .27s}
+.kr-brief ol a:hover{background:#eeefe8}
+.kr-brief ol img{width:100%;aspect-ratio:1.42;height:auto}
+.kr-brief-index{font:400 1.33rem/1.3 "Corner Hand",Gloock,serif;color:#944126}
+.kr-brief-row{font-size:1rem}
+.kr-brief-row>strong{display:flex;align-items:baseline;gap:16px;margin-bottom:2px;font:600 1.24rem/1.5 var(--mincho)}
+.kr-brief-row>strong span{font:500 .94rem var(--label-face);color:#914728}
+.kr-brief-row>span{display:flex;flex-wrap:wrap;gap:0 16px}
+.kr-brief-menu{margin-top:3px;color:#425a5c;font-size:.9rem}
+.kr-brief-menu b{color:#904127;margin-right:6px;font-weight:500}
+.kr-brief .kr-brief-end{border-top:1px solid #1d41412e;padding-top:15px;font-size:.94rem}
+.kr-air{display:grid;grid-template-columns:1fr 1fr;gap:20px;background:#e5ece9;margin-top:16px;padding:22px 24px}
+.kr-air h3{font:500 1.06rem/1.5 var(--label-face);letter-spacing:0}
+.kr-air h3 span{display:block;color:#805331;font:600 1.18rem/1.5 var(--mincho);margin-bottom:5px}
+.kr-air p{font-size:.94rem;line-height:1.65;margin-top:8px}
+.kr-brief dl>div{display:grid;grid-template-columns:9em 1fr;gap:10px;padding:12px 0;border-bottom:1px solid #1d41412e}
+.kr-brief dt{font:500 1rem/1.6 var(--label-face);color:#87452a}
+.kr-ask{padding:12px 32px;margin-top:24px;background:#153944;color:#fffbef;transition:background .3s}
+.kr-ask:hover{background:#a24226}
+@media (max-width:1120px){
+ .kr-provisions div{flex-direction:column;gap:4px}
+ .guide-korea{--kr-max:min(92vw,1200px)}
+ .kr-spread{column-gap:4vw}
+ .kr-meal figcaption{padding-top:40px}
+ .kr-meal .kr-dish{margin-top:-18%}
+ .kr-day-title h4{font-size:clamp(1.68rem,3.1vw,2.35rem)}
+ .busan-day-stops{gap:11px;margin-top:20px}
+ .busan-day-stops li{gap:11px}
+ .busan-day-stops p,.kr-meal p{line-height:1.69}
+ .kr-day-title .kr-path{font-size:.94rem}
+}
+@media (min-width:801px) and (max-width:990px){
+ .kr-spread{--art-size:48%}
+ .kr-sight .korea-photo-window,.busan-day--2 .kr-sight .korea-photo-window,.busan-day--4 .kr-sight .korea-photo-window,.busan-day--5 .kr-sight .korea-photo-window{aspect-ratio:1.3;clip-path:none}
+ .kr-meal{display:block;margin-top:22px}
+ .kr-meal .kr-dish,.busan-day:nth-child(even) .kr-dish,.busan-day--3 .kr-meal .kr-dish{width:45%;margin:-15% 6% 9px 0;float:left}
+ .busan-day:nth-child(even) .kr-dish{float:right;margin:-15% 0 9px 6%}
+ .kr-meal figcaption{padding-top:19px}
+ .kr-meal h5 [lang=ko]{display:block;margin:2px 0 0!important}
+ .busan-day--3 .kr-sight{display:block}
+ .busan-day--3 .kr-sight .kr-second{position:absolute;height:42%;width:37%;right:16px;top:-18px;z-index:2;border:5px solid #fffbed;rotate:3deg}
+}
+@media(max-width:800px){
+ .guide-korea{--kr-max:min(92vw,610px)}
+ .kr-spread,.busan-day:nth-child(even) .kr-spread{
+   display:grid;grid-template-columns:1fr;grid-template-rows:auto;grid-template-areas:'title' 'view' 'food' 'route' 'hotel' 'board';padding-block:36px;
+ }
+ .kr-sight{margin:22px 0 0}
+ .kr-day-title{padding-top:0}
+ .kr-day-title h4{font-size:clamp(1.56rem,7vw,2.2rem);margin:9px 0}
+ .kr-day-title p:first-child{font-size:1rem}
+ .kr-day-title p:first-child span:first-child{font-size:1.6rem}
+ .kr-day-title p:first-child span:first-child::after{width:30px}
+ .kr-day-title .kr-path{font-size:.91rem;line-height:1.6}
+ .kr-sight figcaption{padding-top:7px;font-size:.85rem}
+ .kr-meal,.busan-day--2 .kr-meal,.busan-day--4 .kr-meal{gap:16px;grid-template-columns:38% 1fr}
+ .busan-day--2 .kr-meal,.busan-day--4 .kr-meal{grid-template-columns:1fr 38%}
+ .kr-meal .kr-dish,.busan-day:nth-child(even) .kr-dish,.busan-day--3 .kr-meal .kr-dish{aspect-ratio:.86;margin-top:-17%;margin-left:0;border-width:5px}
+ .kr-meal figcaption{padding-top:34px}
+ .kr-meal .kr-mealtime{font-size:.875rem;margin-bottom:3px}
+ .kr-meal h5{font-size:1.38rem;line-height:1.45;margin-bottom:6px;letter-spacing:0}
+ .busan-day .kr-meal h5 [lang=ko]{display:inline-block;margin-left:6px;font-size:.875rem}
+ .kr-meal figcaption p:last-child{font-size:1rem;line-height:1.64}
+ .busan-day-stops{border-top:1px solid var(--kr-line);padding-top:20px;margin-top:25px}
+ .busan-day-stops li{gap:16px}
+ .kr-provisions{grid-template-columns:1fr 1fr;gap:14px 7px;margin-top:20px}
+ .kr-provisions dd{font-size:.96875rem}
+ .kr-provisions dt{font-size:.89rem}
+ .busan-trip-hotel{align-items:flex-start;gap:15px;margin-top:20px;padding-top:17px}
+ .busan-trip-hotel .korea-photo-window{flex-basis:28%;height:auto;aspect-ratio:.72}
+ .busan-hotel-info h5{font-size:1.21rem}
+ .busan-hotel-info p{line-height:1.67}
+ .busan-day--2 .kr-sight{margin-top:10px}
+ .busan-day--3 .kr-sight .korea-photo-window{height:clamp(204px,58vw,356px)}
+ .busan-stations a{gap:4px;flex-direction:column}
+ .busan-stations a strong{font-size:1rem}
+ .busan-stations a span{font-size:.92rem}
+ .kr-brief ol a{grid-template-columns:15% minmax(0,1fr);gap:16px}
+ .kr-brief-index{display:none}
+ .kr-brief-row>strong:before{content:counter(list-item) " 日";color:#93432d;font:500 .94rem/1.3 var(--label-face)}
+ .kr-brief-row>strong{font-size:1.15rem;gap:10px}
+ .kr-brief dl>div{grid-template-columns:1fr;gap:3px}
+ .kr-brief-head{padding-top:16px}
+ .kr-air{padding:16px;gap:16px;grid-template-columns:1fr}
+ .korea-essay,.korea-essay--jeju{padding:30px max(5%,(100% - 610px)/2);grid-template-columns:1fr 1fr;grid-template-areas:'title title' 'lead lead' 'notes detail';gap:16px}
+ .korea-essay-title h4 span{display:inline}
+ .korea-essay-main button{aspect-ratio:1.55}
+ .korea-essay-detail button,.korea-essay--jeju .korea-essay-detail button{aspect-ratio:.87}
+ .korea-plan-line{flex-direction:column;gap:20px}
+}
+@media(max-width:720px){
+ .guide-bar nav [data-busan-open]{font-size:.875rem}
+ .guide-bar nav [data-busan-open] span{display:none}
+ .guide-bar:has([href="#plan-korea"]) .guide-country{padding-inline:0;gap:4px}
+ .guide-bar nav a[href="#plan-korea"]{font-size:.875rem}
+ .guide-korea{--kr-max:min(calc(100% - 42px),530px)}
+ .busan-trip-title{padding:30px 0 25px}
+ .busan-trip-title h3{font-size:clamp(1.85rem,7.9vw,2.5rem);margin:15px 0 11px}
+ .busan-trip-title p:first-child span:last-child{font-size:.91rem}
+ .busan-trip-title .busan-trip-deck{font-size:1rem;max-width:100%;line-height:1.7}
+ .kr-bridge.korea-photo-window{display:block;top:0;width:100%;position:relative;height:clamp(142px,43vw,265px);mask-image:linear-gradient(180deg,black 72%,transparent)}
+ .kr-bridge img{object-position:50% 51%}
+ .busan-trip-title{margin-top:-20px;padding-top:8px}
+ .kr-feature-links{margin-top:13px}
+ .kr-brief ol a{display:flex;align-items:flex-start;gap:0;position:relative}
+ .kr-brief ol a img{display:none}
+ .kr-brief-row{font-size:.94rem}
+ .kr-brief-row>strong:before{content:"第 " counter(list-item) " 天"}
+ .kr-brief-row>strong span{margin-left:auto}
+ .kr-brief{padding-inline:19px}
+ .kr-brief h2{font-size:1.58rem}
+ .kr-brief dl{margin-top:10px}
+}
+@media(max-width:365px){
+ .guide-bar:has([href="#plan-korea"]) .guide-home img{width:55px}
+ .guide-bar:has([href="#plan-korea"]) nav{gap:9px}
+ .busan-stations a strong{font-size:.9rem}
+ .busan-stations a span{font-size:.85rem}
+ .guide-korea{--kr-max:calc(100% - 32px)}
+ .kr-meal h5{font-size:1.24rem}
+ .busan-day .kr-meal h5 [lang=ko]{display:block;margin:3px 0}
+ .kr-brief-row>strong{gap:6px}
+ .kr-brief-row>strong span{font-size:.82rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .guide-korea *, .guide-korea *::after,.guide-korea *::before,.kr-brief{transition:none!important;animation:none!important}
+}

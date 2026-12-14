@@ -1,0 +1,200 @@
+/* Corner / the travel desk */
+.svc-icon{display:inline-block;width:24px;height:24px;vertical-align:middle;flex:none;transition:transform .41s var(--ease)}
+.svc-links{display:flex;align-items:stretch;justify-content:space-between;line-height:1.35;font:500 clamp(15px,1.12vw,18px)/1.42 var(--label-face);color:#173d42}
+.svc-links a{display:flex;align-items:center;gap:10px;position:relative;min-height:50px;padding:3px 10px;justify-content:center;transition:color .33s}
+.svc-links a:first-child{padding-left:0}
+.svc-links a:last-child{padding-right:0}
+.svc-links small{display:block;font:400 13px/1.35 var(--tc);letter-spacing:.035em;white-space:nowrap}
+.svc-links a:hover,.svc-links a:focus-visible,[data-other-trip]:hover{color:#a13d23}
+.svc-links a:hover svg{transform:translateY(-3px) rotate(-6deg)}
+.svc-links a:before{content:"";position:absolute;top:100%;height:1px;left:0;right:0;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.svc-links a:hover:before{transform:scaleX(1)}
+.svc-links [data-chat] svg{color:#257058}
+[data-other-trip],.add-details{display:inline-flex;gap:10px;align-items:center;font:500 15px/1.4 var(--label-face);color:#864125;min-height:42px}
+[data-other-trip] svg,.add-details svg{width:21px}
+[data-other-trip]:hover svg,.add-details:hover svg{transform:translateX(5px)}
+.dock{position:relative;background:#f9f7ec;color:#163e47;padding:24px var(--gutter) 62px}
+.dock .dock-note{text-align:center;color:#52696c;font-size:.9rem;margin:0 auto 32px}
+.dock-inner{margin:0 auto;max-width:1320px;display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:clamp(28px,5.4vw,96px)}
+.open-chart{position:relative;display:flex;align-items:center;gap:clamp(15px,1.75vw,36px);min-height:154px;text-align:left;isolation:isolate}
+.open-chart>.svc-icon{margin-left:auto;width:40px;height:40px;color:#a44626}
+.open-chart:hover>.svc-icon{transform:translateX(7px)}
+.dock-title small,.dock-title b{display:block}
+.dock-title small{color:#944621;font:500 15px/1.5 var(--label-face);margin-bottom:.55em;letter-spacing:.115em}
+.dock-title b,.dock-lead b{font:600 clamp(23px,2vw,36px)/1.38 var(--mincho);white-space:nowrap;letter-spacing:.045em}
+.dock-title b{position:relative}
+.dock-title b:after{position:absolute;top:118%;left:0;right:0;content:"";height:6px;background:#a23b25;clip-path:polygon(0 80%,15% 30%,44% 0,100% 30%,81% 70%,28% 62%,5% 99%);transform:scaleX(.94);transform-origin:left;transition:transform .55s var(--ease)}
+.open-chart:hover b:after,.open-chart:focus-visible b:after{transform:scaleX(1) rotate(-.8deg)}
+.dock-paper{position:relative;flex:none;width:33%;max-width:208px;aspect-ratio:1.44;display:flex;transform:rotate(-7deg);filter:drop-shadow(3px 10px 6px #25383b2d);transition:transform .6s var(--ease)}
+.dock-paper i{width:33.333%;height:100%;background:#fbf6da url('media/worlds/busan-coast.svg') 0 50%/300% 100% no-repeat;box-shadow:inset 0 0 0 2px #fff9ea;transform:skewY(-10deg);transition:transform .62s var(--ease),filter .65s}
+.dock-paper i:nth-child(2){background-position:50% 50%;transform:skewY(10deg);filter:brightness(.89)}
+.dock-paper i:last-child{background-position:100% 50%}
+.open-chart:is(:hover,:focus-visible) .dock-paper{transform:rotate(-2deg) translateY(-5px) scale(1.07)}
+.open-chart:is(:hover,:focus-visible) .dock-paper i{transform:none;filter:none}
+.dock-contact{border-left:1px solid #967b5954;padding-left:clamp(28px,4vw,72px)}
+.dock-lead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.dock-lead b{font-size:clamp(22px,1.64vw,30px)}
+.dock-channels{border-top:1px solid #967b5954;padding-top:12px}
+.service-strip{max-width:610px;width:100%;border-top:1px solid #92755450;padding-top:16px}
+.service-strip [data-other-trip]{margin-top:14px}
+#consult:not(.lake){padding:clamp(24px,2.25vw,40px) clamp(22px,3vw,52px);max-height:94dvh;width:min(94vw,610px)}
+#consult:not(.lake) .ask-heading{margin-bottom:18px}
+.svc-short{border-block:1px solid #90846847;margin:0 0 17px;padding:8px 0}
+.form-channels{font-size:15px}
+#consult:not(.lake) label{margin-bottom:12px}
+#consult .svc-where{display:flex;align-items:center;justify-content:space-between}
+#consult .svc-where label{margin:0}
+.svc-places{appearance:auto;border:0;color:#8f4025;font:500 15px/1.4 var(--label-face);border-radius:0;background:transparent;max-width:10em;text-align:right;cursor:pointer;padding-block:6px}
+#consult .svc-topics{display:grid;grid-template-columns:repeat(3,1fr);gap:3px 8px;border:none;border-top:1px solid #dbcdb6;margin:6px 0 15px;padding:8px 0 0}
+#consult .svc-topics legend{padding:0 .75em 0 0;font:500 15px/1.4 var(--label-face)}
+#consult .svc-topics small{color:#6d6250;font-size:13px;margin-left:6px}
+#consult .svc-topics label{position:relative;display:flex;align-items:center;gap:8px;min-height:35px;cursor:pointer;margin:0;font:400 15px/1.5 var(--tc)}
+#consult .svc-topics input{appearance:auto;display:block;width:17px;min-height:17px;height:17px;padding:0;margin:0;accent-color:#235960;box-shadow:none;flex:none}
+#consult .svc-topics input:focus-visible{outline:2px solid #96552e;outline-offset:2px}
+#consult .svc-topics label:has(:checked){color:#8b391f}
+#consult .draft-options{display:flex;align-items:center;justify-content:space-between;font:500 14px/1.6 var(--label-face)}
+#consult .draft-options a{border-bottom:1px solid}
+#consult:not(.lake) .pair{grid-template-columns:1fr 1fr;gap:12px}
+#consult:not(.lake) form>.action{justify-content:center}
+@media (max-width:1120px){
+ .dock{padding-inline:4vw}.dock-inner{gap:30px}
+ .dock-contact{padding-left:20px}.dock-paper{width:28%}.dock-channels{font-size:15px}
+ .dock-channels a{gap:6px;padding:0 6px}
+}
+@media (max-width:920px){
+ .dock-inner{grid-template-columns:1fr;gap:22px;max-width:550px}
+ .dock{padding:19px max(5vw,18px) 34px}.dock .dock-note{margin-bottom:18px;text-align:left}
+ .dock-contact{padding:16px 0 0;border-top:1px solid #967b5954;border-left:none}
+ .open-chart{min-height:116px;gap:18px}.dock-paper{width:33%}
+ .dock-lead{margin-bottom:6px}.dock-channels{padding:4px 0;border:none}
+}
+@media (max-width:540px){
+ .dock-title b,.dock-lead b{font-size:clamp(18px,5.34vw,25px)}.dock-title small{font-size:14px}
+ .open-chart{min-height:98px;gap:11px}.open-chart>.svc-icon{width:26px}
+ .svc-links{font-size:14px}.svc-links a{flex-direction:column;align-items:center;gap:5px;min-height:56px;text-align:center;padding:0 4px}
+ .svc-links small{font-size:12px;line-height:1.4}
+ .svc-short{padding:11px 0 5px;margin-bottom:8px}
+ .svc-links svg{width:21px;height:21px}
+ #consult:not(.lake){padding:22px 18px}
+ #consult .svc-topics label{font-size:14px;gap:4px}
+ #consult:not(.lake) .ask-heading{margin-bottom:12px}
+ #consult:not(.lake) .pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #consult:not(.lake) .quantity{grid-template-columns:34px 1fr 34px}
+}
+@media (max-width:356px){#consult .svc-topics{grid-template-columns:repeat(2,1fr)}.dock-paper{width:28%}.open-chart{gap:8px}.open-chart>.svc-icon{width:23px}}
+/* Busan / one paper map, five actual locations and a stack of postcards */
+#harbour{--card:#fffdf5;--sea:#184449;--red:#a23f20;--map-paper:#fbf5e9;padding:0;
+ width:min(95vw,1280px,max(970px,148dvh));max-height:96dvh;color:var(--sea);background:var(--map-paper);
+ box-shadow:0 22px 85px #081e2740;scrollbar-width:thin}
+#harbour::backdrop{backdrop-filter:blur(9px);background:#062126b3}
+#harbour .dismiss{top:12px;right:15px;z-index:4}
+.chart-desk{position:relative;container-type:inline-size}
+.chart-upper,.chart-last{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.chart-upper{min-height:68px;padding:8px 85px 8px 3.2%}
+#harbour h2{margin:0;font:600 clamp(23px,2.5cqw,36px)/1.4 var(--mincho);letter-spacing:.075em}
+.chart-stage{position:relative;isolation:isolate;display:flex;align-items:center;perspective:1600px;overflow:clip;background:#64b0bb}
+.chart-stage:before{position:absolute;inset:0;content:"";background:linear-gradient(137deg,#acded3,#74c2c6 49%,#549dab);z-index:-2}
+.chart-surface{flex:0 0 66%;position:relative}
+.chart-surface:after{content:"";position:absolute;left:100%;width:52%;height:100%;top:0;
+ background:url('media/worlds/busan-coast.svg') right center/192.3% 100% no-repeat;transform:scaleX(-1);mask-image:linear-gradient(90deg,transparent 62%,black 100%);pointer-events:none}
+.harbour-map{position:relative;isolation:isolate;aspect-ratio:900/694;container-type:inline-size}
+.harbour-map>img,.itinerary-ink,.chart-pins{position:absolute;inset:0;width:100%;height:100%}
+.itinerary-ink{pointer-events:none}
+.harbour-map:after{position:absolute;inset:0;content:"";background:linear-gradient(90deg,#fff5c012 0%,transparent 30%,#73430b18 32.9%,#ffffff30 33.1%,transparent 36%,transparent 64%,#fff2df35 66.55%,#85572020 66.8%,transparent 75%);pointer-events:none}
+.chart-script{position:absolute;top:8.5%;left:6.7%;font:400 10cqw/1 'Corner Hand',cursive;color:#1d5255;transform:rotate(-8deg)}
+.chart-script span{position:absolute;left:104%;top:18%;font:600 2.36cqw/1.11 var(--mincho);writing-mode:vertical-rl;background:#a4432d;color:#fff1d5;outline:1.3px solid #ab5033;outline-offset:2px;padding:3px .1em;transform:rotate(12deg)}
+.chart-pin{position:absolute;display:flex;align-items:center;min-height:45px;gap:6px;transform:translate(-50%,-50%);white-space:nowrap;color:#1a3940;z-index:1}
+.chart-pin b{display:grid;place-items:center;background:#154354;color:#fff7da;box-shadow:0 2px 4px #20322b35;
+ width:clamp(24px,5cqw,42px);aspect-ratio:1;line-height:1;border:2px solid #fffee6;
+ border-radius:50% 47% 49% 46%;font:400 clamp(14px,2.95cqw,25px)/1 Gloock,serif;
+ transition:transform .46s var(--ease),background .4s,box-shadow .5s}
+.chart-pin span{font:600 clamp(14px,3.25cqw,26px)/1.3 var(--mincho);letter-spacing:.035em;text-shadow:0 0 3px #fff8db,0 0 10px #fffee8,1px 1px #fff7d9,-1px -1px #fff7d9}
+.chart-pin:is([aria-pressed=true],:hover,:focus-visible) b{background:#c24925;box-shadow:0 0 0 4px #fff5c794,0 6px 12px #4f29094d;transform:translateY(-4px) rotate(-8deg)}
+.chart-pin:is([aria-pressed=true],:hover) span{color:#832611}
+.mapcredit{position:absolute;bottom:6px;right:4%;padding:2px 6px;color:#133e42;background:#fcfae3ca;font:400 11px/1.35 var(--tc);z-index:2}
+.postcard-stack{position:relative;isolation:isolate;flex:0 0 33%;margin:3% 3.6% 3% -2.6%;padding:1.2% 1.75% 1.5%;z-index:1;
+ filter:drop-shadow(0 15px 13px #17434240);color:var(--sea)}
+.postcard-stack:before,.postcard-stack:after{content:"";position:absolute;inset:0;background:var(--card);z-index:-1}
+.postcard-stack:before{transform:rotate(3deg) translate(1.3%,.4%);background:#eeddbd;box-shadow:0 1px 0 #866647;z-index:-2}
+.postcard-stack:after{box-shadow:0 3px 7px #183b3f2b}
+.day-flip{display:flex;justify-content:space-between;align-items:center;margin:0 -5px 8px}
+.day-flip button{display:grid;place-items:center;min-width:44px;height:42px}
+.day-flip button:first-child{transform:rotate(180deg)}
+.day-flip button:hover svg{transform:translateX(4px);color:var(--red)}
+.day-flip .svc-icon{width:27px;height:27px}
+.postday{font:400 clamp(22px,2.45cqw,34px)/1 'Corner Hand',cursive;color:var(--red);transform:rotate(-4deg)}
+.postcards{touch-action:pan-y}
+.stamp-view{position:relative;width:100%;aspect-ratio:1.87;background:#dce5de}
+.stamp-view>img{object-fit:cover}
+.stamp-dish{position:absolute;display:block;width:35%;aspect-ratio:1;right:-2.5%;bottom:-19%;border:5px solid #fffdf5;transform:rotate(6deg);box-shadow:1px 4px 9px #42412e36}
+.postcard-info{padding:4.9% 0 0}
+#harbour .postcard-info h3{font:600 clamp(20px,2.02cqw,28px)/1.42 var(--mincho);letter-spacing:.02em}
+.postcard-info p{margin:10px 0 13px;min-height:2.8em;font:400 clamp(14px,1.28cqw,17px)/1.6 var(--tc);text-wrap:pretty}
+.at-table{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:6px;padding:12px 0;border-block:1px dashed #79592a54;
+ font:600 clamp(16px,1.56cqw,21px)/1.4 var(--mincho);color:#963c24}
+.at-table span{font:400 clamp(13px,1.14cqw,16px)/1.5 var(--tc);color:#315457}
+.at-table .ic{width:15px;height:15px;margin-left:4px}
+.at-table:hover span{text-decoration:underline;text-underline-offset:.25em}
+#harbour .add-details{display:flex;justify-content:space-between;width:100%;padding:7px 0;margin-top:6px;color:#184449;font-size:clamp(15px,1.32cqw,17px)}
+#harbour .add-details:hover{color:var(--red)}
+.chart-last{padding:13px 3.2%;gap:4%}
+.chart-last>span{font:600 clamp(21px,1.95cqw,28px)/1.5 var(--mincho);letter-spacing:.1em}
+.chart-channels{width:72%;justify-content:space-around}
+.chart-channels a{flex:1}
+.chart-channels a+a{border-left:1px solid #98735847}
+@media (max-width:870px){
+ #harbour{width:min(97vw,580px)}
+ .chart-upper{min-height:63px;padding:6px 62px 6px 4%}
+ #harbour .dismiss{top:10px;right:7px}
+ #harbour h2{font-size:22px;letter-spacing:.025em}
+ .chart-upper [data-other-trip]{font-size:14px;gap:0}
+ .chart-upper .svc-icon,.chart-last>span,.chart-surface:after{display:none}
+ .chart-stage{display:flow-root}
+ .chart-surface{width:100%}.chart-pin{gap:4px}
+ .postcard-stack{width:91%;margin:0 auto 17px;padding:3px 14px 5px}
+ .postcard-stack:before{transform:rotate(1.85deg)}
+ .day-flip{margin:0 -6px 4px}.day-flip button{height:37px}
+ .postday{font-size:23px}.day-letter{display:grid;align-items:start;grid-template-columns:34% 1fr;gap:5%}
+ .stamp-view{aspect-ratio:1/1.02}
+ .stamp-dish{width:61%;bottom:-19%;right:-3%;border-width:3px}
+ .postcard-info{padding:0}
+ #harbour .postcard-info h3{font-size:20px;line-height:1.3}
+ .postcard-info p{margin:4px 0 6px;min-height:0;line-height:1.46;font-size:14px}
+ .at-table{display:block;font-size:16px;line-height:1.25;border-bottom:0;padding:7px 0 8px}
+ .at-table span{display:block;font-size:13px;margin-top:2px}
+ #harbour .add-details{margin:6px 0 0;border-top:1px solid #b8b0a2}
+ .chart-last{position:sticky;bottom:0;background:var(--map-paper);padding:10px 0;box-shadow:0 -2px 12px #21424014}
+ .chart-channels{width:100%}.chart-channels a{gap:4px}
+ .mapcredit{font-size:10px;bottom:5px;right:3%}
+}
+@media (max-width:440px){
+ #harbour h2{font-size:19px}
+ .chart-upper{padding-right:49px}
+ .chart-upper [data-other-trip]{font-size:14px}
+ .chart-pin{gap:3px}.chart-pin span{letter-spacing:0}
+}
+@media (max-height:510px){.chart-last{position:relative}}
+@media (prefers-reduced-motion:no-preference) {
+ #harbour[open]{animation:paper-open .46s var(--ease)}
+ #harbour[open] .chart-surface{animation:chart-open .74s var(--ease) both;transform-origin:0% 50%}
+ #harbour[open] .postcard-stack{animation:card-land .75s .14s var(--ease) both}
+ #harbour[open] .chart-pin{animation:mark-stop .48s calc(.25s + var(--order,0)*.065s) var(--ease) both}
+ .cp-2{--order:1}.cp-3{--order:2}.cp-4{--order:3}.cp-5{--order:4}
+ @keyframes paper-open{from{opacity:0;transform:translateY(15px)}}
+ @keyframes chart-open{from{opacity:.4;transform:rotateY(22deg) scaleX(.81)}}
+ @keyframes card-land{from{opacity:0;transform:translate(35px,22px) rotate(-4deg)}}
+ @keyframes mark-stop{from{opacity:0;translate:0 -11px}}
+}
+@media(prefers-reduced-motion:reduce){#harbour,#harbour *,.dock *,#consult .svc-links *{animation:none!important;transition:none!important}}
+#consult:not(.lake) .svc-where label{margin:0}
+#consult:not(.lake) .svc-interest{display:flex;align-items:center;gap:7px;font:400 14px/1.5 var(--tc);color:#843f28;cursor:pointer}
+#consult:not(.lake) .svc-interest input{appearance:auto;display:block;width:17px;height:17px;min-height:17px;padding:0;accent-color:#25565b;flex:none}
+#consult:not(.lake) .svc-topics label{margin:0}
+#consult:not(.lake):has(.draft:not([hidden])) .svc-short{display:none}
+#consult .svc-places{-webkit-appearance:none;appearance:none;text-align-last:right;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m4 7 6 6 6-6' fill='none' stroke='%23874122' stroke-width='1.5'/%3E%3C/svg%3E") right center/16px 16px no-repeat;padding-right:20px}
+#consult:not(.lake) .draft-options{margin-top:6px}
+#consult:not(.lake) .draft-options a{padding:8px 0;border:0;text-decoration:underline;text-underline-offset:4px}
+@media (max-width:540px){
+ #harbour .postcard-stack{margin-top:4px}
+ #consult:not(.lake) .svc-topics label{min-height:39px}
+}

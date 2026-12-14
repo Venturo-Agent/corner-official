@@ -1,0 +1,427 @@
+/* Japan • springboard, editorial family & day folios */
+.atlas-japan,.japan48{
+ --sumi48:#1d383d;--aka48:#9c402b;--line48:#30494b3b;
+ --tide48:url(media/print48/wave.svg);--scales48:url(media/print48/scales.svg);
+ --brush48:url(media/print48/washi.webp);
+ --jp48:var(--mincho,serif);--measure48:min(85%,1300px);
+ --ease48:cubic-bezier(.19,.72,.21,1)
+}
+.motif48{position:absolute;display:block;pointer-events:none;aspect-ratio:1;background-image:url(media/print48/north.webp);background-repeat:no-repeat;background-size:200% 200%;clip-path:inset(1%);z-index:3}
+.m-winter{background-position:0 0}.m-tohoku{background-position:100% 0}.m-hokkaido{background-position:0 100%}.m-kanto{background-position:100% 100%}
+:is(.m-kansai,.m-shikoku,.m-kyushu,.m-okinawa){background-image:url(media/print48/south.webp)}
+.m-shikoku{background-position:100% 0}.m-kyushu{background-position:0 100%;background-size:216% 200%}.m-okinawa{background-position:100% 100%;background-size:185% 200%}
+body #places-japan.paint47{
+ display:block;padding:0;width:min(92%,1470px);margin:23px auto 36px;position:relative;isolation:isolate;
+ aspect-ratio:100/91;container-type:inline-size;color:var(--sumi48);scroll-margin-top:74px
+}
+body #places-japan.paint47:before{content:"";position:absolute;inset:0 -3%;background:var(--tide48) 60% 0/100px 50px;opacity:.24;mask-image:radial-gradient(ellipse 50% 20% at 3% 40%,#000,transparent),radial-gradient(ellipse 45% 17% at 93% 68%,black,transparent)}
+#places-japan .river48{position:absolute;inset:0 -4%;width:108%;height:100%;z-index:-1;stroke:#bc803e;stroke-width:1;opacity:.47;pointer-events:none;transform:translateY(calc(var(--step47,0)*32px))}
+#places-japan .place48{position:absolute;display:block;left:var(--x);top:var(--y);height:var(--h);width:var(--w);color:inherit;text-decoration:none;isolation:isolate;outline-offset:3px}
+#places-japan .scene48{position:absolute;inset:var(--inset48,0 0 14% 22%);display:block}
+#places-japan .scene48:before,.view48:before{content:"";position:absolute;pointer-events:none;inset:-5% -8% 26% 49%;z-index:-1;background:var(--scales48) center/54px 38px;opacity:.29;mask-image:radial-gradient(ellipse,#000 5%,transparent 72%)}
+#places-japan .aperture48{position:absolute;inset:0;overflow:hidden;display:block;mask:var(--shape48,var(--brush48) center/100% 100% no-repeat)}
+#places-japan .aperture48 img{width:100%;height:100%;object-fit:cover;object-position:var(--focus48,center);scale:1.085;transform:translateY(calc(var(--step47,0)*2%));transition:scale 1.2s var(--ease48)}
+#places-japan .scene48 .motif48{width:var(--size48,35%);inset:var(--loc48,auto -3% -12% auto);transform:translateY(calc(var(--step47,0)*-22px)) rotate(var(--rot48,0deg));transition:scale .85s var(--ease48),translate .85s var(--ease48)}
+#places-japan .ink48{position:absolute;inset:var(--txt48,19% auto auto 2%);z-index:2;white-space:nowrap;display:grid;justify-items:start;gap:.45cqw;text-align:left}
+#places-japan .ink48 i{font:italic 1.43cqw/1.4 Georgia,serif;letter-spacing:.015em;color:var(--aka48)}
+#places-japan .ink48 b{font:600 2.65cqw/1.32 var(--jp48);letter-spacing:.09em;writing-mode:vertical-rl}
+#places-japan .ink48 span{font:500 1.08cqw/1.8 var(--jp48);letter-spacing:.08em}
+#places-japan .ink48 em{display:flex;align-items:center;gap:.64em;color:var(--aka48);font:500 1cqw/1.75 var(--jp48)}
+#places-japan .ink48 em .ic{width:1.7em;height:1em;transition:translate .52s ease}
+#places-japan .p48-winter{--x:0%;--y:2%;--w:38%;--h:31%;--txt48:15% auto auto 2%;--loc48:auto 6% -12% auto;--size48:40%}
+#places-japan .p48-tohoku{--x:39%;--y:7%;--w:27%;--h:28%;--inset48:0 0 20% 20%;--shape48:radial-gradient(ellipse 50% 50%,#000 95%,transparent 100%);--loc48:auto -5% -10% auto;--size48:43%;--txt48:25% auto auto 0%}
+#places-japan .p48-hokkaido{--x:68%;--y:0%;--w:32%;--h:33%;--inset48:0 29% 19% 0;--txt48:18% 0 auto auto;--loc48:auto auto -13% -11%;--size48:46%;--focus48:50% 56%}
+#places-japan .p48-kanto{--x:3%;--y:34%;--w:45%;--h:30%;--inset48:3% 23% 4% 0;--txt48:20% 2% auto auto;--loc48:-7% auto auto -6%;--size48:28%}
+#places-japan .p48-kansai{--x:53%;--y:32%;--w:44%;--h:32%;--inset48:3% 0 12% 21%;--txt48:23% auto auto 0%;--loc48:-8% 0 auto auto;--size48:32%}
+#places-japan .p48-shikoku{--x:0%;--y:71%;--w:31%;--h:27%;--inset48:0 0 13% 23%;--txt48:20% auto auto 3%;--loc48:auto -6% -5% auto;--size48:41%;--shape48:radial-gradient(ellipse 50% 50%,#000 95%,transparent 100%)}
+#places-japan .p48-kyushu{--x:33%;--y:65%;--w:34%;--h:31%;--inset48:0 23% 19% 0;--txt48:25% 0 auto auto;--loc48:auto auto -12% 1%;--size48:38%}
+#places-japan .p48-okinawa{--x:69%;--y:70%;--w:31%;--h:30%;--inset48:0 0 23% 26%;--txt48:14% auto auto 0%;--loc48:auto 0 -14% auto;--size48:38%}
+#places-japan .place48:is(:focus-visible,:hover,[aria-current]) b{color:var(--aka48)}
+#places-japan .place48:is(:focus-visible,:hover) .aperture48 img{scale:1.16}
+#places-japan .place48:is(:focus-visible,:hover) .motif48{scale:1.065;translate:0 -8%}
+#places-japan .place48:is(:focus-visible,:hover) em .ic{translate:42% 0}
+body #plan-japan .choice47 header>div:after,body #plan-japan .choice47 header:after,body #plan-japan .choice47 header:before{display:none}
+body #plan-japan .choice47 header>img{mask:var(--brush48) center/100% 100% no-repeat;clip-path:none;border-radius:0}
+body #plan-japan .choice47 header{background:transparent}
+body #plan-japan .choice47 header>div{padding-right:5%}
+@media(max-width:960px){
+ body #places-japan.paint47{display:grid;aspect-ratio:auto;grid-template-columns:1fr 1fr;gap:3vw 1vw;margin:30px auto 65px}
+ #places-japan .place48[data-area]{position:relative;inset:auto;width:100%;height:37cqw;--inset48:0 0 10% 25%;--txt48:17% auto auto 1%}
+ #places-japan .place48:nth-of-type(even){translate:0 4cqw}
+ #places-japan .ink48{gap:.8cqw}
+ #places-japan .ink48 b{font-size:4.4cqw}
+ #places-japan .ink48 span,#places-japan .ink48 em{font-size:1.85cqw}
+ #places-japan .ink48 i{font-size:2.4cqw}
+}
+@media(max-width:600px){
+ body #places-japan.paint47{display:flex;flex-direction:column;gap:0;width:91%;margin:12px auto 28px}
+ #places-japan .place48[data-area]{height:63cqw;--inset48:2% 0 10% 30%;--txt48:12% auto auto 2%;translate:none;--size48:31%;--loc48:auto 3% -6% auto}
+ #places-japan .place48[data-area]:nth-of-type(even){--inset48:0 32% 10% 0;--txt48:14% 2% auto auto;--loc48:auto auto -6% 2%}
+ #places-japan .ink48{gap:1.3cqw}
+ #places-japan .ink48 i{font-size:4.75cqw}
+ #places-japan .ink48 b{font-size:8cqw}
+ #places-japan .ink48 span,#places-japan .ink48 em{font-size:3.85cqw}
+ #places-japan .p48-hokkaido .ink48,#places-japan .p48-okinawa .ink48{top:7%}
+ #places-japan .river48{opacity:.28;stroke-width:.6}
+}
+#plan-japan .choice47 header{color:var(--sumi48)}
+#plan-japan .choice47 header span,#plan-japan .choice47 header a:hover{color:var(--aka48)}
+#plan-japan .choice47 header i{font:italic clamp(23px,2.3vw,38px)/1 Gloock,Georgia,serif;transform:none}
+#plan-japan .choice47 header a{border-color:currentColor}
+@media(min-width:761px){body #plan-japan .choice47 header>img{width:53%;right:2%}}
+#places-japan .p48-kanto .aperture48,#places-japan .p48-okinawa .aperture48{mask:linear-gradient(transparent,#000 4%,#000 91%,transparent),linear-gradient(90deg,transparent,#000 5%,#000 92%,transparent);mask-composite:intersect}
+#places-japan .p48-kanto .aperture48{clip-path:ellipse(77% 89% at 70% 79%)}
+#places-japan .p48-hokkaido .aperture48{mask:radial-gradient(ellipse 52% 69% at 50% 67%,#000 86%,transparent 96%),linear-gradient(0deg,transparent 0%,#000 12%);mask-composite:intersect}
+#places-japan .p48-kyushu .aperture48{transform:scaleX(-1)}
+#places-japan .p48-kyushu .aperture48 img{transform:scaleX(-1)}
+/* A common reading measure keeps the same text and positions when the reader changes edition. */
+.directory article.japan48{--paper48:#f8f6f0;--paper47:var(--paper48);--accent:var(--aka48);--bar48:56px;--portrait48:1.68;--mainfont48:var(--jp48);background:var(--paper48);color:var(--sumi48);position:relative;isolation:isolate}
+.japan48 h1,.japan48 h2,.japan48 h3,.japan48 h4{font:600 clamp(28px,2.5vw,47px)/1.44 var(--mainfont48);letter-spacing:.056em;color:inherit;margin:0;text-wrap:balance}
+.japan48 p{font:400 clamp(16px,1.08vw,19px)/1.86 var(--label-face);letter-spacing:.028em;text-wrap:pretty}
+.japan48 :is(a,summary,button){transition:color .28s ease,background .45s ease;cursor:pointer}
+.japan48 :is(a,summary,button):hover{color:var(--aka48)}
+.japan48 :is(a,button):hover .i-arrow{transform:translateX(5px)}
+.japan48 :is(.entry48,.directory48,.feature48,.spread48,.board46,.stays48,.flights48,.end48,.more48){width:var(--measure48);margin-inline:auto}
+.japan48 .entry48{display:grid;grid-template-columns:39% 56%;align-items:center;gap:5%;padding:clamp(48px,5vw,95px) 0 clamp(40px,5vw,85px);position:relative}
+.entry48:before{content:'';position:absolute;inset:0 68% 20% -10%;z-index:-1;background:var(--tide48) center/91px auto;opacity:.27;mask-image:radial-gradient(ellipse 63% 68% at 0 0,#000,transparent)}
+.title48{font-size:15px;letter-spacing:.13em;color:var(--aka48)}
+.title48>a,.directory48 a{border-bottom:1px solid transparent}
+.title48>a:hover,.directory48 a:hover{border-bottom-color:currentColor}
+.title48 h1{font:500 clamp(48px,5.3vw,90px)/1.23 var(--mainfont48);margin:25px 0;color:var(--sumi48);letter-spacing:.13em}
+.title48 h1 span{display:block;font-size:clamp(27px,2.85vw,49px);letter-spacing:.07em;line-height:1.5;margin-top:.25em}
+.title48 p{color:var(--sumi48);max-width:25em}
+.quick48,.directory48,.style48,.more48{display:flex;align-items:center;gap:clamp(16px,2.4vw,43px);flex-wrap:wrap}
+.quick48{margin-top:28px;gap:clamp(15px,1.7vw,30px);color:var(--sumi48);font-size:16px;letter-spacing:.04em}
+.quick48>*{padding:7px 0;line-height:1.6;border-bottom:1px solid var(--line48)}
+.quick48 a:first-child{color:var(--aka48);border-bottom-color:currentColor}
+.quick48 button.open46{font:inherit;letter-spacing:inherit;color:inherit;background:none;border-radius:0}
+.hero48{position:relative;isolation:isolate;margin:0}
+.hero48>div{overflow:hidden;aspect-ratio:1.53;background:#d9d8cf}
+.hero48 img,.hotel48 img,.food48 button img,.view48 button img{display:block;object-fit:cover;width:100%;height:100%;transition:scale 1.18s var(--ease48)}
+.japan48 :is(.hero48:hover,.view48 button:hover,.food48 button:hover,.hotel48 button:hover) img{scale:1.055}
+.hero48 figcaption,.hotel48 figcaption,.sight48 figcaption{text-align:right;font-size:13px;line-height:1.65;letter-spacing:.08em;margin-top:8px;opacity:.86}
+.hero48 i{position:absolute;left:-5%;bottom:4%;font:italic clamp(62px,7.45vw,123px)/1 Gloock,Georgia,serif;color:#fff;letter-spacing:-.05em;mix-blend-mode:difference}
+.hero48 .motif48{width:20%;right:-5%;top:-7%}
+.japan48 .directory48{border-block:1px solid var(--line48);padding:13px 0;font-size:16px;letter-spacing:.055em}
+.directory48 a{line-height:2}
+.style48{margin-left:auto;gap:0;border:1px solid var(--line48)}
+.style48 button{font:500 14px/2.55 var(--label-face);color:inherit;letter-spacing:.08em;padding-inline:1.3em}
+.style48 button[aria-pressed=true],.style48 button:hover{color:#fff;background:var(--sumi48)}
+.feature48{display:grid;grid-template-columns:repeat(3,1fr);gap:6%;padding:clamp(35px,3.6vw,76px) 0}
+.feature48 h2{font-size:clamp(21px,1.66vw,30px);margin:6px 0 11px;letter-spacing:.05em}
+.feature48 p{font-size:16px}
+.feature48 small{font:italic 20px/1.1 Georgia;color:var(--aka48)}
+/* No reserved second row for a day illustration. The marker travels along the baseline. */
+.japan48 .pages46{overflow:visible;position:relative}
+.directory .japan48 .tab46{height:var(--bar48);position:sticky;top:0;z-index:16;padding:0 max(5%,(100vw - 1360px)/2);align-items:stretch;background:#fbfaf6fc;color:var(--sumi48);box-shadow:0 3px 9px #24383508;border-block:1px solid var(--line48);overflow-x:auto;scrollbar-width:none}
+.directory .japan48 .tab46 a{font:500 clamp(14px,1.14vw,17px)/1.5 var(--label-face);letter-spacing:.065em;display:flex;gap:.75em;justify-content:center;align-items:center;flex:1;padding:0 .4em;min-height:0;height:100%}
+.directory .japan48 .tab46 a i{font:italic 1.06em/1 Gloock,Georgia,serif;display:inline;color:inherit;letter-spacing:0;margin:0}
+.directory .japan48 .tab46 a:is([aria-current],:hover){color:var(--aka48)}
+.directory .japan48 .tab46 a:after,.japan48 .tab46:after,.japan48 .tab46:before,.japan48 .tab46 a:before{display:none}
+.directory .japan48 .tab46 .stitch46{position:absolute;left:0;bottom:0;display:block;width:min(9.5vw,140px);height:3px;background:var(--aka48);border:none;pointer-events:none}
+.switch48{position:relative;display:grid;align-items:center;min-width:111px;cursor:pointer;margin-left:2%}
+.switch48>span{display:flex;align-items:center;gap:.54em;justify-content:center;font-size:14px;padding:0 .2em 0 1em;border-left:1px solid var(--line48)}
+.switch48 b{font-weight:500;white-space:nowrap}
+.switch48 select{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;font-size:16px;opacity:0}
+.switch48:focus-within{outline:2px solid var(--aka48);outline-offset:-4px}
+.japan48 .day46.date48{position:relative;overflow:clip;scroll-margin-top:var(--bar48);padding:clamp(44px,4.2vw,78px) 0 clamp(27px,2.9vw,58px);background:var(--wash48,var(--paper48));color:inherit;isolation:isolate}
+.japan48 .date48:nth-of-type(even){--wash48:#eff1ed}
+.date48:before{content:"";position:absolute;inset:-4% 0;z-index:-1;background:var(--tide48) 0 0/104px;opacity:.29;mask-image:radial-gradient(ellipse 25% 51% at 0 40%,#000,transparent),radial-gradient(ellipse 21% 53% at 100% 92%,#000,transparent);transform:translateY(calc(var(--step47,0)*34px));pointer-events:none}
+.date48:is([data-jp-scene=city],[data-jp-scene=shinto],[data-jp-scene=grove],[data-jp-scene=garden]):before{background:var(--scales48) 0 0/59px;opacity:.17}
+.date48:nth-of-type(even):before{transform:scaleX(-1) translateY(calc(var(--step47,0)*30px))}
+.spread48{display:grid;position:relative;grid-template-columns:minmax(0,1fr) minmax(0,.94fr);grid-template-areas:'image heading' 'image program';grid-template-rows:auto 1fr;gap:23px 6.3%;align-items:start}
+.date48:nth-of-type(even) .spread48{grid-template-columns:minmax(0,.94fr) minmax(0,1fr);grid-template-areas:'heading image' 'program image'}
+.spread48>header{grid-area:heading}
+.spread48 .tag48{display:flex;align-items:center;gap:1.2em;font-size:15px;font-weight:500;color:var(--aka48);letter-spacing:.14em}
+.tag48 i{display:flex;align-items:center;gap:.65em;font:italic clamp(25px,2vw,40px)/1.2 Gloock,Georgia,serif;letter-spacing:.01em}
+.tag48 i:after{content:'';width:1.8em;height:1px;background:currentColor}
+.japan48 .spread48 h2{font-size:clamp(27px,2.38vw,43px);line-height:1.44;margin:.4em 0;letter-spacing:.045em}
+.japan48 .spread48 .track46{font-size:clamp(14px,1vw,17px);color:inherit;line-height:1.9;margin:0;opacity:.83;font-weight:500}
+.sight48{grid-area:image;margin:0;min-width:0}
+.view48{position:relative;isolation:isolate}
+.view48:before{inset:-12% -9% 28% 52%;background:var(--tide48) center/88px}
+.japan48 .day46 .view48 button{clip-path:none;display:block;width:100%;height:auto;aspect-ratio:var(--portrait48);max-height:none;overflow:hidden;padding:0;cursor:zoom-in;background:#d1d2c8}
+.view48 button img{scale:1.05;transform:translateY(calc(var(--step47,0)*-2%))}
+.japan48 .view48 button:hover img{scale:1.1}
+.seal48{position:absolute;left:-.24em;top:-.28em;color:#fff;mix-blend-mode:difference;z-index:2;font:400 clamp(68px,7.65vw,135px)/1 Gloock,Georgia,serif;letter-spacing:-.075em;pointer-events:none}
+.water48{position:absolute;width:64%;height:25%;pointer-events:none;left:-12%;bottom:-7%;fill:none;stroke:#fff1c8;stroke-width:1.4;mask-image:linear-gradient(90deg,transparent,#000 15%,#000 66%,transparent);filter:drop-shadow(0 1px .5px #67442055);transform:translateY(calc(var(--step47,0)*-20px));z-index:1}
+.sight48 .motif48{display:none}
+.sight48 figcaption{padding-left:44%;text-wrap:balance}
+.food48{display:grid;grid-template-columns:39% 1fr;align-items:center;column-gap:5%;position:relative;z-index:2;margin:15px 0 0 3%}
+.food48 button{aspect-ratio:1.18;width:100%;display:block;border:6px solid var(--wash48,var(--paper48));overflow:hidden;cursor:zoom-in;margin-top:-24%;transform:translateY(calc(var(--step47,0)*-12px))}
+.food48 small{font-size:14px;color:var(--aka48);letter-spacing:.13em;font-weight:500}
+.food48 h3{font-size:clamp(20px,1.7vw,30px);margin:4px 0 6px}
+.food48 p{font-size:clamp(15px,1.05vw,18px);line-height:1.77}
+.walk48{grid-area:program}
+.walk48 ol{padding:0;margin:0;list-style:none;display:grid;gap:clamp(14px,1.32vw,25px)}
+.walk48 li{position:relative;display:grid;grid-template-columns:3.15em 1fr;gap:.8em;align-items:start}
+.walk48 li>span{color:var(--aka48);font-size:15px;letter-spacing:.12em;line-height:1.95;white-space:nowrap}
+.walk48 li h3{font:600 clamp(19px,1.38vw,24px)/1.5 var(--mainfont48);margin-bottom:.24em}
+.walk48 li:not(:last-child):before{content:'';position:absolute;left:1em;top:2.45em;bottom:-.42em;background:var(--line48);width:1px}
+.japan48 details{margin-top:21px;border-block:1px solid var(--line48);font-size:15px}
+.japan48 details[open]{padding-bottom:15px}
+.japan48 details p{font-size:15px;line-height:1.86;margin:0 0 8px}
+.japan48 summary{display:flex;align-items:center;gap:12px;font-weight:500;line-height:1.6;list-style:none;padding:14px 0}
+.japan48 summary::-webkit-details-marker{display:none}
+.japan48 summary span{margin-left:auto;color:var(--aka48);font-size:14px;white-space:nowrap}
+.japan48 summary:after{content:'＋';font-size:18px;line-height:1;color:var(--aka48)}
+.japan48 details[open] summary:after{content:'－'}
+.japan48 :is(details,.hotel48>div,.flight48)>a,.board46 dd a{color:var(--aka48);text-decoration:underline;text-underline-offset:5px;text-decoration-color:color-mix(in srgb, currentColor 43%,transparent)}
+.japan48 .day46 .board46{display:grid;margin-top:clamp(28px,2.35vw,45px);border-block:1px solid var(--line48);padding:20px 0;grid-template-columns:1fr 1.22fr 1.07fr 1.55fr;gap:12px 22px}
+.japan48 .board46>div{display:flex;gap:14px;align-items:baseline}
+.japan48 .board46 dt{font-size:14px;color:var(--aka48);letter-spacing:.09em}
+.japan48 .board46 dd{font-size:15px;margin:0;line-height:1.85}
+.japan48 .board46 dd a{color:inherit}
+.japan48 .board46 dd a:hover{color:var(--aka48)}
+
+@font-face{font-family:Lora48;font-style:italic;src:url(media/Lora-Italic.ttf) format("truetype");font-display:swap}
+.japan48 .tab46 a i,.japan48 .tag48 i,.japan48 .hero48 i,.feature48 small,#plan-japan .choice47 header i,.directory .japan48 .tab46 a i{font-family:Lora48,Georgia,serif}
+.japan48 .view48{isolation:auto}
+.japan48 .sight48 .seal48{color:var(--sumi48);mix-blend-mode:normal;top:-.24em;left:-.29em;font:400 clamp(54px,5.7vw,104px)/1 Gloock,serif;letter-spacing:-.07em;z-index:2;background:var(--wash48,var(--paper48));padding:0 .12em .12em 0}
+.japan48 .hero48 i{left:3%;bottom:6.5%;color:white;mix-blend-mode:normal;font-size:clamp(49px,6.4vw,120px);text-shadow:0 2px 20px #1022204f}
+.japan48 .hero48>div{position:relative}
+.japan48 .hero48>div:after{content:'';position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#14212575);pointer-events:none}
+body .dispatch46.japan48 .day46 .board46{width:var(--measure48);padding-inline:0}
+.japan48 .stays48,.japan48 .flights48,.japan48 .end48{padding:clamp(36px,4.5vw,85px) 0}
+.japan48 .stays48>header{display:flex;align-items:baseline;gap:4%;margin-bottom:30px}
+.stays48>header p,.flights48>div>p{font-size:15px;opacity:.83}
+.lodgings48{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 6%}
+.hotel48{border-top:1px solid var(--line48);padding-top:24px;scroll-margin-top:36px}
+.hotel48:only-child{grid-column:1/-1;max-width:55em}
+.hotel48:target{border-top-color:var(--aka48)}
+.hotel48>div>span,.hotel48>div>a{color:var(--aka48);font-size:15px;letter-spacing:.08em}
+.hotel48>div>span a:hover{text-decoration:underline}
+.hotel48 h3{font-size:clamp(23px,1.93vw,32px);margin:7px 0 10px}
+.hotel48 h4{font:500 16px/1.78 var(--label-face);margin:16px 0 3px;color:var(--aka48)}
+.hotel48 p{max-width:42em}
+.hotel48>div>a{display:inline-block;margin-top:15px}
+.hotel48 figure{margin-bottom:19px}
+.hotel48 figure button{display:block;width:100%;aspect-ratio:2;overflow:hidden;cursor:zoom-in}
+.hotel48:has(figure){border:0;padding-top:0}
+.japan48 .flights48{border-block:1px solid var(--line48);display:grid;grid-template-columns:27% 1fr;gap:7%}
+.flights48 header p,.flights48>div>p,.end48 p{margin-top:15px}
+.flight48{display:grid;grid-template-columns:.57fr 1fr 1.28fr .52fr 1.22fr .85fr;align-items:center;letter-spacing:.055em;font-size:15px;gap:14px;padding:19px 0}
+.flight48+.flight48{border-top:1px solid var(--line48)}
+.flight48>span{font-weight:500;color:var(--aka48)}
+.flight48 :is(b,i){display:block;line-height:1.4;white-space:nowrap;letter-spacing:.02em}
+.flight48 b{font:500 19px/1.6 var(--label-face)}
+.flight48 i{font:400 clamp(23px,2vw,39px)/1.35 Gloock,serif}
+.flight48 a{justify-self:end}
+.end48{display:flex;gap:8%;align-items:center;justify-content:space-between}
+.end48>div{max-width:46em}
+.japan48 .end48 button.jp-inquire48{background:var(--sumi48);color:#fffdf9;flex:none;display:inline-flex;width:auto;max-width:100%;justify-content:center;align-items:center;min-height:64px;gap:22px;padding:12px 24px 12px 30px;border:0;border-radius:0;--door-frame:#e9c896;--link-rule:#f1bd80;letter-spacing:.07em;font-size:17px}
+.japan48 .end48 button.jp-inquire48:hover{background:var(--aka48);color:#fff}
+.jp-inquire48 .action-end{display:grid;place-items:center;width:auto;height:auto}
+.jp-inquire48 .action-label{display:block;line-height:1.6;padding:4px 0;background-size:0 1px}
+.jp-inquire48:hover .action-label{background-size:100% 1px}
+.jp-inquire48 .door-mark{height:38px;width:29px;border-radius:50% 50% 1px 1px / 40% 40% 1px 1px}
+.japan48 .more48{border-top:1px solid var(--line48);padding:26px 0 50px;justify-content:space-between;font:500 clamp(16px,1.31vw,22px)/1.7 var(--jp48);letter-spacing:.07em}
+/* White gallery. Offset landscape print and upright red catalogue number, sans serif captions. */
+.directory .japan48[data-look=gallery]{--paper48:#fff;--sumi48:#1b1c1e;--aka48:#bb3516;--line48:#24211a36;--mainfont48:var(--label-face);--measure48:min(88%,1370px);--portrait48:1.52}
+.japan48[data-look=gallery] :is(.date48:before,.entry48:before,.view48:before,.motif48,.water48,.hero48>div:after,.tag48 i:after,.walk48 li:before){display:none}
+.japan48[data-look=gallery] .date48:nth-of-type(even){--wash48:#f4f4f3}
+.japan48[data-look=gallery] .title48 h1{font:700 clamp(64px,6.8vw,136px)/1.24 "Corner Sans TC",sans-serif;letter-spacing:-.025em}
+.japan48[data-look=gallery] .title48 h1 span{letter-spacing:.02em}
+.japan48[data-look=gallery] .hero48 i{font:400 clamp(60px,7vw,112px)/1 Poster47,sans-serif;text-transform:uppercase;mix-blend-mode:normal;letter-spacing:-.022em;color:var(--aka48);left:-3%;bottom:.03em;text-shadow:none;background:var(--paper48);padding:0 .1em .04em}
+.japan48[data-look=gallery] .spread48 .tag48{gap:.96em;font-size:16px}
+.japan48[data-look=gallery] .tag48 i,.japan48[data-look=gallery] .feature48 small{font:400 29px/1 Poster47;text-transform:uppercase;letter-spacing:.01em}
+.japan48[data-look=gallery] .spread48 h2{font-family:"Corner Sans TC",var(--mainfont48);font-weight:700;letter-spacing:.01em;line-height:1.27;font-size:clamp(30px,2.8vw,49px)}
+.japan48[data-look=gallery] .view48{margin-left:9%}
+.japan48[data-look=gallery] .sight48 .seal48{color:var(--aka48);font:400 clamp(88px,10vw,168px)/.92 Poster47;letter-spacing:-.045em;background:none;left:-.47em;top:-.1em;isolation:isolate}
+.japan48[data-look=gallery] .view48:after{content:'';background:var(--aka48);position:absolute;bottom:0;left:-7%;width:1px;height:47%}
+.japan48[data-look=gallery] .sight48 figcaption{padding:0 0 0 9%;text-align:left}
+.japan48[data-look=gallery] .food48{margin:24px 0 0 9%;grid-template-columns:1fr 33%;border-top:1px solid var(--sumi48);padding-top:20px}
+.japan48[data-look=gallery] .food48 button{margin:0;transform:none;border:0;grid-area:1/2;aspect-ratio:1.22}
+.japan48[data-look=gallery] .walk48 li{border-top:1px solid var(--line48);padding-top:13px}
+.japan48[data-look=gallery] .walk48 ol{gap:12px}
+.japan48[data-look=gallery] .walk48 li h3{font:700 19px/1.68 "Corner Sans TC",sans-serif}
+.japan48[data-look=gallery] .board46{border-top-color:var(--sumi48)}
+/* Woodblock edition. The woodcut is confined to the margins of the photograph. */
+.directory .japan48[data-look=washi]{--paper48:#f6eedc;--sumi48:#193e47;--aka48:#9e391e;--portrait48:1.53}
+.japan48[data-look=washi] .date48:nth-of-type(even){--wash48:#eeecdf}
+.japan48[data-look=washi] :is(.view48 button,.hero48>div){mask:var(--brush48) center/100% 100% no-repeat}
+.japan48[data-look=washi] .view48:before{inset:-7% -8% 0 -8%;background:var(--tide48) center/95px;opacity:.36}
+.japan48[data-look=washi] .sight48 .seal48{display:none}
+.japan48[data-look=washi] .sight48 .motif48{display:block;width:27%;right:-3%;top:-5%;transform:translateY(calc(var(--step47,0)*-19px))}
+.japan48[data-look=washi] .date48:nth-of-type(2n) .motif48{right:auto;left:0}
+.japan48[data-look=washi] .date48:nth-of-type(3n) .motif48{bottom:2%;top:auto}
+.japan48[data-look=washi] .date48:nth-of-type(4n) .motif48{width:22%}
+.japan48[data-look=washi] .food48 button{border:0;mask:radial-gradient(ellipse 50% 50%,#000 95%,transparent);aspect-ratio:1.08}
+.japan48[data-look=washi] .tag48 i{font:400 clamp(26px,2.6vw,46px)/1 Script47;letter-spacing:-.08em}
+.japan48[data-look=washi] .hero48 i{font:400 clamp(49px,6vw,99px)/1.2 Script47;letter-spacing:-.08em;transform:rotate(-6deg);left:5%;bottom:13%}
+.japan48[data-look=washi] .date48:before{opacity:.34}
+.japan48[data-look=washi] .entry48:after{background:var(--scales48) center/60px;content:'';position:absolute;inset:-5% -8% 20% 40%;mask-image:radial-gradient(ellipse 60% 50% at 57% 36%,#000,transparent);opacity:.34;pointer-events:none;z-index:-1}
+@media(max-width:1120px){
+ .directory article.japan48{--measure48:89%}
+ .spread48,.date48:nth-of-type(even) .spread48{column-gap:5%}
+ .walk48 li{gap:.5em;grid-template-columns:2.65em 1fr}
+ .japan48 .sight48 .food48{column-gap:4%}
+ .japan48 .walk48 p{font-size:15px;line-height:1.78}
+ .japan48 .board46>div{display:block}
+ .japan48 .flights48{grid-template-columns:25% 1fr;column-gap:4%}
+ .flight48{font-size:14px;gap:10px}
+ .feature48{gap:3.5%}
+ .quick48{font-size:15px}
+}
+@media(max-width:920px){
+ .japan48 .entry48{grid-template-columns:43% 53%;gap:4%}
+ .japan48 .hero48>div{aspect-ratio:1.17}
+ .japan48 .directory48{gap:1.22em;font-size:14px}
+ .style48 button{font-size:13px;padding-inline:.85em}
+ .japan48 .flights48{display:block}
+ .japan48 .flights48 header{margin-bottom:12px}
+ .directory .japan48 .tab46{padding-inline:2%}
+ .directory .japan48 .tab46 a{font-size:14px;gap:.45em}
+ .switch48{min-width:46px;margin-left:0}
+ .switch48 b{display:none}
+ .switch48>span{gap:0;padding-left:8px}
+ .tag48 i:after{width:1em}
+ .japan48 .day46 .board46{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .japan48 .stays48>header{display:block}
+ .japan48 .stays48>header p{margin-top:10px}
+ .sight48 .food48,.japan48[data-look=gallery] .food48{grid-template-columns:34% auto;margin:18px 0}
+ .japan48[data-look=gallery] .food48 button{grid-area:auto}
+ .food48 button{aspect-ratio:.82;margin:0}
+}
+@media(max-width:760px){
+ .directory article.dispatch46.japan48[data-look]{--measure48:88%;--bar48:50px;--portrait48:1.45}
+ .japan48 .entry48{display:flex;flex-direction:column;gap:32px;align-items:stretch;padding:25px 0 28px}
+ .japan48 .title48{font-size:13px}
+ .japan48 .title48 h1{margin:16px 0;font-size:clamp(40px,10.8vw,62px)}
+ .japan48 .title48 h1 span{font-size:clamp(24px,6.1vw,36px);margin-top:5px}
+ .japan48 p{font-size:15px}
+ .japan48 .hero48>div{aspect-ratio:1.55}
+ .japan48 .hero48 i{font-size:12vw}
+ .japan48 .quick48{margin-top:16px}
+ .japan48 .directory48{display:grid;grid-template-columns:repeat(4,1fr);justify-items:center;gap:10px 0;font-size:clamp(13px,3.58vw,16px);letter-spacing:.01em}
+ .style48{display:flex;justify-self:stretch;margin:0;width:100%}
+ .style48 button{flex:1;font-size:14px;line-height:2.8}
+ .feature48{display:grid;grid-template-columns:1fr;gap:19px;padding:27px 0}
+ .feature48>div{display:grid;grid-template-columns:28px 1fr;gap:4px 6px}
+ .feature48 small{font-size:17px}
+ .feature48 h2{font-size:19px;line-height:1.38;margin:0}
+ .feature48 p{grid-column:2;font-size:15px}
+ .directory .japan48 .tab46{padding:0 2px;align-items:center}
+ .directory .japan48 .tab46 a{font-size:clamp(12px,3.35vw,15px);gap:0;flex-direction:column;letter-spacing:.01em;line-height:1.3;min-width:48px;padding-inline:3px}
+ .directory .japan48 .tab46 a i{font-size:12px;line-height:1.4}
+ .directory .japan48 .tab46 .stitch46{width:11vw;height:2px}
+ .switch48{min-width:40px;align-self:stretch}
+ .switch48 span{font-size:12px;padding-left:3px}
+ .japan48 .day46.date48{padding:29px 0}
+ .spread48,.date48:nth-of-type(even) .spread48{display:flex;flex-direction:column;gap:20px;align-items:stretch}
+ .sight48,.walk48{width:100%}
+ .japan48 .tag48 i{font-size:20px}
+ .japan48 .tag48{font-size:13px}
+ .japan48 .spread48 h2{font-size:clamp(24px,6.38vw,35px);margin:8px 0}
+ .japan48 .spread48 .track46{font-size:13px;line-height:1.7}
+ .japan48 .sight48 .seal48{font-size:42px;top:-.17em;left:-.25em}
+ .japan48 .sight48 figcaption{font-size:12px;padding-left:37%}
+ .japan48 .sight48 .food48{margin:13px 0 0;grid-template-columns:34% 1fr;column-gap:5%}
+ .japan48 .food48 h3{font-size:19px;margin:3px 0}
+ .japan48 .food48 p{font-size:14px}
+ .japan48 .food48 small{font-size:13px}
+ .japan48 .food48 button{aspect-ratio:.91;margin-top:-36%;border-width:4px}
+ .japan48[data-look=gallery] .sight48 .seal48{font-size:18vw}
+ .japan48[data-look=gallery] .sight48 .food48{margin:18px 0 0}
+ .japan48[data-look=gallery] .food48 button{aspect-ratio:.9;margin-top:0}
+ .japan48[data-look=washi] .sight48 .motif48{width:27%;top:-1%}
+ .japan48 .walk48 li{grid-template-columns:2.5em 1fr;gap:.5em}
+ .japan48 .walk48 li>span{font-size:14px;letter-spacing:.04em}
+ .japan48 .walk48 li h3{font-size:18px}
+ .japan48 .walk48 li p{font-size:15px;line-height:1.85}
+ .japan48 details{margin-top:14px}
+ .japan48 summary{font-size:14px;gap:5px}
+ .japan48 summary span{font-size:13px}
+ .japan48 .day46 .board46{margin-top:18px;gap:14px;padding:15px 0}
+ .japan48 .board46 :is(dt,dd){font-size:14px;line-height:1.65}
+ .japan48 .board46 dd{padding-top:4px}
+ .japan48 .lodgings48{grid-template-columns:1fr}
+ .hotel48 h3{font-size:22px}
+ .hotel48 p{font-size:15px}
+ .hotel48>div>span{font-size:14px}
+ .flights48 .flight48{grid-template-columns:45px 1fr auto 32px auto;font-size:13px;gap:10px 4px;letter-spacing:.01em}
+ .flight48 .i-arrow{width:22px;justify-self:center}
+ .flight48 b{font-size:15px}
+ .flight48 i{font-size:20px}
+ .flight48 a{grid-column:2/-1;justify-self:start;font-size:14px}
+ .japan48 .end48{flex-direction:column;align-items:stretch;gap:24px}
+ .japan48 .end48 button.jp-inquire48{align-self:center;min-width:68%;padding:10px 26px;min-height:57px}
+ .japan48 .more48{font-size:15px;gap:16px 9px;padding:25px 0 40px}
+ .japan48 .more48 a:last-child{margin-left:auto;text-align:right}
+ .more48 .i-arrow{width:22px}
+}
+@media(prefers-reduced-motion:reduce){
+ #places-japan *,#places-japan .river48,.japan48 *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+ .japan48 .view48 button img,.japan48 .view48 button:hover img,#places-japan .aperture48 img{scale:1}
+}
+/* Keep patterned bleeds at the viewport edge; do not scroll the whole spread. */
+.japan48 .entry48:after{max-width:66%}
+.japan48[data-look=washi] .entry48:after{right:-5%}
+.japan48[data-look=gallery] .date48:before,.japan48[data-look=gallery] .entry48:before,
+.japan48[data-look=gallery] .view48:before,.japan48[data-look=gallery] .hero48>div:after,
+.japan48[data-look=gallery] .tag48 i:after,.japan48[data-look=gallery] .walk48 li:before{display:none}
+.japan48 .walk48 p,.japan48 .food48 p,.japan48 .hotel48 p,.japan48 .feature48 p,.japan48 .end48 p{font-family:var(--tc)}
+.japan48 .j48alias{position:absolute}
+@media(max-width:760px){
+ .japan48 .directory48 .style48{grid-column:1/-1}
+ .japan48 .directory48 .style48 button{white-space:nowrap}
+ .japan48 .hero48 figcaption{font-size:12px}
+ .japan48 .hero48 i{bottom:11%}
+ .japan48[data-look=gallery] .hero48 i{bottom:8%;font-size:clamp(36px,11vw,69px)}
+ body #places-japan.paint47{overflow:clip}
+ .japan48 .feature48>div{grid-template-columns:36px 1fr}
+ .japan48 .more48{padding-bottom:88px}
+ .japan48 .board46>div{min-width:0}
+ .japan48 .tab46 a span{font-size:clamp(12px,3.57vw,14px)}
+ .japan48 .stays48>header h2,.japan48 .flights48 h2,.japan48 .end48 h2{font-size:26px}
+ .japan48 .walk48 ol,.japan48 .board46{padding-left:0}
+}
+@media(max-width:380px){
+ .japan48 .quick48{gap:11px;letter-spacing:0;font-size:14px}
+ .japan48 .quick48 .ic{width:19px}
+ .japan48 .flight48{grid-template-columns:35px 1fr auto 24px auto;letter-spacing:0;font-size:12px}
+ .japan48 .flight48 .i-arrow{width:18px}
+ .japan48 .day46 .board46{gap:12px}
+ .japan48 .feature48 .style48{padding:0}
+}
+/* The glass and timber in the Toyama photograph are the light source in the museum edition. */
+.directory article.japan48[data-look=gallery]{
+ --paper48:#171b1e;--sumi48:#f3f1e9;--aka48:#ffa282;--line48:#eee9db40;--accent:var(--aka48);--swatch48:#ff653e;--portrait48:1.51
+}
+.japan48[data-look=gallery] .date48:nth-of-type(even){--wash48:#202529}
+.japan48[data-look=gallery] .hero48 i{color:var(--swatch48);background:var(--paper48)}
+.japan48[data-look=gallery] .sight48 .seal48{color:var(--swatch48)}
+.japan48[data-look=gallery] .tag48 i{color:var(--swatch48)}
+.japan48[data-look=gallery] .style48 button:is([aria-pressed=true],:hover){background:var(--sumi48);color:var(--paper48)}
+.directory .japan48[data-look=gallery] .tab46{background:#16191cfa;border-color:#e2d6c53d}
+.directory .japan48[data-look=gallery] .tab46 .stitch46{background:var(--swatch48)}
+.japan48[data-look=gallery] .end48 button.jp-inquire48{background:#fbf8ed;color:var(--paper48)}
+.japan48[data-look=gallery] .day46 .board46 dt{color:var(--aka48)}
+.japan48[data-look=gallery] .day46 .board46 dd{color:var(--sumi48)}
+.japan48[data-look=gallery] .feature48 small{color:var(--swatch48)}
+.japan48[data-look=gallery] .food48 small{color:var(--aka48)}
+.japan48[data-look=gallery] #overview46{color:#173940;--accent:#9d3f26}
+.japan48[data-look=gallery] #overview46 a:hover{color:#84301a}
+.japan48 .hotel48:only-child{display:grid;grid-template-columns:43% 1fr;gap:5%;max-width:none;align-items:center}
+.japan48 .hotel48:only-child figure{margin:0}
+.japan48 .hotel48:only-child figure button{aspect-ratio:1.48}
+.japan48 .hotel48:nth-last-child(1):nth-child(odd):not(:first-child){grid-column:1/-1;display:grid;grid-template-columns:47% 1fr;gap:6%;align-items:center}
+@media(min-width:961px){
+ .japan48[data-look=gallery] .date48 .spread48{grid-template-areas:'heading image' 'program image';grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:22px 8%}
+ .japan48[data-look=gallery] .date48:nth-of-type(even) .spread48{grid-template-areas:'image heading' 'image program';grid-template-columns:minmax(0,1fr) minmax(0,.9fr)}
+ .japan48[data-look=gallery] .entry48{display:grid;grid-template-columns:55% 39%;gap:6%}
+ .japan48[data-look=gallery] .entry48 .title48{grid-area:1/2}
+ .japan48[data-look=gallery] .entry48 .hero48{grid-area:1/1}
+}
+@media(max-width:760px){
+ .japan48 .lodgings48 .hotel48:only-child,.japan48 .lodgings48 .hotel48:last-child:nth-child(odd):not(:first-child){display:block}
+ .japan48 .hotel48:only-child figure{margin-bottom:19px}
+ .japan48 .tab46 .switch48{min-width:47px}
+ .japan48 .tab46 .switch48 span{display:flex;flex-direction:column;font-size:0;border-left:1px solid var(--line48)}
+ .japan48 .tab46 .switch48 b{display:block;font:500 11px/1.38 var(--label-face)}
+ .japan48 .tab46 .switch48 svg{width:17px;height:17px;margin-bottom:2px}
+ .japan48 .tab46 .switch48 b{letter-spacing:0}
+}
+.japan48[data-look=gallery] figcaption{color:#e4dfd6}
+.japan48[data-look=gallery] .sight48 .seal48{color:#ff643b}
+@media(max-width:456px){.japan48 .switch48{padding-right:3px}}

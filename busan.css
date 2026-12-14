@@ -1,0 +1,118 @@
+/* The scenes use the actual photographs. Reveals, cut lines and spot inks are separate planes. */
+.kr-plates{position:absolute;pointer-events:none}
+.busan-days{overflow:clip}
+.kr-seam{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:clamp(15px,2.75vw,46px);z-index:-1;fill:var(--paper);pointer-events:none}
+.kr-spread{padding-bottom:clamp(45px,5.5vw,94px)}
+.kr-sight{isolation:isolate;--stencil:url(#kr-bay);--turn:1}
+.busan-day--2 .kr-sight{--stencil:url(#kr-hill);--turn:-1}
+.busan-day--3 .kr-sight{--stencil:url(#kr-port);display:block}
+.busan-day--4 .kr-sight{--stencil:url(#kr-pine);--turn:-1}
+.busan-day--5 .kr-sight{--stencil:url(#kr-songdo)}
+.kr-ground,.kr-trace,.kr-motif,.kr-steam{pointer-events:none;position:absolute;display:block}
+.kr-ground,.kr-trace{inset:0;width:100%;height:100%;overflow:visible}
+.kr-ground{z-index:-1;background:#91bbbd52;clip-path:var(--stencil);transform:translate(-1.6%,-2%) rotate(2deg)}
+.busan-day--2 .kr-ground{transform:translate(2%,-1%) rotate(-2deg);background:#bf8b5645}
+.busan-day--3 .kr-ground{background:#38636a;transform:translate(1.2%,-2%) rotate(-2deg)}
+.busan-day--4 .kr-ground{background:#b6874740;transform:translate(1.9%,-.1%) rotate(-2deg)}
+.busan-day--5 .kr-ground{background:#9bcac993}
+.kr-landscape{position:relative;isolation:isolate}
+.busan-day .kr-sight .kr-landscape .korea-photo-window{clip-path:var(--stencil)}
+.busan-day--3 .kr-landscape{display:grid;grid-template-columns:35% 1fr;gap:7px}
+.busan-day--3 .kr-landscape .kr-second{--stencil:url(#kr-tear);translate:0 -2%;rotate:-2deg}
+.kr-trace{z-index:2}
+.kr-sight:focus-within .kr-landscape{outline:2px solid var(--accent-ink);outline-offset:5px}
+.kr-sight:not(:has(:focus-visible)) .kr-landscape{outline:none}
+.kr-sight::before,.kr-sight::after{content:"";position:absolute;pointer-events:none}
+.busan-day--1 .kr-sight::before{
+ background:repeating-linear-gradient(176deg,#db5738 0 4px,#e76a47 4px 6px,#fff0cf 6px 7px);
+ top:2%;left:4%;width:24%;aspect-ratio:1;clip-path:circle(49%);transform:translateY(var(--sunrise,0%)) rotate(-7deg)
+}
+.busan-day--1 .kr-sight::after{inset:0 0 auto auto;width:27%;height:30%;background:radial-gradient(#bc653b7a .67px,transparent .9px) 0 0/4px 4px;mask-image:radial-gradient(closest-side,#000,transparent);z-index:-2}
+.busan-day--4 .kr-sight::before{
+ top:4%;right:1%;width:37%;height:51%;background:radial-gradient(#825c36b5 .74px,transparent .91px) 0 0/4px 4px;
+ mask-image:radial-gradient(closest-side,#000,transparent);z-index:-2
+}
+.kr-motif{z-index:3;width:28%;top:-14%;right:-4%;aspect-ratio:1;transform-origin:50% 85%}
+.kr-motif i{position:absolute;inset:0;background:url("media/worlds/busan-print.webp") no-repeat 0 0/300% 200%;transform-origin:inherit}
+.busan-day--1 .kr-motif{width:28%;top:-12%;right:-2%}
+.busan-day--2 .kr-motif{top:-11%;left:-5%;right:auto;width:31%}
+.busan-day--2 .kr-motif i{background-position:50% 0}
+.busan-day--3 .kr-motif{width:25%;bottom:0;top:auto;right:26%}
+.busan-day--3 .kr-motif i{background-position:100% 0;filter:drop-shadow(1px 0 #fff5dc) drop-shadow(-1px 0 #fff5dc) drop-shadow(0 -1px #fff5dc)}
+.busan-day--4 .kr-motif{top:-19%;right:-4%;width:38%;transform-origin:89% 16%}
+.busan-day--4 .kr-motif i{background-position:0 100%;filter:drop-shadow(0 1px #fffcf1) drop-shadow(-1px -1px #fffcf1)}
+.busan-day--5 .kr-motif{width:30%;left:25%;top:-14%;right:auto;transform-origin:center}
+.busan-day--5 .kr-motif i{background-position:50% 100%}
+.busan-day--1 .kr-sight .korea-photo-window{--korea-focus:50% 60%;aspect-ratio:1.54}
+.busan-day--3 .kr-sight figcaption{right:4%}
+.busan-day--1 .kr-meal,.busan-day--5 .kr-meal{grid-template-columns:45% 1fr;gap:1.7%}
+:is(.busan-day--1,.busan-day--5) .kr-meal .kr-dish{
+ margin:-26% 0 0 -7%;width:113%;aspect-ratio:620/412;background:transparent;border:none;box-shadow:none;
+ transform:rotate(-4deg);overflow:visible;filter:drop-shadow(1px 9px 5px #3e32133d)
+}
+:is(.busan-day--1,.busan-day--5) .kr-meal .kr-dish img{object-fit:fill;clip-path:url(#kr-soup)}
+.busan-day--5 .kr-meal .kr-dish img{clip-path:url(#kr-noodle)}
+.busan-day--5 .kr-meal .kr-dish{transform:rotate(4deg);margin-top:-19%}
+:is(.busan-day--1,.busan-day--5) .kr-dish::before{
+ content:"";position:absolute;left:6%;right:7%;bottom:-3%;height:49%;background:#b45331;
+ clip-path:polygon(1% 34%,18% 10%,71% 0,68% 4%,89% 7%,99% 32%,92% 31%,100% 45%,96% 69%,86% 73%,89% 78%,68% 95%,71% 89%,24% 100%,29% 95%,4% 80%,8% 79%,1% 50%,3% 52%);
+ opacity:.58;rotate:6deg
+}
+.busan-day--5 .kr-meal .kr-dish::before{background:#488888;rotate:-8deg}
+.busan-day--2 .kr-dish::after{content:"";position:absolute;top:-7%;left:26%;height:15%;width:53%;
+ background:repeating-linear-gradient(-54deg,#feecbbba 0 3px,#fff5d8c9 3px 6px);box-shadow:0 1px #caa4586b;rotate:-10deg}
+.busan-day--2 .kr-dish{overflow:visible}
+.busan-day--2 .kr-dish img{clip-path:inset(0)}
+.busan-day--3 .kr-meal .kr-dish{background:#fff9ed;clip-path:url(#kr-tear);border-width:clamp(7px,.85vw,13px);margin-top:-29%}
+.busan-day--4 .kr-meal .kr-dish{clip-path:url(#kr-tear);border:0;box-shadow:none;transform:rotate(3deg)}
+.kr-steam{width:14%;left:15%;top:0;transform:translateY(-178%);color:#fff8db;filter:drop-shadow(0 1px 2px #3d2d245e)}
+.busan-day--4 .kr-steam{left:auto;right:8%;transform:translateY(-170%);width:12%}
+.kr-sight .korea-photo-window img{transition:scale .9s var(--ease)}
+.kr-sight .korea-photo-window:hover img{transform:none}
+@media(hover:hover) and (pointer:fine){
+ .kr-sight .korea-photo-window:hover img{scale:1.055}
+ .kr-motif i{transition:transform .62s cubic-bezier(.2,.85,.25,1.26)}
+ .kr-sight:hover .kr-motif i{transform:translate(5%,-6%) rotate(5deg)}
+ .busan-day--2 .kr-sight:hover .kr-motif i{transform:translateY(-5%) rotate(-4deg)}
+ .busan-day--4 .kr-sight:hover .kr-motif i{transform:rotate(7deg)}
+ .busan-day--5 .kr-sight:hover .kr-motif i{transform:translate(-12%,-9%) rotate(-6deg)}
+ .kr-meal:hover .kr-steam path{animation:kr-vapour 1.6s ease-in-out infinite;transform-origin:center}
+ .kr-meal:hover .kr-steam path:nth-child(2){animation-delay:-.7s}
+ .kr-meal:hover .kr-steam path:nth-child(3){animation-delay:-1.1s}
+ :is(.busan-day--1,.busan-day--5) .kr-meal .kr-dish:hover{transform:rotate(0) translateY(-3px)}
+ :is(.busan-day--1,.busan-day--5,.busan-day--2) .kr-meal .kr-dish:hover img{transform:none}
+}
+@keyframes kr-vapour{0%{transform:translateY(5px);opacity:.25}45%{opacity:1}100%{transform:translateY(-9px) scale(.96,1.06);opacity:.18}}
+@media(min-width:801px) and (max-width:990px){
+ .busan-day--3 .kr-landscape{display:block}
+ .busan-day--3 .kr-motif{top:62%;bottom:auto}
+ :is(.busan-day--1,.busan-day--5) .kr-meal .kr-dish{width:53%;margin:-13% 1% 0 -4%}
+ .kr-steam{transform:translateY(-142%);left:14%}
+}
+@media(max-width:800px){
+ .kr-sight,.busan-day--2 .kr-sight{margin-top:31px}
+ .kr-spread,.busan-day:nth-child(even) .kr-spread{padding-bottom:44px}
+ .busan-day--1 .kr-meal,.busan-day--5 .kr-meal{grid-template-columns:41% 1fr;gap:3%}
+ :is(.busan-day--1,.busan-day--5) .kr-meal .kr-dish{width:116%;margin-left:-9%;margin-top:-23%}
+ .busan-day--4 .kr-motif{top:-15%}
+ .busan-day--2 .kr-motif{left:-3%}
+ .kr-steam,.busan-day--4 .kr-steam{transform:translateY(-155%)}
+ .busan-day--2 .kr-dish{aspect-ratio:.98}
+ .busan-day--3 .kr-meal .kr-dish{margin-top:-17%}
+ .busan-day--5 .kr-motif{top:-15%}
+}
+@media(prefers-reduced-motion:reduce){
+ .kr-motif i,.kr-sight img,.kr-steam path{animation:none!important;transition:none!important;transform:none!important;scale:none!important}
+}
+
+@media(prefers-reduced-motion:no-preference){
+ .busan-day .kr-meal .kr-dish{transition:translate .4s var(--ease),rotate .4s var(--ease)}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .busan-day .kr-meal .kr-dish:hover{translate:0 -5px;rotate:2deg}
+ .busan-day:nth-child(even) .kr-meal .kr-dish:hover{rotate:-2deg}
+}
+@media(max-width:800px){
+ .kr-sight{margin-bottom:2px}
+ .busan-day--3 .kr-motif{width:24%;right:27%;bottom:1%}
+}

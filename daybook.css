@@ -1,0 +1,270 @@
+/* Daily field notes: spot-colour marks, torn edges and a single reading column on phones. */
+.ink-mark{width:112px;height:auto;display:block;pointer-events:none;overflow:visible;filter:drop-shadow(2px 2px 0 #fff9ec) drop-shadow(-1px -1px 0 #fffaf0) drop-shadow(1px 4px 3px #0a281816)}
+.folio-image>.ink-mark{position:absolute;z-index:2;width:clamp(78px,24%,148px);right:4%;top:-9%;rotate:7deg;transition:translate .64s var(--ease),rotate .65s var(--ease)}
+.folio:nth-child(even) .ink-mark{right:auto;left:3%;top:-8%;rotate:-7deg}
+.folio:hover .ink-mark{translate:0 -7%;rotate:-4deg}
+.folio:nth-child(even):hover .ink-mark{rotate:4deg}
+.feature-note>.ink-mark{width:clamp(77px,8vw,126px);margin-bottom:12px;rotate:-6deg}
+.about-type>.ink-mark{width:138px;margin-bottom:24px}
+@media(min-width:901px){
+ .shelf:not(.filtered) .folio:nth-child(n+6):nth-child(-n+8){grid-column:span 4;--ratio:.96}
+ .shelf:not(.filtered) .folio:last-child{margin-top:4vw}
+}
+#itinerary.daybook,.daybook{display:block;position:relative;isolation:isolate;overflow:visible;width:100%;padding:0;scroll-margin-top:var(--kr-bar)}
+.daybook .book-lead{display:flex;align-items:center;justify-content:space-between;margin:0 auto;width:var(--kr-max);gap:5%;padding:clamp(46px,5vw,85px) 0 36px}
+.book-heading{max-width:770px}
+.book-heading .folio-meta{color:var(--country-ink);font:500 1rem/1.5 var(--label-face);letter-spacing:.065em}
+.book-heading h3{margin:10px 0;font:600 clamp(2rem,3.3vw,4rem)/1.25 var(--mincho);letter-spacing:.02em;text-wrap:balance}
+.book-heading h3:focus{outline:none}
+.book-lead>.ink-mark{width:clamp(145px,19vw,241px);margin:0 2% 0 0;flex:none}
+.book-tools,.brief-sub{display:flex;align-items:center;flex-wrap:wrap;gap:8px clamp(18px,2.1vw,41px)}
+.book-tools{margin-top:16px}
+.book-tools>*,.brief-sub a{font:500 1rem/1.5 var(--label-face);display:inline-flex;align-items:center;border-bottom:1px solid #85442f80;min-height:42px;color:#8f3b25;background:linear-gradient(currentColor,currentColor) 0 100% / 0 1px no-repeat;transition:background-size .37s var(--ease)}
+.book-tools>:is(:hover,:focus-visible),.brief-sub a:hover{background-size:100% 1px}
+.daybook .korea-essay{width:100%;padding:clamp(45px,5vw,86px) max(5vw,(100vw - 1320px)/2);gap:7%;justify-content:center}
+.daybook .korea-essay--jeju{flex-direction:row-reverse}
+.korea-essay .book-heading{max-width:610px;width:50%;color:var(--country-ink)}
+.daybook .korea-essay-photo{position:relative;width:39%;max-width:525px;isolation:isolate}
+.daybook .korea-essay-photo button{aspect-ratio:1.39;clip-path:var(--cut)}
+.daybook-seoul .korea-essay-photo{--cut:polygon(0 11%,12% 12%,26% 9%,46% 0,53% 0,68% 8%,89% 12%,100% 10%,100% 93%,70% 99%,0 100%)}
+.daybook-jeju .korea-essay-photo{--cut:url(#kr-bay)}
+.daybook .korea-essay-photo:before{content:"";position:absolute;inset:0 0 6%;background:#be774966;clip-path:var(--cut);transform:rotate(-4deg);z-index:-1}
+.daybook .korea-essay-photo .ink-mark{position:absolute;width:31%;bottom:-2%;right:-5%;z-index:2;rotate:5deg}
+.daybook .korea-essay-photo figcaption{font-size:.9rem}
+.busan-stations .kr-track{left:var(--station-edge,10%);width:calc(100% - 2 * var(--station-edge,10%))}
+.kr-runway:before,.kr-runway:after{width:calc(var(--station-edge,10%) - 1%)}
+.kr-traveler[data-day="6"] [data-piece="6"],.kr-traveler[data-day="7"] [data-piece="7"],.kr-traveler[data-day="8"] [data-piece="8"],.kr-traveler[data-day="9"] [data-piece="9"],.kr-traveler[data-day="10"] [data-piece="10"]{display:inline}
+.daybook.single-stop{--kr-stations:0px}
+.daybook .busan-day{--paper:#fbf8ef}
+.daybook .busan-day--2{--paper:color-mix(in srgb,var(--country-ink) 9%,#f8f6ec)}
+.daybook .busan-day--3{--paper:color-mix(in srgb,var(--country-ink) 68%,#0b2932)}
+.daybook .busan-day--4{--paper:#f6edda}
+.daybook .busan-day--5{--paper:color-mix(in srgb,var(--country-ink) 13%,#f6f6ec)}
+.daybook .busan-day .kr-sight .kr-landscape .korea-photo-window{height:auto;aspect-ratio:1.65;clip-path:var(--stencil);--korea-focus:50% 50%}
+.daybook .kr-sight,.daybook .kr-landscape{display:block}
+.daybook .kr-sight::before,.daybook .kr-sight::after{display:none}
+.daybook .kr-ground{background:color-mix(in srgb,var(--country-ink) 35%,#f6daa1)}
+.daybook .kr-trace{color:var(--accent-ink);opacity:.8}
+.daybook .kr-sight .kr-motif{width:25%;height:auto;top:-11%;left:auto;right:-3%;bottom:auto;aspect-ratio:128 / 105}
+.daybook .kr-motif .ink-mark{width:100%;height:100%;transition:rotate .6s var(--ease),translate .5s var(--ease)}
+.daybook .busan-day:nth-child(even) .kr-motif{left:-3%;right:auto;top:-10%}
+.daybook .busan-day--3 .kr-motif{right:1%;top:55%}
+.daybook .kr-sight:hover .ink-mark{translate:2% -6%;rotate:5deg}
+.daybook .kr-sight figcaption{width:56%;text-align:right;text-wrap:balance;line-height:1.4;font-size:.86rem}
+.daybook .busan-day:nth-child(even) .kr-sight figcaption{text-align:left}
+.daybook .kr-meal{gap:4%;grid-template-columns:39% 1fr}
+.daybook .kr-meal figcaption{padding-top:57px}
+.daybook .kr-meal .kr-dish.local-dish{overflow:visible;background:#fffcf4;aspect-ratio:1.23;margin:-18% 0 0 3%;width:100%;border:clamp(5px,.56vw,9px) solid #fffcf4;filter:none;box-shadow:2px 6px 13px #382a1828;clip-path:none}
+.daybook .kr-meal .kr-dish.local-dish img{object-fit:cover;clip-path:inset(0)}
+.daybook .kr-meal .kr-dish::before{display:none}
+.daybook .busan-day:nth-child(even) .kr-meal{grid-template-columns:1fr 39%}
+.daybook .busan-day:nth-child(even) .kr-meal .kr-dish{margin-left:-6%}
+.daybook .kr-meal .dish-drawing{display:block;width:100%;margin-top:-12%;filter:drop-shadow(1px 2px 0 #fffaec) drop-shadow(-1px -1px 0 #fffaec)}
+.daybook .dish-drawing svg{display:block;width:100%;height:auto}
+.daybook .busan-day:nth-child(even) .dish-drawing{order:2}
+.daybook .busan-day .book-description{font-size:clamp(1.04rem,1.24vw,1.22rem);line-height:1.98;padding-block:1.2em .35em}
+.daybook .busan-trip-hotel .ink-mark{flex:none;width:114px}
+.daybook .busan-hotel-info{min-width:0}
+.daybook .kr-provisions{gap:clamp(15px,2.1vw,35px)}
+.daybook .kr-provisions div{gap:10px}
+.kr-provisions dd{min-width:0;overflow-wrap:anywhere}
+.busan-trip-hotel h5{overflow-wrap:anywhere}
+.daybook .busan-trip-inquire .portal-action{color:#fffaf0;background:#193f46}
+.overview-ink{width:min(96vw,1020px);padding:0 clamp(20px,3.4vw,48px) 27px;background:#fcfaf2;overscroll-behavior:contain}
+.overview-ink .kr-brief-head{z-index:4;padding-bottom:4px;background:inherit}
+.overview-ink .kr-brief-head h2{color:var(--country-ink)}
+.overview-ink .brief-sub{justify-content:space-between;color:#8e4225}
+.brief-sub a{min-height:32px;font-size:.91rem}
+.overview-ink ol{margin-top:13px}
+.overview-ink ol a{position:relative;display:grid;gap:clamp(13px,2vw,24px);grid-template-columns:65px 16.4% minmax(0,1fr) 14%;padding:16px 0;align-items:center;isolation:isolate}
+.overview-ink ol a:after{content:"";position:absolute;inset:0 -1.5%;background:linear-gradient(100deg,#d3e1dc7a,#f7ecdcb8);clip-path:polygon(0 10%,23% 2%,36% 6%,65% 1%,74% 5%,100% 0,100% 96%,82% 99%,59% 96%,43% 100%,0 97%);transform:scaleX(0);transform-origin:left;z-index:-1;transition:transform .43s var(--ease)}
+.overview-ink ol a:is(:hover,:focus-visible){background:none}
+.overview-ink ol a:is(:hover,:focus-visible):after{transform:scaleX(1)}
+.mini-print{position:relative;display:block;isolation:isolate}
+.overview-ink .mini-print img,.mini-print:before{clip-path:var(--cut);width:100%;height:auto;aspect-ratio:1.64;display:block}
+.overview-ink .mini-print img{object-fit:cover;transition:transform .64s var(--ease)}
+.mini-print:before{content:"";position:absolute;inset:0;background:#ddbb8e;rotate:-3.5deg;z-index:-1}
+.mini-companion{position:absolute;width:39%;aspect-ratio:1;top:-14%;right:-6%;background:url(media/worlds/busan-print.webp) var(--pos)/300% 200% no-repeat;transition:translate .48s var(--ease),rotate .42s var(--ease);filter:drop-shadow(0 1px 0 #fffaf2)}
+.overview-ink li:nth-child(even) .mini-companion{left:-6%;right:auto}
+.overview-ink .kr-brief-menu{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:8px clamp(12px,1.4vw,21px);margin-top:7px}
+.kr-brief-menu>span{display:flex;align-items:baseline;text-wrap:pretty}
+.overview-ink .kr-brief-menu b{flex:none;margin-right:9px}
+.brief-illustration{display:block;min-width:0}
+.brief-illustration svg{display:block;width:100%;max-width:122px;height:auto;margin:auto;transition:translate .45s var(--ease),rotate .42s var(--ease)}
+.brief-illustration .ink-mark{max-width:97px}
+.overview-ink a:is(:hover,:focus-visible) .mini-companion{translate:-6% -15%;rotate:-7deg}
+.overview-ink a:is(:hover,:focus-visible) .brief-illustration svg{translate:0 -6%;rotate:4deg}
+.overview-ink a:is(:hover,:focus-visible) .mini-print img{transform:scale(1.048)}
+@media(max-width:980px){
+ .overview-ink ol a{grid-template-columns:55px 15% minmax(0,1fr) 13%;gap:15px}
+ .overview-ink .kr-brief-menu{gap:6px 12px;font-size:.875rem}
+ .daybook .book-lead:not(.korea-essay)>.ink-mark{width:15vw}
+ .daybook .kr-sight figcaption{font-size:.81rem}
+}
+@media(max-width:900px){
+ .overview-ink ol a{grid-template-columns:18% minmax(0,1fr) 12%;gap:16px}
+ .overview-ink .kr-brief-index{display:none}
+ .daybook .busan-day .kr-sight .kr-landscape .korea-photo-window{aspect-ratio:1.44}
+}
+@media(max-width:720px){
+ .daybook .book-lead{position:relative;padding:40px 0 23px}
+ .daybook .book-lead:not(.korea-essay)>.ink-mark{position:absolute;width:88px;right:0;top:24px;rotate:5deg}
+ .daybook .book-lead:not(.korea-essay) .book-heading h3{margin-bottom:22px;width:calc(100% - 88px)}
+ .daybook .korea-essay{padding:28px 6vw 34px;display:grid;gap:14px;grid-template-columns:1fr;grid-template-areas:'lead' 'title'}
+ .daybook .korea-essay-photo{grid-area:lead;width:93%;margin:0 auto}
+ .daybook .korea-essay-photo button{aspect-ratio:1.66}
+ .daybook .korea-essay-photo .ink-mark{width:31%}
+ .daybook .korea-essay .book-heading{width:100%;grid-area:title}
+ .book-heading h3{font-size:1.92rem}
+ .book-tools{gap:6px clamp(12px,4vw,20px);margin-top:12px}
+ .book-tools>*{font-size:.94rem}
+ .daybook .busan-stations a strong{font-size:clamp(.79rem,3.5vw,1rem)}
+ .daybook .busan-stations a span{font-size:.84rem}
+ .daybook .busan-day .kr-sight .kr-landscape .korea-photo-window{aspect-ratio:1.3}
+ .daybook .kr-sight figcaption{width:56%;font-size:.78rem}
+ .daybook .kr-meal figcaption{padding-top:54px}
+ .daybook .busan-day .kr-meal .kr-dish.local-dish{aspect-ratio:.96;margin-top:-15%}
+ .daybook .busan-trip-hotel{display:block;position:relative}
+ .daybook .busan-trip-hotel .ink-mark{float:right;width:25%}
+ .daybook .kr-provisions{gap:16px 12px}
+ .daybook .kr-provisions div{gap:4px}
+ .overview-ink{padding:0 17px 21px;width:96vw}
+ .overview-ink .brief-sub{gap:0;font-size:.89rem}
+ .overview-ink .brief-sub a{font-size:.86rem}
+ .overview-ink ol a{display:grid;grid-template-columns:23% minmax(0,1fr) 16%;grid-template-areas:'scene district food' 'path path path' 'meals meals meals';gap:7px 3.3%;padding:15px 0}
+ .overview-ink .kr-brief-row{display:contents}
+ .overview-ink .kr-brief-row strong{display:grid;grid-template-columns:auto 1fr;gap:0 9px;margin:0;grid-area:district;font-size:1.15rem}
+ .overview-ink .kr-brief-row strong:before{content:'Day ' counter(list-item);font:1rem/1.3 'Corner Hand',serif}
+ .overview-ink .kr-brief-row strong span{margin:1px 0 0;grid-column:1/-1;font-size:.94rem}
+ .overview-ink .mini-print{grid-area:scene}
+ .overview-ink .mini-print img,.overview-ink .mini-print:before{aspect-ratio:1.29}
+ .overview-ink .brief-illustration{grid-area:food}
+ .overview-ink .brief-path{grid-area:path;font-size:.92rem;line-height:1.55}
+ .overview-ink .kr-brief-row .kr-brief-menu{grid-area:meals;gap:6px 9px;margin-top:2px;line-height:1.5}
+ .overview-ink .kr-brief-menu b{margin-right:5px}
+ .overview-ink .kr-brief-menu>span{display:flex}
+ .overview-ink .kr-brief-head h2{font-size:1.75rem}
+ .overview-ink .kr-brief-head{padding-top:13px}
+}
+@media(prefers-reduced-motion:reduce){.daybook *,.ink-mark,.mini-companion,.kr-brief *,.overview-ink ol a:after{transition:none!important}}
+
+
+.kr-feature-links{flex-wrap:wrap;gap:8px clamp(15px,2vw,28px)}
+@media(max-width:470px){.kr-feature-links{column-gap:18px}.kr-feature-links button,.kr-feature-links a{font-size:.94rem}}
+@media(max-width:350px){.kr-feature-links{column-gap:13px}.kr-feature-links button,.kr-feature-links a{font-size:.88rem}}
+/* Let a guest take the local-language destination into their map app. */
+.food-stop{grid-column:1/-1;position:relative;order:4;display:grid;grid-template-columns:minmax(0,1fr) max-content;column-gap:18px;align-items:start;font-style:normal;clear:both;border-top:1px dashed var(--kr-line);padding-top:14px;margin:0}
+.food-place{grid-column:1/-1}
+.food-address{display:flex;align-items:center;gap:7px;color:var(--accent-ink);min-height:34px;font-size:1rem}
+.food-address b{font-weight:600}
+.food-address svg{width:20px;height:23px;fill:none;stroke-width:1.8;stroke:currentColor;transition:translate .33s var(--ease);flex:none}
+.food-address:hover svg{translate:0 -3px}
+.food-address span,.food-more a,.food-more button{white-space:nowrap;font:500 .91rem/1.45 var(--label-face);display:inline-flex;align-items:center;min-height:38px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 47%,transparent)}
+.food-address span{margin-left:auto}
+.food-more{display:grid;justify-items:end;grid-column:2;grid-row:2;}
+.food-address:hover span,.food-more :is(a,button):hover{text-decoration-color:currentColor}
+.food-local,.food-street{display:inline;font-size:.94rem;line-height:1.6;user-select:text;color:var(--kr-muted)}
+.food-local+.food-street:before{content:"　"}
+.food-stop p{grid-column:1;grid-row:2;margin-top:7px;font-size:.95rem;line-height:1.7}
+.food-more{color:var(--kr-muted)}
+.busan-day .kr-meal:has(.food-stop){row-gap:22px}
+.tiny-venue{display:block;text-align:center;color:#805133;font-size:.875rem;line-height:1.25;margin-top:3px}
+.overview-ink .brief-illustration .dish-ink{max-width:100px}
+@media(min-width:801px) and (max-width:990px){
+ .kr-meal .food-stop{margin-top:20px}
+ .daybook .busan-day .kr-meal .kr-dish.local-dish,.daybook .dish-drawing{width:45%;margin:-12% 6% 9px 0;float:left}
+ .daybook .busan-day:nth-child(even) .kr-meal .kr-dish.local-dish,.daybook .busan-day:nth-child(even) .dish-drawing{float:right;margin:-12% 0 9px 6%}
+ .daybook .kr-meal figcaption{padding-top:27px}
+}
+@media(max-width:900px){.food-stop{display:block}.food-more{display:flex;gap:28px;margin-top:4px}.food-more button,.food-more a{min-height:44px}.food-stop p{margin-top:8px}}
+@media(max-width:800px){.tiny-venue{display:none}.food-address span{min-height:42px}.food-local,.food-street{display:block}.food-local+.food-street:before{content:none}.food-stop{padding-top:4px}}
+@media(prefers-reduced-motion:reduce){.food-address:hover svg{translate:none}}
+.kr-sequence .food-stop{margin-top:clamp(18px,1.6vw,28px)}
+@media(max-width:800px){
+ .kr-spread,.busan-day:nth-child(even) .kr-spread{grid-template-areas:"title" "view" "food" "venue" "route" "note" "hotel" "board"}
+ .kr-sequence{display:contents}
+ .kr-sequence .food-stop{grid-area:venue}
+ .kr-sequence .kr-travel-note{grid-area:note}
+}
+/* The travel catalogue opens and closes with the same printed borders. */
+.classic-wrap .spread{position:relative;isolation:isolate}
+.spread>.ink-mark{display:none}
+.classic-wrap .spread .scape{clip-path:var(--cover-mask);background:none}
+.classic-wrap .spread .scape-note{padding-bottom:10%}
+.classic-wrap .spread>.ink-mark{display:block;width:clamp(85px,12%,156px);position:absolute;top:-5%;left:37%;z-index:2;transition:transform .65s var(--ease)}
+.classic-wrap .spread:has(.scape:hover)>.ink-mark{transform:translateY(-6%) rotate(6deg)}
+.folio .inviting span{padding-bottom:6%}
+body.trip:not(.winter) .mast:not(.open){color:var(--accent)}
+body.trip:not(.winter) .mast:not(.open) :is(nav a,.logo){text-shadow:none}
+body.trip:not(.winter) .mast:not(.open) .logo img{filter:brightness(.1) opacity(.86)}
+body.trip:not(.winter) .mast:not(.open) nav a:hover{color:#a23f23}
+body.trip:not(.winter) .paper-cover{
+ display:flex;align-items:center;justify-content:space-between;gap:3vw;position:relative;isolation:isolate;
+ height:auto;max-height:none;min-height:min(79svh,930px);padding:clamp(138px,11.5vw,187px) 6.1vw clamp(85px,7.6vw,141px);
+ background:color-mix(in srgb,var(--accent) 9%,#fcf7e9);color:var(--accent)
+}
+body.trip:not(.winter) .paper-cover:after{background:url(media/worlds/hanji-sea.webp) 50% 44%/cover;opacity:.32;mix-blend-mode:multiply;z-index:-1}
+body.trip:not(.winter) .paper-cover .cover-copy{width:39%;position:static;margin:0;text-shadow:none}
+body.trip:not(.winter) .paper-cover .place-line{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:25px}
+body.trip:not(.winter) .paper-cover .place-line em{margin-left:-.07em;font:400 clamp(34px,4.35vw,80px)/1.05 "Corner Hand",cursive;color:var(--accent);rotate:-5deg}
+body.trip:not(.winter) .paper-cover h1{font-size:clamp(40px,4.68vw,91px);letter-spacing:-.02em;line-height:1.27;color:color-mix(in srgb,var(--accent) 65%,#102626);margin:16px 0 21px}
+.paper-cover h1 span{display:block}
+body.trip:not(.winter) .paper-cover .cover-copy p{gap:1vw;letter-spacing:.05em;font:500 clamp(.91rem,1.12vw,1.1rem)/1.7 var(--label-face)}
+.paper-cover .down{display:inline-flex;width:auto;height:44px;margin-top:25px;position:static;color:inherit;pointer-events:auto;letter-spacing:.04em;border:0;border-bottom:1px solid;border-radius:0;font:500 1rem var(--label-face)}
+.postcard{position:relative;width:57%;aspect-ratio:1.46;isolation:isolate}
+.postcard-scene,.postcard::before{display:block;position:absolute;inset:0;clip-path:var(--cover-mask)}
+.postcard-scene{overflow:hidden}
+.postcard::before{content:"";background:var(--accent);opacity:.34;rotate:3deg;translate:1% -1%}
+.postcard-scene .hero-img{object-position:center 52%;height:122%;top:-11%;width:100%;left:0;transition:scale .8s var(--ease)}
+.postcard:hover .hero-img{scale:1.04}
+.postcard>.ink-mark{position:absolute;bottom:-7%;left:-7%;width:29%;rotate:-5deg;transition:translate .7s var(--ease),rotate .7s var(--ease)}
+.hoian .postcard>.ink-mark{bottom:auto;top:-7%;left:auto;right:-4%}
+.postcard:hover>.ink-mark{rotate:4deg;translate:2% -7%}
+.postcard-thread{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.postcard figcaption{position:absolute;top:calc(100% + 19px);right:0;font:500 .92rem var(--label-face)}
+.chiangmai .postcard-scene img{object-fit:cover;top:-4%}
+@media(max-width:1050px){
+ body.trip:not(.winter) .paper-cover{min-height:0;padding:115px 5vw 85px;gap:2.6vw}
+ body.trip:not(.winter) .paper-cover h1{font-size:4.9vw}
+ body.trip:not(.winter) .paper-cover .cover-copy p{font-size:.825rem;gap:8px}
+ .postcard{aspect-ratio:1.2}
+}
+@media(max-width:760px){
+ .classic-wrap .spread>.ink-mark{left:auto;right:2%;top:0;width:23%}
+ body.trip:not(.winter) .trip-hero.paper-cover{display:flex;flex-direction:column;gap:24px;min-height:0;padding:94px 6vw 67px}
+ body.trip:not(.winter) .paper-cover .cover-copy{width:100%;position:relative;inset:auto}
+ body.trip:not(.winter) .paper-cover .place-line{flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:14px}
+ body.trip:not(.winter) .paper-cover .place-line em{font-size:clamp(1.58rem,7vw,2.6rem)}
+ body.trip:not(.winter) .paper-cover .place-line span{font-size:.875rem}
+ body.trip:not(.winter) .paper-cover h1{font-size:clamp(1.68rem,7.8vw,3.25rem);margin-block:14px 8px}
+ .paper-cover h1 span{display:inline}
+ .paper-cover .down{display:none}
+ .postcard{width:100%;aspect-ratio:1.25}
+ .postcard>.ink-mark{width:28%;left:-3%}
+ .postcard figcaption{font-size:.8rem;top:calc(100% + 17px)}
+}
+@media(prefers-reduced-motion:reduce){.postcard:hover .hero-img{scale:none}.postcard:hover>.ink-mark{translate:none;rotate:none}.folio:hover .ink-mark{translate:none}}
+body.trip.summer .trip-hero.paper-cover{background:linear-gradient(158deg,#faf8eb 13%,#d6ede8 60%,#accfce)}
+body.trip.spring .trip-hero.paper-cover{background:linear-gradient(160deg,#f6eee1,#f7e0db 59%,#e9d7d1)}
+body.trip.jiangnan .trip-hero.paper-cover{background:linear-gradient(165deg,#e7ecdf,#c2d6ca 65%,#e6ede6)}
+body.trip.hoian .trip-hero.paper-cover{background:linear-gradient(155deg,#142b37 10%,#1a4147 50%,#172331);color:#ffddb4}
+body.trip.hoian .trip-hero.paper-cover:after{mix-blend-mode:soft-light;opacity:.69}
+body.trip.hoian .trip-hero.paper-cover h1{color:#fff4d8}
+body.trip.hoian .trip-hero.paper-cover .place-line em,.hoian .postcard-thread{color:#ffb368}
+body.trip.hoian .mast:not(.open){color:#fff1d1}
+body.trip.hoian .mast:not(.open) .logo img{filter:brightness(0) invert(.96)}
+body.trip.hoian .mast:not(.open) nav a:hover{color:#ffc583}
+.hoian .postcard:before{background:#ffd291;rotate:-3deg}
+@media(min-width:961px){
+ body.trip.jiangnan .trip-hero.paper-cover,body.trip.autumn .trip-hero.paper-cover{flex-direction:row-reverse;gap:6vw}
+ .jiangnan .postcard>.ink-mark{bottom:-5%;left:auto;right:1%}
+ .jiangnan .postcard figcaption{left:1%;right:auto}
+ .jiangnan .postcard-thread{scale:-1 1}
+ .autumn .postcard-scene{clip-path:var(--cover-mask)}
+ .chiangmai .postcard{aspect-ratio:1.32}
+ .hoian .postcard{aspect-ratio:1.38;rotate:-2deg}
+}
+@media(max-width:410px){
+ .home .filter-set .filters.choice-rail{gap:0}
+ .home .filter-set .filters.choice-rail button{padding-inline:0;letter-spacing:0;min-width:0;flex:1}
+}

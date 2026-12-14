@@ -1,0 +1,186 @@
+/* The hall, the portrait, then the guide. Keep the guide in document flow. */
+#atlas:has(.entrance41){height:auto;overflow:clip;overflow-anchor:none;background:#172b2d}
+#atlas:has(.entrance41) .stage{position:relative;z-index:1}
+.stage:has(.entrance41)>:not(.entrance41){display:none!important}
+.home.ready #atlas:has(.entrance41) ~ #classics{margin-top:0}
+.entrance41{position:absolute;inset:var(--navheight) 0 0;display:grid;grid-template-rows:minmax(0,1fr) auto;background:var(--paper);color:#203438;--gold:#ffa500;--deck-h:clamp(78px,10.5svh,108px)}
+.panorama{position:relative;min-width:0;min-height:0;overflow:hidden;container-type:size;isolation:isolate;background:var(--paper)}
+/* Keep every face and foot in frame. Only the outer pillars extend on very wide screens. */
+.tableau{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:clamp(100cqw,204.56cqh,132cqw);max-width:220cqh;aspect-ratio:1794/877;isolation:isolate;user-select:none}
+.tableau picture,.tableau .cast-photo,.through{position:absolute;inset:0;pointer-events:none}
+@container (aspect-ratio > 22/10){
+ .tableau::before,.tableau::after{content:"";position:absolute;top:0;height:100%;width:calc(50cqw - 37% + 1px);background:url('media/worlds/hall-43.webp') left center/769.23% 100%}
+ .tableau::before{right:calc(87% - 1px)}
+ .tableau::after{left:calc(87% - 1px);background-position:right center}
+}
+@container (aspect-ratio < 155/100){
+ .tableau{bottom:50%;transform:translate(-50%,50%)}
+}
+.through{clip-path:url(#arch-wide);mask-image:linear-gradient(black 35%,transparent 45%)}
+.through img{position:absolute;left:36%;width:25%;top:8.8%;height:35.8%;object-fit:cover;opacity:0;transform:scale(1.095);transition:opacity .34s,transform .7s var(--ease)}
+.through img.visible{opacity:1;transform:none}
+.arch41{position:absolute;left:36.6%;top:9.7%;width:23.3%;height:22%;border-radius:50% 50% 0 0;outline-offset:-5px}
+.travellers button{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);outline:none;clip-path:var(--shape,none)}
+.travellers .badge41{position:absolute;left:0;top:0;transform:translate(-50%,-100%);display:grid;justify-items:center;gap:.38rem;pointer-events:none;transition:opacity .3s,translate .4s var(--ease);opacity:0;translate:0 6px}
+.travellers .name41{font:500 clamp(.93rem,1.18vw,1.3rem)/1.45 var(--label-face);letter-spacing:.1em;white-space:nowrap;padding:.18em .6em .22em .7em;background:#182e32f5;color:#fffdf6;box-shadow:0 3px 12px #2f191524}
+.travellers .beacon41{position:relative;width:9px;height:9px;border-radius:50%;background:#fffdf2;box-shadow:0 0 4px #4c200c,0 0 0 4px #3c210f2a}
+.beacon41:before{content:"";position:absolute;inset:-5px;border:1px solid #fffefa;border-radius:inherit;animation:beckon 2.9s ease-in-out infinite}
+@keyframes beckon{0%,100%{scale:.8}50%{scale:1.15}}
+.travellers .picked,.travellers .key-focus{opacity:1;translate:0 0}
+.travellers .key-focus .name41{outline:2px solid white;outline-offset:2px}
+.ticket41{display:grid;align-content:center;min-height:var(--deck-h);padding:0 4.2vw env(safe-area-inset-bottom);font:500 1rem/1.5 var(--label-face);border-top:1px solid #92735044}
+.picker41,.invite41,.all41,.departures,.departures button{display:flex;align-items:center}
+.picker41{justify-content:space-between;gap:1.6vw}
+.invite41,.all41{gap:.55em;min-height:44px;white-space:nowrap;font-size:.94rem}
+.invite41 svg{width:24px;height:24px;fill:none;stroke:#9c5e25;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.departures{width:min(66%,940px);justify-content:space-between}
+.departures button{position:relative;justify-content:center;min-height:48px;padding:0 .35em;font:600 clamp(17px,1.53vw,27px)/1.1 var(--mincho);letter-spacing:.08em;transition:color .25s,translate .35s var(--ease)}
+.departures button:after{content:"";position:absolute;bottom:0;left:.32em;right:.38em;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .36s var(--ease)}
+.departures .picked,.departures button:hover,.all41:hover{color:#924719}
+.departures .picked:after{transform:scaleX(1)}
+.departures button:hover{translate:0 -2px}
+@media (max-aspect-ratio:11/10){
+ .tableau{width:clamp(100cqw,56.28cqh,105cqw);max-width:none;aspect-ratio:941/1672;bottom:50%;transform:translate(-50%,50%)}
+ .tableau::before,.tableau::after{display:none}
+ .through{clip-path:url(#arch-tall);mask-image:linear-gradient(black 31%,transparent 36%)}
+ .through img{top:11.9%;left:21%;height:25%;width:54%}
+ .arch41{left:23%;top:12.4%;width:51%;height:16%}
+ .travellers button{left:var(--mx);top:var(--my);width:var(--mw);height:var(--mh);clip-path:var(--mshape,none)}
+ .travellers .name41{font-size:.91rem}
+ .travellers .badge41{gap:.3rem}
+ .travellers .beacon41{width:6px;height:6px}
+}
+@media(min-aspect-ratio:4/5) and (max-aspect-ratio:11/10){
+ .tableau{top:0;bottom:auto;transform:translate(-50%,-18%)}
+}
+@media(max-aspect-ratio:11/10),(max-width:850px){
+ .entrance41{--deck-h:110px}
+ .ticket41{padding-inline:4vw}
+ .picker41{display:grid;grid-template-columns:1fr 1fr;gap:2px 0}
+ .departures{grid-column:1/-1;grid-row:1;width:100%;gap:0;overflow-x:auto;scrollbar-width:none}
+ .departures button{padding:0 .2em;font-size:clamp(1rem,3.9vw,1.31rem);letter-spacing:.025em}
+ .departures button:after{left:0;right:0}
+ .all41{justify-self:end}
+ .invite41,.all41{font-size:.9rem}
+}
+@media(max-height:560px) and (orientation:landscape){
+ .entrance41{--deck-h:54px}
+ .picker41{display:flex}
+ .invite41{display:none}
+ .departures{width:76%}
+ .departures button{font-size:15px;padding:0}
+ .travellers .name41{font-size:.9rem}
+ .travellers .badge41{transform:translate(-50%,0);top:7%}
+}
+
+/* A full page between choosing a traveller and opening the itinerary.
+   Scene, lettering and portrait have distinct planes, but one shared horizon. */
+.arrival{min-height:100svh;position:relative;z-index:2;background:#163137;isolation:isolate;color:#fffdf3}
+.arrival-menu{position:absolute;inset:clamp(20px,3.5svh,48px) 5.6vw auto;display:flex;justify-content:space-between;z-index:5}
+.arrival-menu button{min-height:44px;display:flex;align-items:center;gap:10px;color:white;text-shadow:0 1px 8px #091d27a6;font:500 1rem/1.4 var(--label-face);letter-spacing:.06em}
+.arrival-menu .ic{width:23px;height:23px;filter:drop-shadow(0 1px 6px #091d27a6);transition:transform .46s var(--ease),color .3s}
+.arrival-menu button:hover .ic{transform:scale(1.1);color:#ffc46c}
+.arrival-art{--tint:#102736;--px:74%;--size:min(79svh,55vw);min-height:100svh;display:flex;align-items:end;position:relative;isolation:isolate;overflow:hidden}
+.arrival-view,.arrival-view:before,.arrival-view:after,.view-plate{position:absolute;inset:0}
+.arrival-view{z-index:-1;isolation:isolate;pointer-events:none;overflow:hidden;background:var(--tint)}
+.arrival-view:before,.arrival-view:after{content:""}
+.view-plate{z-index:-2;object-fit:cover;object-position:var(--crop,50% 50%);filter:saturate(.92)}
+.arrival-view:before{z-index:-1;background:linear-gradient(180deg,rgba(7,19,27,.63),transparent 30%),linear-gradient(35deg,var(--tint) 0%,transparent 53%),linear-gradient(90deg,color-mix(in srgb,var(--tint) 58%,transparent),transparent 66%)}
+.arrival-view:after{background:linear-gradient(0deg,#091a2636,transparent 21%),linear-gradient(12deg,color-mix(in srgb,var(--tint) 55%,transparent),transparent 34%)}
+.city-type{position:absolute;top:12.5%;left:5.3%;width:89.4%;height:36%;overflow:visible;mask-image:linear-gradient(#000 0%,#000a 64%,transparent 101%);opacity:.38;fill:#fff8e4}
+.city-type text{font:700 268px/1 'Big Shoulders',sans-serif;letter-spacing:.052em}
+.guide-figure{position:absolute;bottom:-1px;left:var(--px);transform:translateX(-50%);width:var(--size);aspect-ratio:1;filter:var(--grade,saturate(.92))}
+.studio-cast{display:block;position:absolute;inset:0;background:no-repeat url("media/worlds/cast-a-43.webp");background-size:200% auto}
+.frame-a1{background-position:0 0;clip-path:inset(0 0 2.1%);translate:0 2.45%}
+.frame-a2{background-position:100% 0;clip-path:inset(0 0 2.1%);translate:0 2.45%}
+.frame-a3{background-position:0 100%;clip-path:inset(1% 0 2%);translate:0 2.4%}
+.frame-a4{background-position:100% 100%;clip-path:inset(0 0 2%);translate:0 2.4%}
+.frame-b1,.frame-b2,.frame-b3{background-image:url('media/worlds/cast-b-43.webp');aspect-ratio:656/599;top:auto;bottom:-.8%}
+.frame-b1{background-position:0 0;clip-path:inset(0 0 0.7%);scale:-1 1}
+.frame-b2{background-position:100% 0;clip-path:polygon(0 0,51% 0,54% 14%,57% 12%,67% 7%,79% 4.5%,91% 5%,100% 7%,100% 99.3%,0 99.3%)}
+.frame-b3{background-position:0 100%;clip-path:inset(0 0 3%);bottom:-3.1%;scale:-1 1}
+:is(.frame-a1,.frame-a3,.frame-a4){scale:-1 1}
+.guide-figure .model{width:73%;height:auto;aspect-ratio:3/8;left:13.5%;top:-2%}
+.guide-figure .sheet-2{aspect-ratio:1/2;width:96%;left:2%}
+.arrival-copy{padding:clamp(145px,45svh,680px) 0 clamp(55px,10svh,166px);margin-left:6.6%;width:42%;text-shadow:0 2px 16px #081e2840}
+.arrival-place{display:flex;align-items:center;gap:1em;font:500 clamp(1rem,1.25vw,1.33rem)/1.45 var(--label-face);letter-spacing:.18em}
+.arrival-place span{width:3.4em;height:1px;background:#ffda94}
+.arrival-copy h2{outline:none;color:inherit;margin:1.6svh 0 2.1svh;font:600 clamp(2.2rem,min(4.65vw,8.2svh),6rem)/1.31 var(--mincho);letter-spacing:.048em}
+.arrival-note{max-width:22em;letter-spacing:.045em;font:400 clamp(1rem,1.25vw,1.36rem)/1.9 var(--tc);color:#fffefa}
+.walk-on{display:inline-flex;align-items:center;gap:.85em;padding-block:.86em .76em;margin-top:3.7svh;position:relative;color:#ffe4af;letter-spacing:.1em;font:500 clamp(1rem,1.2vw,1.36rem)/1.35 var(--label-face);transition:color .35s}
+.walk-on:before,.walk-on:after{content:"";position:absolute;bottom:0;inset-inline:0;height:1px;background:currentColor;opacity:.68}
+.walk-on:after{opacity:1;transform:scaleX(0);transform-origin:left;background:#ffa500;transition:transform .55s var(--ease)}
+.walk-on .ic{width:1.45em;height:1.45em}
+.walk-on:hover,.walk-on:focus-visible{color:#fff}
+.walk-on:is(:hover,:focus-visible):after{transform:scaleX(1)}
+.walk-on:is(:hover,:focus-visible) .ic{transform:rotate(-7deg) translateY(-2px)}
+.arrival-art[data-opening=japan]{--tint:#2c1714;--px:75%}
+.arrival-art[data-opening=korea]{--tint:#112b3a;--px:75%;--crop:50% 56%}
+.arrival-art[data-opening=thailand]{--tint:#402311;--px:78%;--size:min(94svh,59vw)}
+.arrival-art[data-opening=vietnam]{--tint:#31130e;--px:74%;--grade:saturate(1.12) brightness(.89)}
+.arrival-art[data-opening=taiwan]{--tint:#092922;--grade:saturate(.9) sepia(.09)}
+.arrival-art[data-opening=bali]{--tint:#0b291e;--crop:50% 44%;--size:min(85svh,57vw)}
+.arrival-art[data-opening=ski]{--tint:#143654;--size:min(84svh,56vw);--px:77%;--grade:saturate(.8)}
+.arrival-art[data-opening=turkey]{--tint:#412316;--crop:50% 58%}
+.arrival-art[data-opening=egypt]{--tint:#392017;--crop:26% 50%}
+.arrival-art[data-opening=diving]{--tint:#021d33;--grade:brightness(.94) hue-rotate(8deg)}
+.arrival-art[data-opening=malaysia]{--tint:#29221a}
+.arrival-art[data-opening=china]{--tint:#2f2516}
+@media (max-aspect-ratio:6/5){
+ .arrival-art .guide-figure{width:min(83vw,72svh);left:72%}
+ .arrival-copy{width:46%;margin-left:5.6%;padding:35svh 0 8svh}
+ .arrival-copy h2{font-size:5.5vw}
+ .city-type{height:28%}
+ .arrival-view:after{background:linear-gradient(25deg,var(--tint),transparent 41%)}
+}
+@media (max-aspect-ratio:4/5),(max-width:600px) and (orientation:portrait){
+ .arrival-menu{top:max(1.7svh,env(safe-area-inset-top));inset-inline:5.8%}
+ .arrival-menu button{font-size:.93rem;gap:7px}
+ .city-type{top:10%;height:20%;opacity:.52;mask-image:linear-gradient(#000 0%,#000c 60%,transparent 100%)}
+ .arrival-view .guide-figure{width:min(104vw,57svh);left:67%;bottom:25%;mask-image:linear-gradient(black 65%,transparent 100%)}
+ [data-opening=thailand] .guide-figure{left:72%;width:min(118vw,63svh)}
+ [data-opening=ski] .guide-figure{width:min(102vw,58svh);left:64%}
+ .arrival-view:before{background:linear-gradient(180deg,#07141daa,transparent 31%),linear-gradient(30deg,var(--tint),transparent 69%)}
+ .arrival-view:after{background:linear-gradient(0deg,var(--tint) 1%,color-mix(in srgb,var(--tint) 92%,transparent) 24%,transparent 51%),linear-gradient(46deg,var(--tint) 2%,transparent 63%)}
+ .arrival-copy{width:87.2%;margin-left:6.4%;padding:48svh 0 max(5.3svh,env(safe-area-inset-bottom))}
+ .arrival-place{font-size:1rem;letter-spacing:.135em}
+ .arrival-copy h2{font-size:clamp(1.9rem,9vw,3.65rem);margin:1.25svh 0}
+ .arrival-note{font-size:clamp(1rem,3vw,1.16rem);line-height:1.75;letter-spacing:.02em}
+ .walk-on{margin-top:1.7svh}
+}
+@media (max-height:610px) and (orientation:landscape){
+ .arrival-menu{top:1.8svh}
+ .arrival-menu button,.arrival-place,.walk-on{font-size:.9rem}
+ .arrival-copy{padding:23svh 0 5svh;width:49%;margin-left:5.6%}
+ .arrival-copy h2{font-size:min(7.8svh,4.5vw);margin:.22em 0}
+ .arrival-note{font-size:1rem;line-height:1.56}
+ .walk-on{margin-top:1svh;padding-block:.6em}
+ .city-type{left:28%;width:68%;top:18%;height:37%}
+}
+@media (prefers-reduced-motion:reduce){
+ .beacon41:before{animation:none}
+ .entrance41 *,.arrival *{transition:none!important}
+}
+.travellers .badge41{left:var(--pin);top:var(--tip)}
+@media(max-aspect-ratio:11/10){
+ .travellers .badge41{left:49%;top:clamp(25%,calc(50% - 50svh + 154px),29%)}
+}
+#atlas:has(.entrance41) .stage,.arrival{touch-action:pan-x pinch-zoom}
+@font-face{font-family:"Big Shoulders";src:url("media/BigShoulders-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+.arrival-note span{display:block;text-wrap:balance}
+@media (min-aspect-ratio:4/5) and (max-width:1040px){.arrival-note span{display:inline}}
+@media (max-width:380px){.arrival-note span{display:inline}}
+@media (max-height:610px) and (orientation:landscape){.arrival-note span{display:inline}}
+
+/* The guide rises over the scene with the uneven edge of a sheet of hanji. */
+.guide-bar.turning-page::before{
+ content:"";position:absolute;pointer-events:none;bottom:calc(100% - 1px);inset-inline:0;
+ height:clamp(38px,8svh,92px);opacity:var(--paper-rise,0);
+ background:linear-gradient(to bottom,#fffaf1c9,#f7f7f0 96%),url("media/washi.svg");
+ mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-10%25' y='-50%25' width='120%25' height='200%25'%3E%3CfeTurbulence baseFrequency='.037 .16' numOctaves='4' seed='16' result='noise'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='noise' scale='15' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Cpath filter='url(%23f)' fill='white' d='M-30 47 Q72 51 156 32 T392 35 Q486 45 543 43 C652 38 724 9 806 15 Q915 26 1005 23 T1200 36 Q1359 53 1470 34 V110 H-30Z'/%3E%3C/svg%3E");
+ mask-size:100% 100%;
+}
+
+.arrival.crossing{
+ mask-image:linear-gradient(#000 38%,transparent 62%);mask-size:100% 265%;
+}

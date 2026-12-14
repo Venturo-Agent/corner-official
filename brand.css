@@ -1,0 +1,21 @@
+/* 角落正式橘 #FFA500。所有頁首、目的地列、詢問畫面和頁尾共用透明原色圖。 */
+:is(.logo, .guide-home, .lake-brand) > img[src*="corner-original.png"] {
+  /* 舊主題各自使用濾鏡轉為單色，品牌圖在切換主題時仍須維持原色。 */
+  filter: none !important;
+  display: block;
+  height: auto;
+}
+
+/* 湖面會切換日夜。只壓低字樣後方的反光，保留圖片本身的色彩。 */
+.lake .lake-brand {
+  position: relative;
+  isolation: isolate;
+}
+.lake .lake-brand::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -26px -36px;
+  background: radial-gradient(ellipse, rgb(16 36 49 / .42) 8%, transparent 72%);
+  pointer-events: none;
+}

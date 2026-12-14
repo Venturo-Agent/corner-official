@@ -1,0 +1,200 @@
+/* Each spread borrows the skyline of the place on the other side of the door. */
+.vista { position:absolute; overflow:visible; pointer-events:none; display:block; }
+.vista.vista-sky { left:5%; top:18%; width:min(51vw,89svh); height:auto; opacity:.87; }
+[data-opening=thailand] .vista-sky,[data-opening=vietnam] .vista-sky { top:10%; width:min(56vw,80svh); }
+[data-opening=malaysia] .vista-sky { left:1%; width:27%; top:12%; }
+[data-opening=bali] .vista-sky { top:4%; left:1%; width:49%; }
+[data-opening=egypt] .vista-sky { left:31%; width:34%; mix-blend-mode:screen; opacity:.72; }
+[data-opening=turkey] .vista-sky { top:16%; width:43%; }
+[data-opening=taiwan] .vista-sky { width:82%; left:-12%; opacity:.48; top:26%; }
+[data-opening=ski] .vista-sky { width:90%; top:12%; }
+[data-opening=diving] .vista-sky { width:58%; left:-5%; top:25%; }
+.vista.margin-art { width:100%; height:100%; inset:0; }
+.vista-window { position:absolute; inset:0; clip-path:var(--ink-contour); }
+.world-ink .ink-cover .vista-window img { clip-path:none; object-fit:cover; }
+.world-ink .ink-cover-sketch { width:clamp(115px,21%,177px); filter:drop-shadow(0 3px 3px #171d221c); }
+.world-ink .ink-intro { overflow:clip; border:0; }
+.world-ink .ink-intro-inner { position:relative; padding-block:clamp(72px,8vw,126px) clamp(48px,5.2vw,86px); }
+.world-ink .ink-intro-copy { z-index:2; }
+.world-ink .ink-intro h2 {font-size:min(4.62vw,72px); line-height:1.28; letter-spacing:.035em;}
+.world-ink .ink-lead {max-width:23em;}
+.world-ink .ink-intro-link { font-weight:600; letter-spacing:.075em; }
+.world-ink .ink-country {font-size:1.02rem;display:flex;align-items:center;gap:1em;letter-spacing:.24em;}
+.world-ink .ink-country:before {content:"";width:2.5em;height:1px;background:currentColor;}
+.world-ink .ink-intro:after { content:""; position:absolute; pointer-events:none; inset:0; z-index:-2; }
+@media (min-width:701px) {
+ .world-ink-central .ink-intro-inner { grid-template-columns:minmax(0,.82fr) minmax(0,1.38fr); column-gap:3%; }
+ .world-ink-central .ink-intro-copy { grid-column:1; }
+ .world-ink-central .ink-cover { grid-column:2; margin:0; }
+ .world-ink .ink-intro h2 span {white-space:nowrap}
+}
+.guide-vietnam .ink-intro {--ink-type:#fff5d7;--ink-mark:#ffbf66;--ink-paste:#a8733e;background:radial-gradient(ellipse at 72% 100%,#5b4348,transparent 50%),linear-gradient(128deg,#121e32,#153b4b 70%,#142940);}
+.guide-vietnam .ink-intro:after {background:repeating-linear-gradient(179deg,transparent 0 10px,#f3bd6e18 11px,transparent 13px 17px);mask-image:linear-gradient(transparent 78%,#000);}
+.guide-vietnam .ink-cover-sketch {color:#823421;}
+.guide-vietnam .ink-photo-mount:before {transform:translate(-1%,1.6%) rotate(-1deg);}
+.guide-vietnam .silk {filter:drop-shadow(0 0 12px #ff9c306b);}
+.guide-vietnam .vista-window img { filter:brightness(1.19) saturate(1.2); }
+.guide-japan .ink-intro {background:#faf4e8;}
+.guide-japan .ink-intro:after {background:radial-gradient(circle at 77% 41%,#bb382b 0 min(17vw,280px),transparent calc(min(17vw,280px) + 1px)),repeating-linear-gradient(90deg,#b4895711 0 1px,transparent 2px 5.5vw);}
+.guide-japan .ink-intro h2 {color:#621f17;}
+.guide-thailand .ink-intro {background:linear-gradient(150deg,#401b2e,#502038 55%,#32172d);--ink-type:#fff4d9;--ink-mark:#fdd38a;--ink-paste:#af7e43;}
+.guide-thailand .ink-cover-sketch {color:#7a4424;}
+.guide-thailand .rosette {transform-box:fill-box;transform-origin:center;}
+.guide-thailand .ink-intro:after {opacity:.45;background:repeating-linear-gradient(45deg,#e8c27928 0 1px,transparent 2px 28px),repeating-linear-gradient(-45deg,#e8c27928 0 1px,transparent 2px 28px);mask-image:linear-gradient(85deg,#000,transparent 65%);}
+.guide-china .ink-intro {background:linear-gradient(#dce7dc,#f7f4e6 61%,#c0d1bf);}
+.guide-china .ink-intro h2 {font-size:min(5.85vw,91px);font-weight:500;}
+.guide-china .ink-country {color:#85351e;}
+.guide-taiwan .ink-intro {background:linear-gradient(#e1ebdc,#eff0db 58%,#cadbb9);}
+.guide-taiwan .ink-intro:after {background:linear-gradient(#8cae99,#c8dabd);clip-path:polygon(0 55%,12% 39%,18% 47%,26% 31%,33% 42%,41% 35%,58% 68%,79% 86%,86% 71%,91% 75%,100% 64%,100% 100%,0 100%);opacity:.61;}
+.guide-taiwan .ink-intro h2 {color:#26412c;}
+.guide-taiwan .ink-country {color:#93462f;}
+.guide-malaysia .ink-intro {background:#fbf0d0;--ink-type:#13474a;--ink-paste:#b1cfc0;}
+.guide-malaysia .ink-intro:after {background:repeating-conic-gradient(from 45deg,#22848325 0 25%,transparent 0 50%) 0 0/44px 44px;mask-image:linear-gradient(-70deg,#000 3%,transparent 45%);}
+.guide-bali .ink-intro {--ink-type:#fcf6d9;--ink-mark:#f9cf85;--ink-paste:#9fa96d;background:radial-gradient(ellipse at 75% 32%,#416c4c,#143e30 80%);}
+.guide-bali .ink-intro:after {background:repeating-radial-gradient(ellipse at 5% 170%,transparent 0 32px,#e9d6a01f 33px,transparent 34px 58px);mask-image:linear-gradient(transparent 52%,#000);}
+.guide-bali .ink-cover-sketch {color:#284835;}
+.guide-egypt .ink-intro {background:linear-gradient(#f4d5a2,#ffecc9 65%,#f2c17e);--ink-type:#522914;--ink-mark:#863927;}
+.guide-egypt .ink-intro:after {background:#c98244;opacity:.26;clip-path:polygon(0 88%,43% 97%,100% 78%,100% 100%,0 100%);}
+.guide-turkey .ink-intro {background:linear-gradient(#dfc8d0,#ffecdb 56%,#eec097);--ink-type:#4d2526;--ink-mark:#8d3529;}
+.guide-turkey .ink-intro:after {background:radial-gradient(ellipse at 63% 68%,#ffefc7,transparent 54%);}
+.guide-turkey .vista-window img {filter:contrast(1.03) sepia(.12);}
+.guide-ski .ink-intro {background:linear-gradient(159deg,#a1cada,#e7f4f5 56%,#fcfaf3);--ink-type:#12374e;--ink-mark:#265477;}
+.guide-ski .ink-intro:after {background:#fff;opacity:.72;clip-path:polygon(0 92%,28% 80%,48% 89%,68% 76%,78% 84%,100% 72%,100% 100%,0 100%);}
+.guide-ski .ink-country { color:#932d20; }
+.guide-diving .ink-intro {background:linear-gradient(158deg,#156e7d,#092a46 74%,#081e35);--ink-type:#eafbf5;--ink-mark:#8be4dc;--ink-paste:#1c7381;}
+.guide-diving .ink-intro:after {background:repeating-linear-gradient(125deg,transparent 0 4%,#abffef29 7%,transparent 9% 13%,#adedf438 14%,transparent 17% 27%);mask-image:linear-gradient(#000,transparent 84%);}
+.guide-diving .ink-cover-sketch {color:#205568;}
+@media(max-width:700px){
+ .world-ink .ink-intro-inner {padding-block:36px 33px;gap:29px}
+ .world-ink .ink-intro h2 {font-size:min(9.05vw,51px);line-height:1.22;}
+ .world-ink .ink-lead {max-width:35em;}
+ .world-ink .ink-cover-sketch {width:clamp(75px,24%,112px);}
+ .guide-japan .ink-intro:after {background:radial-gradient(circle at 73% 67%,#b83328 0 21vw,transparent calc(21vw + 1px));}
+ .guide-thailand .ink-cover {margin-top:14px}
+ .guide-taiwan .ink-intro:after {inset:45% 0 0;}
+ .vista.vista-sky {top:18%;width:67%;left:4%;}
+ [data-opening=malaysia] .vista-sky {width:31%;top:13%;}
+ [data-opening=vietnam] .vista-sky,[data-opening=thailand] .vista-sky {top:11%;width:85%;left:3%;}
+ [data-opening=bali] .vista-sky {width:78%;left:0;top:12%;}
+ [data-opening=egypt] .vista-sky {left:1%;width:60%;top:22%;}
+ [data-opening=diving] .vista-sky {width:83%;left:-18%;top:24%;}
+ [data-opening=turkey] .vista-sky {width:43%;top:24%;}
+}
+
+/* When a photograph has already appeared on the spread its caption
+   shares a row with the other stop, regardless of their reading order. */
+@media(min-width:701px){
+ .world-ink .ink-spots:not(.ink-spots-three):has(.ink-spot-note) .ink-spot:nth-child(n) {grid-row:1; margin:0;}
+ .world-ink:not(.world-ink-reverse) .ink-spots:not(.ink-spots-three) .ink-spot.ink-spot-note {grid-column:1/6;}
+ .guide-china .ink-intro-copy {padding-left:3%;}
+ .guide-turkey .ink-intro h2 {font-size:min(4.22vw,66px);}
+}
+.ink-cover .horizon {z-index:-2;}
+.guide-turkey .vista-window { background:linear-gradient(180deg,#efa99b,#ffdaac 45%,#f1cdab); }
+.guide-turkey .vista-window img {mix-blend-mode:multiply;filter:contrast(.97) saturate(.9);}
+
+.guide-bar.turning-page[data-edge]:not([data-edge=korea])::before{
+ mask:none; background:linear-gradient(180deg,var(--edge-paint,#fbf2da),#f7f7f0 98%);
+ clip-path:var(--edge-cut,polygon(0 34%,10% 56%,30% 40%,42% 68%,60% 42%,85% 64%,100% 37%,100% 100%,0 100%));
+}
+[data-edge=japan]{--edge-paint:#d46c4b;--edge-cut:polygon(0 58%,22% 58%,22% 36%,43% 36%,43% 27%,76% 27%,76% 50%,100% 50%,100% 100%,0 100%);}
+[data-edge=thailand]{--edge-paint:#ddb453;--edge-cut:polygon(0 72%,16% 62%,20% 24%,24% 62%,40% 72%,47% 45%,50% 3%,53% 45%,60% 72%,76% 62%,80% 24%,84% 62%,100% 72%,100% 100%,0 100%);}
+[data-edge=china]{--edge-paint:#96b2a6;}
+[data-edge=vietnam]{--edge-paint:#f4b251;--edge-cut:polygon(0 12%,5% 34%,13% 50%,19% 54%,25% 50%,33% 34%,38% 12%,44% 36%,50% 49%,57% 54%,64% 49%,70% 36%,76% 12%,82% 36%,88% 46%,95% 50%,100% 46%,100% 100%,0 100%);}
+[data-edge=taiwan]{--edge-paint:#90ab7c;--edge-cut:polygon(0 67%,6% 46%,10% 55%,20% 3%,24% 32%,28% 21%,35% 42%,42% 30%,54% 61%,69% 11%,78% 33%,82% 27%,100% 65%,100% 100%,0 100%);}
+[data-edge=malaysia]{--edge-paint:#4ca29b;--edge-cut:polygon(0 56%,12% 56%,12% 25%,21% 25%,21% 45%,41% 45%,41% 32%,52% 32%,52% 6%,62% 6%,62% 34%,76% 34%,76% 56%,89% 56%,89% 43%,100% 43%,100% 100%,0 100%);}
+[data-edge=bali]{--edge-paint:#84ad74;--edge-cut:polygon(0 14%,24% 25%,32% 41%,55% 52%,75% 39%,84% 48%,100% 25%,100% 100%,0 100%);}
+[data-edge=egypt]{--edge-paint:#efad65;--edge-cut:polygon(0 81%,20% 2%,41% 81%,58% 30%,72% 81%,85% 51%,100% 81%,100% 100%,0 100%);}
+[data-edge=turkey]{--edge-paint:#ea8e63;}
+[data-edge=ski]{--edge-paint:#a8d1ea;--edge-cut:polygon(0 69%,23% 32%,41% 65%,64% 0,87% 55%,100% 38%,100% 100%,0 100%);}
+[data-edge=diving]{--edge-paint:#56b1c0;--edge-cut:polygon(0 35%,10% 53%,17% 57%,27% 48%,39% 28%,46% 23%,56% 31%,68% 58%,75% 64%,83% 59%,100% 20%,100% 100%,0 100%);}
+
+/* The observer activates only the current spread. Keep the resting drawing
+   intact for people who prefer reduced motion or follow a deep link. */
+@media(prefers-reduced-motion:no-preference){
+ .vista :is(.silk,.kaede,.tung,.palm,.peranakan,.river,.glide-balloon,.bubbles,.flurry,.sunrise),
+ .ink-cover-sketch g[class^="souvenir"] {transform-box:fill-box;transform-origin:center;}
+ .vista :is(.silk,.tung),.ink-cover-sketch :is(.souvenir-banner,.souvenir-lantern,.souvenir-lantern-two){transform-origin:50% 0;}
+ .vista .palm {transform-origin:100% 0;}
+ .ink-active :is(.silk,.tung,.souvenir-banner,.souvenir-lantern,.souvenir-lantern-two) {animation:wind45 3.3s ease-in-out var(--delay,0s) infinite alternate;}
+ .ink-active .souvenir-lantern-two {--delay:-2.5s;}
+ .ink-active .river {animation:river45 2.5s ease-in-out var(--delay) infinite alternate;}
+ .ink-active .kasumi {animation:cloud45 6s ease-in-out infinite alternate;}
+ .ink-active .kaede {animation:maple45 8s ease-in-out var(--delay) infinite;}
+ .ink-active .rosette {animation:petal45 55s linear infinite;}
+ .ink-active .swallows {animation:birds45 10s ease-in-out infinite;}
+ .ink-active .lake {animation:lake45 4s ease-in-out infinite alternate;}
+ .ink-active .mist {animation:mist45 9s ease-in-out infinite alternate;}
+ .ink-active .forest-train {animation:rail45 10s ease-in-out infinite;}
+ .ink-active .peranakan {animation:tile45 5s ease-in-out var(--delay) infinite;}
+ .ink-active .palm {animation:palm45 5.5s ease-in-out var(--delay) infinite alternate;}
+ .ink-active .sirocco {animation:sand45 6s ease-in-out infinite alternate;}
+ .ink-active .sunrise {animation:day45 8s ease-in-out infinite alternate;}
+ .ink-active .glide-balloon {animation:balloon45 7s ease-in-out var(--delay) infinite alternate;}
+ .ink-active .gondola {animation:lift45 12s ease-in-out infinite;}
+ .ink-active .flurry {animation:snow45 var(--fall) linear var(--delay) infinite;}
+ .ink-active .bubbles {animation:bubbles45 7s ease-in var(--delay) infinite;}
+ .ink-active .shoal {animation:shoal45 13s ease-in-out infinite;}
+ .ink-active .souvenir-maple {animation:tiny-leaf45 4s ease-in-out infinite alternate;}
+ .ink-active .souvenir-boat {animation:sampan45 3s ease-in-out infinite alternate;}
+ .ink-active :is(.souvenir-train,.souvenir-cycle){animation:tiny-rail45 5s ease-in-out infinite alternate;}
+ .ink-active .souvenir-flower {animation:tiny-leaf45 3.5s ease-in-out infinite alternate-reverse;}
+ .ink-active .souvenir-sun {animation:petal45 24s linear infinite;}
+ .ink-active .souvenir-balloon {animation:tiny-air45 3.2s ease-in-out infinite alternate;}
+ .ink-active .souvenir-cable {animation:tiny-lift45 4s ease-in-out infinite alternate;}
+ .ink-active .souvenir-fish {animation:tiny-fish45 3.6s ease-in-out infinite alternate;}
+ .ink-cover .vista-window img,.ink-spot-photo img {transition:scale 1.3s cubic-bezier(.22,.66,.26,1);}
+ .ink-cover .ink-cover-sketch {transition:rotate .72s,translate .72s;}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+ .ink-cover:hover .vista-window img,.ink-spot:hover .ink-spot-photo img {scale:1.052;}
+ .ink-cover:hover .ink-cover-sketch {rotate:calc(var(--ink-sketch-angle) * -.87);translate:0 -9%;}
+ .guide-japan .ink-cover:hover .vista-window img {scale:1.11;}
+ .guide-vietnam .ink-cover:hover .silk {filter:drop-shadow(0 0 16px #ffab52bb);}
+}
+@keyframes wind45 {from{transform:rotate(-6deg)}to{transform:rotate(8deg)}}
+@keyframes river45 {from{transform:translateX(-5px) scaleX(.68);opacity:.46}to{transform:translateX(9px) scaleX(1.27);opacity:1}}
+@keyframes cloud45 {to{transform:translateX(26px)}}
+@keyframes maple45 {0%{transform:translate(-11px,-46px) rotate(-20deg);opacity:0}18%{opacity:.96}45%{transform:translate(43px,35px) rotate(35deg)}82%{opacity:.97}100%{transform:translate(0,174px) rotate(125deg);opacity:0}}
+@keyframes petal45 {to{transform:rotate(360deg)}}
+@keyframes birds45 {0%{transform:translate(-176px,40px);opacity:0}18%,78%{opacity:1}48%{transform:translate(-11px,-22px)}100%{transform:translate(95px,3px);opacity:0}}
+@keyframes lake45 {from{transform:translateX(0);opacity:.5}to{transform:translateX(-41px);opacity:1}}
+@keyframes mist45 {from{transform:translateX(-58px);opacity:.42}to{transform:translateX(64px);opacity:.81}}
+@keyframes rail45 {0%,100%{transform:translateX(0)}52%{transform:translateX(294px)}}
+@keyframes tile45 {15%{transform:rotate(0)}44%,100%{transform:rotate(180deg)}}
+@keyframes palm45 {from{transform:rotate(-6deg)}to{transform:rotate(6deg) skewX(-5deg)}}
+@keyframes sand45 {from{transform:translateX(-12px)}to{transform:translate(55px,-10px)}}
+@keyframes day45 {from{transform:translateY(28px)}to{transform:translate(7px,-32px)}}
+@keyframes balloon45 {from{transform:translate(-5px,32px) rotate(-3deg)}to{transform:translate(20px,-49px) rotate(4deg)}}
+@keyframes lift45 {0%,100%{transform:translateX(59px) rotate(11deg)}52%{transform:translateX(711px) rotate(11deg)}}
+@keyframes snow45 {0%{transform:translate(0,-80px);opacity:0}20%,80%{opacity:.94}100%{transform:translate(-40px,212px);opacity:0}}
+@keyframes bubbles45 {0%{transform:translate(0,195px) scale(.5);opacity:0}35%,70%{opacity:.85}100%{transform:translate(13px,-114px) scale(1.24);opacity:0}}
+@keyframes shoal45 {0%{transform:translate(95px,0);opacity:0}13%,79%{opacity:.9}51%{transform:translate(-145px,86px)}100%{transform:translate(-399px,55px);opacity:0}}
+@keyframes tiny-leaf45 {to{transform:translate(-7px,6px) rotate(31deg)}}
+@keyframes sampan45 {from{transform:translate(-6px,2px) rotate(4deg)}to{transform:translate(6px,-2px) rotate(-5deg)}}
+@keyframes tiny-rail45 {from{transform:translateX(-11px)}to{transform:translateX(9px)}}
+@keyframes tiny-air45 {from{transform:translateY(6px)}to{transform:translateY(-5px)}}
+@keyframes tiny-lift45 {from{transform:translate(-13px,4px)}to{transform:translate(15px,-5px)}}
+@keyframes tiny-fish45 {to{transform:translate(-10px,-3px)}}
+
+/* Carry the theme into the photos below the introduction. */
+.guide-vietnam .ink-spots, .guide-diving .ink-spots {--ink-tab:#98bda9;}
+.guide-bali .ink-spots,.guide-taiwan .ink-spots {--ink-tab:#c9b885;}
+.guide-ski .ink-spots {--ink-tab:#97bbcd;}
+.guide-thailand .ink-spots {--ink-tab:#c59a51;}
+.guide-malaysia .ink-spots {--ink-tab:#39918b;}
+.guide-japan .ink-spots {--ink-tab:#b5523d;}
+.guide-china .ink-spots {--ink-tab:#88a896;}
+:is(.guide-vietnam,.guide-diving,.guide-bali,.guide-egypt,.guide-china,.guide-ski) .ink-spot-mount:after {display:none;}
+:is(.guide-china,.guide-vietnam,.guide-bali,.guide-egypt,.guide-diving,.guide-ski) .ink-spot-mount:before {clip-path:var(--frame);inset:1.8% -1.2% -2% 1%;transform:none;}
+:is(.guide-china,.guide-vietnam,.guide-bali,.guide-egypt,.guide-diving,.guide-ski) .world-ink .ink-spots .ink-spot:nth-child(n) .ink-spot-photo {clip-path:var(--frame);}
+.guide-china .ink-spot-mount {--frame:polygon(0 10%,8% 7%,19% 3%,36% 1%,45% 3%,58% 6%,74% 8%,85% 6%,100% 2%,100% 95%,84% 90%,67% 90%,56% 94%,42% 98%,27% 99%,11% 96%,0 91%);}
+.guide-vietnam .ink-spot-mount {--frame:polygon(0 12%,10% 12%,10% 7%,35% 7%,50% 0,65% 7%,90% 7%,90% 12%,100% 12%,100% 97%,0 97%);}
+.guide-bali .ink-spot-mount {--frame:polygon(0 12%,12% 12%,23% 4%,40% 5%,50% 2%,69% 6%,82% 7%,100% 3%,100% 88%,82% 93%,71% 90%,59% 93%,48% 98%,22% 93%,0 97%);}
+.guide-egypt .ink-spot-mount {--frame:polygon(0 14%,40% 0,100% 14%,100% 92%,58% 98%,43% 97%,0 89%);}
+.guide-diving .ink-spot-mount {--frame:ellipse(56% 49% at 50% 50%);}
+.guide-ski .ink-spot-mount {--frame:polygon(0 23%,20% 16%,29% 19%,47% 1%,58% 9%,72% 6%,90% 17%,100% 21%,100% 98%,0 94%);}
+@media(min-width:701px){
+ .world-ink .ink-spots:not(.ink-spots-three):has(.ink-spot-note) .ink-spot:not(.ink-spot-note):first-child {grid-column:1/7;}
+ .world-ink .ink-spots:not(.ink-spots-three):has(.ink-spot-note) .ink-spot.ink-spot-note:last-child {grid-column:8/-1;}
+}

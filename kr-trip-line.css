@@ -1,0 +1,80 @@
+/* The silk-screened day line. Each link owns the full lane directly under it. */
+.guide-korea{--kr-stations:106px}
+.busan-stations{background:#fffcf6fa;isolation:isolate;z-index:5}
+.busan-stations>div{position:relative;width:min(1100px,98%);isolation:isolate}
+.busan-stations a{padding:0 0 55px;z-index:1;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.busan-stations a::after{content:"";position:absolute;bottom:9px;top:auto;left:50%;width:7px;height:7px;background:#fffdf7;border:1.5px solid #8c9a92;border-radius:50%;transform:translate(-50%,50%);transition:background .25s,opacity .26s}
+.busan-stations a:hover::after,.busan-stations a[aria-current]::after{transform:translate(-50%,50%);background:#a14f31;border-color:#a14f31}
+.busan-stations a[aria-current]::after{opacity:0}
+.busan-stations a::before{content:"";position:absolute;left:50%;top:40px;height:8px;width:14px;transform:translateX(-50%) scale(0);clip-path:polygon(0 0,52% 52%,100% 0,54% 98%);background:#a0432a;transition:transform .25s}
+@media(hover:hover){.busan-stations a:not([aria-current]):hover::before{transform:translateX(-50%) scale(1)}}
+.busan-stations a:focus-visible{outline:1px solid #a0432a;outline-offset:-4px}
+.kr-runway{position:absolute;inset:0;pointer-events:none}
+.kr-track{position:absolute;bottom:9px;left:10%;width:80%;height:1px;background:repeating-linear-gradient(90deg,#859a91 0 5px,transparent 5px 10px)}
+.kr-runway:before,.kr-runway:after{content:"";position:absolute;bottom:9px;width:9%;height:1px;background:linear-gradient(90deg,transparent,#93a69b)}
+.kr-runway:before{left:1%}.kr-runway:after{right:1%;scale:-1 1}
+.kr-traveler{position:absolute;display:block;width:72px;height:54px;left:10%;transform:translateX(-50%);bottom:5px;pointer-events:none;--face:1;--leap:0px;--lean:0deg;--shade:1}
+.kr-traveler[data-face="-1"]{--face:-1}
+.kr-cast{position:relative;width:100%;height:100%;display:block;overflow:visible;transform-origin:50% 91%;
+ transform:translateY(var(--leap)) scaleX(var(--face)) rotate(var(--lean));filter:drop-shadow(0 1px 0 #fffcf2)}
+.kr-shadow{position:absolute;bottom:2px;left:17%;height:5px;width:66%;background:#b5b9a6;transform:scaleX(var(--shade));opacity:.59;clip-path:ellipse(50% 45%)}
+.kr-cast [data-piece]{display:none}
+.kr-traveler[data-day="1"] [data-piece="1"]{display:inline}
+.kr-traveler[data-day="2"] [data-piece="2"]{display:inline}
+.kr-traveler[data-day="3"] [data-piece="3"]{display:inline}
+.kr-traveler[data-day="4"] [data-piece="4"]{display:inline}
+.kr-traveler[data-day="5"] [data-piece="5"]{display:inline}
+.kr-cast :is(.tail,.cat-head,.kr-paw-front,.kr-paw-rear,.kr-stride,.scarf,.wing,.wing-back,.smoke,.hanbok,.kr-hull,.wake,.skirt){transform-box:fill-box;transform-origin:50% 50%}
+.kr-cast .tail{transform-origin:100% 90%}
+.kr-cast .kr-paw-front,.kr-cast .kr-paw-rear,.kr-cast .kr-stride,.kr-cast .skirt{transform-origin:25% 0}
+.kr-cast .wing,.kr-cast .wing-back{transform-origin:94% 90%}
+.kr-cast .cat-head{transform-origin:20% 90%}
+.kr-cast .hanbok{transform-origin:50% 92%}
+@media(max-width:800px){
+ .guide-korea{--kr-stations:88px}
+ .busan-stations a{padding:0 0 39px;gap:1px}
+ .busan-stations a span{font-size:.85rem}
+ .busan-stations a strong{font-size:.95rem}
+ .busan-stations a::before{display:none}
+ .kr-traveler{height:40px;width:53px;bottom:4px}
+ .kr-track,.kr-runway:before,.kr-runway:after,.busan-stations a::after{bottom:7px}
+ .kr-shadow{height:4px;bottom:1px}
+ .busan-stations a::after{width:5px;height:5px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .guide-korea{--kr-stations:66px}
+ .busan-stations a{padding-bottom:32px;flex-flow:row;gap:5px}
+ .kr-traveler{height:34px;width:45px;bottom:2px}
+ .kr-track,.kr-runway:before,.kr-runway:after,.busan-stations a::after{bottom:5px}
+ .busan-stations a::before{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .kr-landscape,.kr-ground,.kr-meal .kr-dish,.kr-motif,.kr-trace,.kr-landscape img,.kr-meal figcaption,.kr-steam path{
+  transform:none!important;opacity:1!important
+ }
+ .kr-landscape{clip-path:none!important}
+ .kr-trace path,.kr-steam path{stroke-dashoffset:0!important}
+ .kr-sight{--sunrise:0%!important}
+ .kr-cast{animation:none!important}
+}
+.busan-stations,.busan-stations a{touch-action:pan-y pinch-zoom;user-select:none}
+.kr-cast{opacity:var(--ink,1)}
+.kr-traveler[data-moving] .tail{rotate:calc(36deg * var(--step,0) + 23deg * var(--swing,0))}
+.kr-traveler[data-moving] .kr-paw-front{rotate:calc(-60deg * var(--swing,0))}
+.kr-traveler[data-moving] .kr-paw-rear{rotate:calc(66deg * var(--swing,0))}
+.kr-traveler[data-moving] .cat-head{rotate:calc(-9deg * var(--step,0))}
+.kr-traveler[data-moving] .kr-stride{rotate:calc(41deg * var(--step,0))}
+.kr-traveler[data-moving] .kr-stride + .kr-stride{rotate:calc(-41deg * var(--step,0))}
+.kr-traveler[data-moving] .case{transform-origin:32px 30px;rotate:calc(-10deg * var(--step,0))}
+.kr-traveler[data-moving] .wing{scale:1 calc(.45 + var(--wing,0) * .61);rotate:calc(13deg * var(--wing,0))}
+.kr-traveler[data-moving] .wing-back{rotate:calc(25deg * var(--wing,0))}
+.kr-traveler[data-moving] .smoke{translate:calc(-6px * var(--step,0)) calc(-3px * var(--swing,0));opacity:calc(.65 + .35 * var(--step,0))}
+.kr-traveler[data-moving] .wake{translate:calc(-7px * var(--step,0)) 0;scale:calc(1 + .15 * var(--swing,0)) 1}
+.kr-traveler[data-moving] .kr-hull{rotate:calc(-4deg * var(--step,0))}
+.kr-traveler[data-moving] .sleeve,.kr-traveler[data-moving] .kr-bag{transform-box:fill-box;transform-origin:center top;rotate:calc(17deg * var(--step,0))}
+.kr-traveler[data-moving] .kr-bag{rotate:calc(-19deg * var(--step,0))}
+.kr-traveler[data-moving] .skirt{rotate:calc(6deg * var(--step,0))}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .kr-cast{transition:scale .25s var(--ease)}
+ .busan-stations:has([aria-current]:hover) .kr-traveler:not([data-moving]) .kr-cast{scale:1.12}
+}

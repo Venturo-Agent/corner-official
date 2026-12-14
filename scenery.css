@@ -1,0 +1,175 @@
+/* 角落・景框。大圖本身也是排版空間。原圖尺寸與輪廓保持同步。 */
+[data-scene] {
+ --near:0; --past:.42; --in:1; --paper:var(--cream); --foil:#b79260;
+ --dx:0;--dy:0;--day:#da775d;
+ isolation:isolate;container-type:inline-size
+}
+.print [data-scene],.folio-image[data-scene]{background:transparent;overflow:visible;text-align:left;position:relative;display:block;width:100%}
+[data-scene] :is(.pane,.land,.paper,.cut,.tracing){position:absolute;inset:0;display:block;pointer-events:none}
+[data-scene] .pane{overflow:hidden;background-color:#dbd8cf}
+.print button[data-scene] img,.folio [data-scene] img{transition:none;transform:none;filter:none}
+[data-scene] .tracing{width:100%;height:100%;fill:none;stroke:var(--foil);stroke-width:1;overflow:visible;opacity:calc(.82 - .7 * var(--near));pointer-events:none}
+[data-scene] .pane img,.folio [data-scene] .pane img {
+ transform:translate3d(calc(var(--dx) * -1.85%),calc(4% - 8% * var(--past) - var(--dy) * 1.6%),0) scale(calc(1.115 + .125 * (1 - var(--in)) + .047 * var(--near)));
+ transform-origin:var(--focus,50% 50%)
+}
+.print{--sun-size:23%;min-width:0}
+.print figcaption{display:flex;gap:12px;align-items:baseline;font-size:13px;margin-top:15px;letter-spacing:.08em}
+.print figcaption:before{content:"";flex:0 0 27px;height:1px;align-self:center;background:var(--accent);opacity:.56}
+.print .open-photo{transition:background-color .35s;position:absolute;z-index:4;top:var(--cy,calc(100% - 30px));left:var(--cx,calc(100% - 30px));color:var(--accent);display:grid;place-items:center;width:54px;height:54px;border-radius:50%;transform:translate(-50%,-50%) scale(calc(.8 + .2 * var(--near)));background:var(--paper);border:1px solid color-mix(in srgb,var(--accent) 48%,transparent);pointer-events:none}
+.print .open-photo .ic{width:25px;height:25px}
+[data-scene].tracking{cursor:none}
+.tracking .open-photo{background:#fffdf4e8;border-color:transparent}
+.print button:focus-visible .open-photo{outline:2px solid currentColor;outline-offset:3px}
+/* 天空從山後漸漸出現 */
+.trip .features .feature:first-child .ridge button{aspect-ratio:var(--aspect)}
+.ridge button{overflow:hidden!important}
+.ridge .land{transform-origin:50% 15%;transform:translate3d(calc(var(--dx) * -1.4%),calc((.48 - var(--past)) * 2% - var(--dy) * .5%),0) scale(calc(1.003 + .042 * var(--near) + .02 * (1 - var(--in))))}
+.ridge .foreground{clip-path:url(#skyline)}
+.ridge .paper{
+ background:var(--cream);
+ mask-image:linear-gradient(171deg,black calc(var(--horizon,43%) - 8%),transparent calc(var(--horizon,43%) + 24%)),
+ radial-gradient(ellipse farthest-corner at var(--origin,50% 67%),transparent var(--spread,-34%),black calc(var(--spread,-34%) + 32%));
+ mask-composite:intersect;
+ opacity:calc(1 - max(0, (var(--near) - .85) * 6.67))
+}
+.ridge .sun{
+ position:absolute;width:var(--sun-size);aspect-ratio:1;left:var(--sun-x);top:var(--sun-y);
+ border-radius:50%;transform:translate(-50%,calc(-50% + 85% * (1 - var(--in)) - 30% * var(--past)));
+ background:linear-gradient(to bottom,var(--day),color-mix(in srgb,var(--day) 42%,var(--cream)))
+}
+.ridge .sun:before{content:"";position:absolute;inset:-7%;border:1px solid var(--foil);opacity:.64;border-radius:inherit}
+.ridge .breeze{position:absolute;width:110%;height:51%;color:#ad804a;left:calc(-9% + 6% * var(--past));top:9%;opacity:.66}
+.ridge .calligraphy{position:absolute;left:var(--left);top:var(--top);display:flex;align-items:center;gap:2.6cqw;opacity:calc(1 - var(--near) * 1.6 - var(--melt,0) * 1.85);transform:translate3d(calc((var(--past) - .4) * 8cqw),calc((.48 - var(--past)) * 8cqw - 9cqw * var(--near)),0);pointer-events:none}
+.calligraphy em{font-size:var(--type);line-height:1;letter-spacing:-.055em;color:var(--accent);white-space:nowrap}
+.seal{flex:none;display:block;font:400 2.6cqw/1 var(--reading);letter-spacing:.1em;background:#ad4535;color:#fff8ea;writing-mode:vertical-rl;padding:1.1cqw .64cqw .88cqw;transform:rotate(5deg);border:.28cqw double #fff8ea;outline:.15cqw solid #ad4535;border-radius:.5cqw .12cqw}
+.spring .ridge .calligraphy{top:5%;left:4%}
+.spring .ridge em{font-size:14cqw}
+.autumn .ridge{--sun-size:28%}
+.autumn .ridge .sun{left:72%;top:60%}
+.autumn .ridge .calligraphy{top:11%}
+.autumn .ridge .foreground{mask-image:linear-gradient(to right,transparent 5%,black 19% 49%,transparent 81%)}
+.summer .ridge .foreground{mask-image:linear-gradient(to right,black 58%,transparent 62%)}
+.summer .ridge .sun{left:18%}
+.winter .ridge .foreground{mask-image:linear-gradient(to right,transparent 8%,black 36%)}
+.chiangmai .ridge .foreground{mask-image:linear-gradient(to right,transparent 6%,black 40% 66%,transparent 77%)}
+.chiangmai .ridge .calligraphy{left:2.5%}
+.chiangmai .ridge em{font-size:10.75cqw}
+.hoian .ridge em{font-size:14cqw}
+.jiangnan .ridge .sun{top:51%;left:39%}
+.jiangnan .ridge em{font-size:14cqw}
+
+.hoian .ridge .sun{top:40%}
+.hoian .ridge .calligraphy{left:32%}
+.winter .ridge .sun{top:35%;left:65%}
+
+.folio .days-mark.on-print{color:var(--ivory);text-shadow:0 1px 5px #181813,0 0 12px #141512}
+.folio .inviting:before{content:'';position:absolute;inset:0;background:linear-gradient(215deg,#0d141877,transparent 37%);opacity:var(--near)}
+.folio .inviting em,.folio .inviting span{position:relative;inset:auto}
+.folio .inviting span{font-size:clamp(14px,3.35cqw,17px)}
+@container (width < 405px){.folio .inviting em{font-size:9.7cqw}.folio .days-mark{font-size:clamp(12px,4.2cqw,14px)}}
+
+.hoian .ridge{--sun-size:20%}
+.summer .ridge{--sun-size:27%}
+.summer .ridge button{--day:#e7a058}
+.winter .ridge button{--day:#b0cada}
+.winter .ridge .calligraphy{left:2.5%;top:5%}
+.winter .ridge em{font-size:11.6cqw}
+.chiangmai .ridge button{--day:#e2a952}
+.jiangnan .ridge button{--day:#cd7357}
+.jiangnan .ridge .calligraphy{left:4%;top:7%}
+.feature:first-child .feature-note {padding:0 0 3%}
+.feature:first-child h3{font-size:clamp(26px,2.35vw,42px);letter-spacing:.08em}
+.feature-note .locator:before{content:"";height:1px;width:40px;background:currentColor;opacity:.65;transition:width .7s var(--ease)}
+.feature:has(.tracking) .locator:before{width:70px}
+.feature-note .locator .ic{display:none}
+.feature-note .locator{gap:14px}
+.features{row-gap:clamp(72px,8vw,128px);column-gap:8.2vw}
+.trip #features{padding-top:clamp(48px,6vw,100px)}
+#features .spread-head{margin-bottom:clamp(37px,4vw,78px)}
+.feature:not(:first-child) .feature-note{padding-top:24px}
+.feature:not(:first-child) .print{width:96%}
+.feature:last-child .print{margin-left:auto}
+.feature:last-child .feature-note{margin-left:4%}
+.feature:not(:first-child) .print figcaption{margin-top:19px}
+.print .annotation{
+ position:absolute;top:-3%;left:-4%;pointer-events:none;
+ font-size:clamp(34px,9.7cqw,82px);line-height:1;letter-spacing:-.045em;
+ text-shadow:0 0 1px var(--cream),0 0 4px var(--cream),0 0 7px var(--cream);
+ transform:translate3d(0,calc(35% * (1 - var(--in)) - 65% * var(--near) - 32% * var(--past)),0);
+ opacity:calc(1 - 2.5 * var(--near));color:var(--accent)
+}
+.trip .feature:nth-child(n) .portal button,.trip .feature:nth-child(n) .moon button{aspect-ratio:1.11}
+.trip .feature:nth-child(n) :is(.swell,.fan) button{aspect-ratio:1.42}
+:is(.portal,.moon) .annotation{top:0;left:0}
+.portal .annotation{top:-3%}
+.moon .annotation{top:-3%;left:-3%}
+.stay{--plaster:color-mix(in srgb,var(--accent) 9%,var(--cream))}
+.stay [data-scene]{--paper:var(--plaster)}
+.hotel .small button{border:none;box-shadow:0 0 0 6px var(--plaster);overflow:hidden;border-radius:2px}
+.hotel .small .open-photo{display:none}
+.hotel .small figcaption{justify-content:end;margin-top:10px}
+.hotel .small figcaption:before{display:none}
+.hotel-gallery .small{transform:translateY(calc((.55 - var(--glide,.5)) * 18%))}
+.hotel-gallery:has(.small){padding-bottom:12%}
+.hotel .large:has(+.small) .open-photo{--cx:29px}
+.hotels .hotel .large button{aspect-ratio:1.47}
+.hotel-note .locator{font-size:15px}
+.hotel-gallery .inset button{cursor:zoom-in}
+.hotel-gallery .inset img{object-position:center}
+.folio .folio-image:after{display:none}
+.folio .inviting{position:absolute;inset:0;color:var(--ivory);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:0 5.4% clamp(20px,5.4cqw,36px);pointer-events:none;background:linear-gradient(0deg,rgba(8,16,20,calc(.5 + var(--near)*.24)),transparent calc(45% + 23% * var(--near)))}
+.folio .inviting em{position:static;color:inherit;font-size:clamp(34px,9.5cqw,62px);letter-spacing:-.045em;transform:translateY(calc(36px * (1 - var(--near))))}
+.folio .inviting span{font:16px/24px var(--reading);letter-spacing:.08em;margin-top:12px;opacity:calc(1.6 * var(--near) - .5);transform:translateY(calc(32px * (1 - var(--near))))}
+.days-mark{position:absolute;right:0;bottom:0;letter-spacing:.12em;font:15px/1.5 var(--reading);color:var(--accent);transform:translate3d(calc(-10px - 12px * var(--near)),calc(-8px + 12px * var(--near)),0);pointer-events:none}
+.folio .read{border-bottom:1px solid currentColor;letter-spacing:.16em;transition:letter-spacing .6s var(--ease)}
+.folio:is(:hover,:focus-visible) .read{letter-spacing:.32em}
+.folio-sub{margin-top:21px;font-size:14px}
+.folio h3{font-size:clamp(24px,2.1vw,36px)}
+@media(max-width:900px){
+ .feature:first-child h3{font-size:24px}
+ .folio .inviting span{font-size:14px;letter-spacing:.04em}
+ .days-mark{font-size:14px}
+}
+@media(max-width:720px){
+ .trip #features{padding-top:49px}
+ .feature:first-child h3{font-size:23px}
+ .feature:not(:first-child) .print{width:94%}
+ .features .feature+.feature:nth-child(n){margin-top:78px}
+ .feature:last-child .feature-note{margin-left:0}
+ .feature:not(:first-child) .annotation{left:-2%;font-size:10.5cqw}
+ .feature .print figcaption{margin-top:12px;font-size:12px}
+ .feature .print figcaption:before{flex-basis:18px}
+ .print .open-photo{width:41px;height:41px;top:calc(100% - 20px);left:calc(100% - 20px)}
+ .print .open-photo .ic{width:19px}
+ .hotel .large:has(+.small) .open-photo{left:21px}
+ .hotel-gallery:has(.small){padding-bottom:17%}
+ .hotel .small button{box-shadow:0 0 0 4px var(--plaster)}
+ .hotel .small figcaption{font-size:11px}
+ .hotel .large figcaption{font-size:12px;gap:6px}
+ .hotel .large figcaption:before{display:none}
+ .folio .inviting em{font-size:clamp(31px,9.6cqw,43px)}
+}
+
+/* No pointer delay for a stylus or keyboard. */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+ .print .tracking .open-photo{animation:follow .38s var(--ease)}
+ .print button:not(.tracking) .open-photo{animation:dock .46s var(--ease)}
+ .print:has(.tracking) figcaption:before{transform:scaleX(1.32)}
+ .print figcaption:before{transform-origin:left;transition:transform .52s var(--ease)}
+ @keyframes follow{from{opacity:.2;scale:.72}to{opacity:1;scale:1}}
+ @keyframes dock{from{opacity:0}to{opacity:1}}
+}
+@media(prefers-reduced-motion:reduce){
+ .feature .print button[data-scene] .pane img,.folio .folio-image[data-scene] .pane img{transform:none}
+}
+@media(max-width:350px){.folio .inviting span{font-size:13px}.folio-sub{font-size:13px}.days-mark{letter-spacing:.045em}}
+@media(max-width:720px){
+ .hotel-nav{display:flex;gap:clamp(16px,6vw,36px)}
+ .hotel-nav button{white-space:nowrap;min-width:3.35em;padding:9px 3px;line-height:1.7}
+ .hotel-nav button span{display:none}
+}
+@media(max-width:720px){
+ .hotel .print figcaption{display:block;text-wrap:balance}
+ .hotel .small figcaption{font-size:12px;text-align:right}
+}
