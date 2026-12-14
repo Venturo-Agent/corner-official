@@ -271,15 +271,89 @@ body #places-japan .place48 .scene48 .motif48{inset:var(--loc48);width:var(--siz
 .opening52,.frame52{position:absolute;inset:0;pointer-events:none}
 .opening52{clip-path:url(#sky-wide52)}
 .frame52{background:url(media/worlds/hall-43.webp) center/100% 100%;transform:scale(1.22);transform-origin:48.25% 10%;mask-image:radial-gradient(ellipse 17.6% 36% at 48.25% 33.1%,#000 85%,transparent 100%)}
-.frame52 .through{clip-path:inset(9.47% 39.95% 53% 36.5% round 11.78% 11.78% 0 0 / 24% 24% 0 0);mask-image:linear-gradient(#000 34%,transparent 41%)}
-.frame52 .through img{top:8%;width:25%;height:33%;left:36%}
+.frame52 .through{clip-path:inset(9.47% 39.95% 53% 36.5% round 11.78% 11.78% 0 0 / 24% 24% 0 0);background:#222a2e}
+.frame52 .through img{inset:9.4% auto auto 36.4%;width:23.8%;height:37.7%}
 .tableau .arch41{left:34%;width:28.5%;height:23%}
-.hint46{background:radial-gradient(ellipse 23% 68% at 50% 37%,transparent 27%,#13232412 63%,#0d171ead 129%)}
+.hint46{background:linear-gradient(transparent 67%,#0d171e80 97%),radial-gradient(ellipse 62% 64% at 48% 40%,transparent 52%,#0d171e40)}
+.opening52:has(.through:empty){visibility:hidden}
+.entrance41:has(.travellers button:hover,.departures button:hover,.travellers button:focus-visible) .hint46{opacity:0}
 .hint46 i{display:none}
 @media(max-aspect-ratio:11/10){
  .opening52{clip-path:url(#sky-tall52)}
  .frame52{background-image:url(media/worlds/hall-phone-43.webp);transform:scale(1.16);transform-origin:48.5% 13%;mask-image:radial-gradient(ellipse 38% 22% at 48.5% 27.2%,#000 87%,transparent)}
- .frame52 .through{clip-path:inset(12.4% 25.4% 61% 22.05% round 26.4% 26.4% 0 0 / 14.7% 14.7% 0 0);mask-image:linear-gradient(#000 31%,transparent 37%)}
- .frame52 .through img{top:12%;left:21%;height:26%;width:54%}
+ .frame52 .through{clip-path:inset(12.4% 25.4% 61% 22.05% round 26.4% 26.4% 0 0 / 14.7% 14.7% 0 0);background:#222a2e}
+ .frame52 .through img{top:12.3%;left:22%;height:26.5%;width:52.8%}
  .tableau .arch41{left:18%;width:60%;height:16%}
+}
+
+.frame52 .through:after{content:"";position:absolute;inset:9.4% 39.7% 53% 36.4%;border-radius:50% 50% 0 0 / 64% 64% 0 0;box-shadow:inset 0 4px 19px #110d0970;background:linear-gradient(transparent 39%,#130e0b33 66%,#342a24a6)}
+.frame52 .through img{transition:none;object-fit:cover;transform:none}
+.frame52 .through img.enter53{animation:through53 .27s ease-out}
+@keyframes through53{from{opacity:0;transform:scale(1.017)}to{opacity:1;transform:none}}
+@media(max-aspect-ratio:11/10){
+ .frame52 .through:after{inset:12.25% 25.3% 61% 22%;border-radius:50% 50% 0 0 / 55% 55% 0 0}
+}
+@media(prefers-reduced-motion:reduce){.frame52 .through img.enter53{animation:none}}
+/* 選日的圖記沿著路線移動，主圖只留當地紋樣。 */
+.keepsake53{--rail52:81px}
+.keepsake53 .rail52 a{padding-block:9px 35px}
+.keepsake53 .rail52>div{background:linear-gradient(transparent calc(100% - 7px),#3e62634a calc(100% - 7px),#3e62634a calc(100% - 6px),transparent calc(100% - 6px))}
+.keepsake53 .move52{width:37px;height:30px;bottom:5px;pointer-events:none;transition-duration:.6s;background:transparent}
+.keepsake53 .move52:before,.keepsake53 .move52 img[hidden]{display:none}
+.keepsake53 .move52 img{display:block;height:100%;width:100%;object-fit:contain}
+.keepsake53 .landscape52:before,.field-china .landscape52:before{border-radius:0;inset:-4% -3% 9% 7%;width:auto;aspect-ratio:auto;background:var(--edge52) center / cover;opacity:.85}
+.keepsake53 .landscape52:after{content:"";position:absolute;pointer-events:none}
+.field-taiwan .landscape52:before{opacity:1;inset:-9% -3% 43% 25%;background-size:100% 100%}
+.field-taiwan .landscape52 button{clip-path:polygon(0 0,45% 3%,67% 7%,100% 16%,100% 90%,70% 97%,33% 93%,0 100%)}
+.field-taiwan .landscape52:after{left:-3%;right:0;top:98%;height:5px;transform:rotate(-3deg);transform-origin:left center;border-block:1px solid #48592d;background:repeating-linear-gradient(90deg,transparent 0 8px,#677c55 8px 10px);opacity:.76}
+.field-taiwan .landscape52>figcaption{margin-top:14px}
+.field-bali .landscape52:before{background:url(media/folio47/batik.svg) center/125px;inset:-6% -3% 7% 43%;opacity:.84}
+.field-bali .landscape52 button{clip-path:ellipse(93% 82% at 19% 70%)}
+.field-bali .leaf52:nth-child(odd) .landscape52 button{clip-path:ellipse(93% 82% at 79% 70%)}
+.field-bali .leaf52:nth-child(odd) .landscape52:before{inset-inline:-3% 38%}
+.field-egypt .landscape52:before{inset:-8% -4% 10% 19%;background:linear-gradient(45deg,#c39241,transparent 72%),url(media/folio47/nile.svg) right top/86px}
+.field-egypt .landscape52 button{clip-path:polygon(0 0,74% 0,100% 38%,100% 100%,0 100%)}
+.field-egypt .landscape52:after{inset:3% 2% 12%;border:1px solid #ffdeb2b0}
+.field-turkey .landscape52:before{background:url(media/folio47/tile.svg) center/73px;inset:-5% -3% 16% -3%;mask-image:linear-gradient(black,transparent)}
+.field-turkey .landscape52 button{aspect-ratio:1.35;border-radius:50% 50% 0 0 / 46% 46% 0 0;clip-path:none}
+.field-turkey .landscape52:after{inset:2% 1.5% 12%;border-radius:50% 50% 0 0 / 46% 46% 0 0;border:1px solid #fff4d688}
+.field-turkey .leaf52:nth-child(odd) .landscape52 button,.field-turkey .leaf52:nth-child(odd) .landscape52:after{border-radius:0;clip-path:polygon(0 18%,14% 0,86% 0,100% 18%,100% 100%,0 100%)}
+.field-malaysia .landscape52:before{inset:-5% 24% 12% -4%;background:url(media/folio47/malaysia-3.svg) left top /60px;opacity:.65}
+.field-malaysia .landscape52 button{clip-path:polygon(0 28%,20% 0,100% 0,100% 97%,72% 100%,0 100%)}
+.field-malaysia .leaf52:nth-child(odd) .landscape52 button{clip-path:polygon(0 0,77% 0,100% 28%,100% 100%,0 100%)}
+.field-malaysia .leaf52:nth-child(odd) .landscape52:before{inset-inline:25% -4%}
+.field-china .landscape52 button{mask:url(media/print48/washi.webp) center/100% 100% no-repeat;clip-path:none}
+.field-china .landscape52:before{inset:-11% -3% 30% -3%;background-size:100% auto;background-position:center top;background-repeat:no-repeat}
+.field-diving{--paper52:#f2f9f5;--wash52:#dcefeb;--ink52:#093f48;--accent52:#146971}
+.field-diving .landscape52:before{background:url(media/folio47/spray.svg) center/89px;inset:-6% -4% 4% 21%;opacity:.6}
+.field-diving .landscape52 button{clip-path:none;mask:url(media/field/swell53.svg) center/100% 100% no-repeat}
+.field-diving .leaf52[data-n="2"]{--ink52:#effdf7;--accent52:#a4f1dc;background:linear-gradient(165deg,#146d74,#042940);color:var(--ink52)}
+.field-diving .leaf52[data-n="2"] .menu52{border-color:#abdbda70}
+.field-diving .leaf52[data-n="2"] :is(.path52,.menu52,.walk52 ol,.ride52,.kitchen52 figcaption){color:var(--ink52)}
+.field-diving .leaf52[data-n="2"] .walk52 aside{border-color:#b0e6d780}
+.field-diving .leaf52[data-n="2"] .landscape52:before{filter:brightness(3)}
+.field-diving .landscape52:after{inset:auto -4% 10% auto;width:37%;height:28%;background:url(media/folio47/diving.svg) right top/250% auto no-repeat;mask-image:linear-gradient(90deg,transparent,black);bottom:16%}
+@media(max-width:820px){
+ .keepsake53{--rail52:80px}
+ .keepsake53 .rail52 a{padding-block:6px 31px}
+ .keepsake53 .rail52>div{padding-inline:0}
+ .keepsake53 .move52{width:33px;height:25px}
+}
+@media(prefers-reduced-motion:reduce){.keepsake53 .move52{transition:none}}
+/* 目的地的下一步要完整露在手機的詢問列與安全區上方。 */
+@media(max-width:760px){
+ .home .arrival .arrival-art .arrival-copy{padding-block:clamp(80px,31svh,286px) calc(82px + env(safe-area-inset-bottom))}
+ .home .arrival .arrival-view:after{background:linear-gradient(0deg,color-mix(in srgb,var(--tint) 95%,#091d2a) 0%,color-mix(in srgb,var(--tint) 81%,transparent) 28%,transparent 60%)}
+}
+@media(max-width:760px) and (max-height:666px){
+ .home .arrival .arrival-art .arrival-copy{padding-block:74px calc(75px + env(safe-area-inset-bottom))}
+ .home .arrival-copy h2{font-size:clamp(23px,7.8vw,36px)}
+ .home .arrival-copy .arrival-note{font-size:15px;line-height:1.65}
+ .home .arrival-copy .walk-on{margin-top:8px;padding-block:10px}
+}
+@media(max-width:760px) and (orientation:landscape) and (max-height:480px){
+ .home .arrival .arrival-art .arrival-copy{padding-top:62px;width:65%}
+ .home .arrival-copy h2{font-size:min(7.5svh,30px);margin-block:3px}
+ .home .arrival-copy .arrival-note{font-size:14px;line-height:1.37}
+ .home .arrival-copy .walk-on{margin-top:1px}
 }

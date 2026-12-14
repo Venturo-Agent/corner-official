@@ -92,6 +92,8 @@
    opened.focus=i;rail.dataset.width=rail.clientWidth;
    tabs.forEach((a,j)=>{if(i===j)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
    const row=tabs[i].parentElement, x=tabs[i].offsetLeft, w=tabs[i].offsetWidth;
+   const symbols=row.querySelectorAll('.move52 img');
+   symbols.forEach((img,j)=>img.hidden=j!==i);
    row.style.setProperty('--station52',x+w/2+'px');
    row.scrollTo({left:x+(w-row.clientWidth)/2,behavior:behavior()});
  }

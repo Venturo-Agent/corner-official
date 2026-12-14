@@ -33,11 +33,22 @@ window.mountEntrance41 = ({stage,atlas,header,routes,destinations,onVisit,onGuid
      person.label.classList.toggle('picked',chosen);
      person.tag.classList.toggle('picked',chosen);
      person.tag.setAttribute('aria-pressed',String(chosen));
-     if(chosen&&person.img&&!person.img.hasAttribute('src')){
-       person.img.src=destinations[who];
-       through.append(person.img);
-     }
-     person.img?.classList.toggle('visible',chosen);
+   }
+   // Decode first. Keep the last scene behind the incoming one during the dissolve.
+   const scene=people.get(id).img;
+   if(!scene.hasAttribute('src')||(scene.complete&&!scene.naturalWidth))scene.src=destinations[id];
+   if(through.lastElementChild!==scene){
+     const reveal=()=>{
+       if(selected!==id||!scene.naturalWidth||through.lastElementChild===scene)return;
+       const below=through.lastElementChild;
+       if(below)below.classList.remove('enter53');
+       scene.classList.add('visible');
+       if(below&&!reduced.matches)scene.classList.add('enter53');
+       through.append(scene);
+       for(const el of [...through.children])if(el!==below&&el!==scene)el.remove();
+     };
+     if(scene.complete)reveal();
+     else scene.decode().then(reveal,()=>{if(scene.complete)reveal();else scene.addEventListener('load',reveal,{once:true})});
    }
    arch.setAttribute('aria-label','從拱門走進'+people.get(id).name);
  }
@@ -49,15 +60,11 @@ window.mountEntrance41 = ({stage,atlas,header,routes,destinations,onVisit,onGuid
    for(const el of [btn,label]){compactCoords(el,wide,false);compactCoords(el,tall,true)}
    btn.setAttribute('aria-label','點選'+name+'旅人，走進'+spot);
    tag.textContent=name;
-   // The original photo already looks out onto Bukchon.
-   let img;
-   if(id!=='korea'){
-     img=new Image();img.alt='';img.decoding='async';
-   }
+   const img=new Image();img.alt='';img.decoding='async';
    people.set(id,{name,spot,btn,tag,img,label});
    for(const b of [btn,tag]){
      b.type='button';b.dataset.person=id;
-     b.onpointermove=e=>{
+     b.onpointerenter=b.onpointermove=e=>{
        if(e.pointerType==='mouse'&&scrollY<=1&&performance.now()>ignoreHoverUntil&&selected!==id)select(id);
      };
      b.onfocus=()=>{if(b.matches(':focus-visible')){select(id);label.classList.add('key-focus')}};
@@ -147,7 +154,12 @@ window.mountEntrance41 = ({stage,atlas,header,routes,destinations,onVisit,onGuid
    bar.dataset.edge=current.dataset.opening;
    bar.classList.add('turning-page');
    layer(bar.firstElementChild,[{opacity:0},{opacity:1}],.23,.69);
-   if(current.dataset.opening==='korea'){
+   if(current.dataset.opening==='ski'){
+     const spread=routes.querySelector('.winter53 .snowcover53');
+     layer(spread.querySelector('.summit53'),[{scale:1.075},{scale:1}],.09,.99);
+     layer(spread.querySelector('.name53'),[{opacity:0},{opacity:.85}],.32,.91);
+     layer(spread.querySelector('.snowdeck53'),[{translate:'0 22px',opacity:.15},{}],.16,.8);
+   }else if(current.dataset.opening==='korea'){
      const mural=routes.querySelector('.korea-mural');
      layer(mural.querySelector('.guide-deck'),[{translate:'0 24px',opacity:0},{}],.1,.58);
      mural.querySelectorAll('.korea-route-option').forEach((option,i)=>{

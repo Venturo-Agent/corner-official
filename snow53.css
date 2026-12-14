@@ -1,0 +1,225 @@
+/* 二世谷｜遠景的山稜、雪道與行程表共用靛青與朱紅。 */
+.winter53,.dispatch46[data-land=ski]{--night53:#142e47;--rust53:#aa422c;--air53:#f4f6f4;--map53:url(media/niseko/contour.svg);--measure53:min(86%,1310px);color:var(--night53);background:var(--air53)}
+.winter53 .snowcover53{position:relative;isolation:isolate;display:grid;grid-template-columns:1fr;align-content:center;min-height:min(53vw,860px);width:100%;margin:0;overflow:clip;color:#fffdf4;background:linear-gradient(130deg,#1a3e5b,#2b557b 55%,#678caa)}
+.winter53 .summit53{margin:0;position:absolute;inset:0 0 0 19%;z-index:-2;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 30%)}
+.winter53 .peak53{position:absolute;width:max(100%,960px);aspect-ratio:4/3;left:50%;top:43%;transform:translate3d(-50%,calc(-43% + var(--guide-shift,0px)),0)}
+.winter53 .summit53 .peak53 img,.name53{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:none;max-height:none;min-height:0;opacity:1;mask:none;clip-path:none}
+.winter53 .name53{color:#fffdf2;opacity:.85;mix-blend-mode:screen}
+.snowcover53:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0d273ec4,#17355091 24%,transparent 48%),linear-gradient(0deg,#142f4e9e,transparent 33%),linear-gradient(180deg,#152e492e,transparent 28%);pointer-events:none}
+.snowcover53:after{content:"";position:absolute;z-index:-1;inset:0 60% 10% 0;background:var(--map53) left top/100% auto no-repeat;opacity:.45;mask-image:linear-gradient(127deg,black,transparent 70%);pointer-events:none}
+.winter53 .snowdeck53{padding:clamp(60px,6.1vw,104px) 0 clamp(82px,9vw,169px);width:var(--measure53);margin:auto;z-index:1;position:relative}
+.snowdeck53 .town53,.slope53,.choose53,.pitch53>p,.from53{display:flex;align-items:center;gap:1em}
+.winter53 .town53{font:500 clamp(15px,1.1vw,18px)/1.5 var(--label-face);letter-spacing:.14em;color:#f4dfaf;margin:0 0 1.4em}
+.rose53{display:block;width:2.1em;height:2.1em;flex:none}
+.town53>span{display:inline-flex;align-items:center;gap:1em}
+.town53>span:before{content:"";width:3.1em;height:1px;background:currentColor;opacity:.72}
+.winter53 .snowdeck53 :is(h2,h1){font:600 clamp(45px,4.85vw,86px)/1.32 var(--mincho);letter-spacing:.053em;text-shadow:none;color:inherit;margin:0;outline:none;text-wrap:nowrap}
+.winter53 .snowdeck53 :is(h2,h1)>span{display:block;color:inherit;font:inherit;margin:0}
+.winter53 .snowdeck53 p.story53{font:400 clamp(16px,1.15vw,20px)/1.98 var(--tc);letter-spacing:.045em;color:inherit;width:clamp(290px,26.2vw,417px);margin:1.45em 0 1em;text-wrap:pretty}
+.winter53 .choose53{gap:clamp(20px,2vw,36px);flex-wrap:wrap}
+.winter53 .choose53 :is(a,button){border:0;border-bottom:1px solid #e8d5ab8c;color:#fff5d9;background:none;display:inline-flex;gap:18px;align-items:center;min-height:46px;padding:7px 0;font:500 16px/1.55 var(--label-face);letter-spacing:.06em;transition:border-color .24s,color .24s;cursor:pointer}
+.choose53 .ic,.pitch53 .ic{width:30px;height:21px;transition:translate .36s cubic-bezier(.26,.77,.27,1)}
+.winter53 .choose53 :is(a,button):is(:hover,:focus-visible){border-color:currentColor;color:white}
+.choose53 a:is(:hover,:focus-visible) .ic,.segment53:is(:hover,:focus-visible) .ic{translate:5px 0}
+.snowcover53 .slope53{color:white;position:absolute;right:7%;bottom:17%;font:400 14px/1.4 var(--label-face);letter-spacing:.16em;gap:15px}
+.slope53 span{font:italic 24px/1.4 Georgia,serif;letter-spacing:.03em}
+.slope53:before{content:"";width:55px;height:1px;background:#f2d7a7}
+.drift53{position:absolute;bottom:-2px;left:0;width:100%;height:clamp(53px,7.7vw,157px);pointer-events:none}
+.flurry53{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.flurry53 i{width:var(--s);height:var(--s);background:white;opacity:.55;border-radius:100%;position:absolute;top:var(--y);left:var(--x)}
+@media(prefers-reduced-motion:no-preference){
+ .flurry53 i{animation:fall53 var(--w) var(--t) ease-in-out infinite both}
+ @keyframes fall53{0%,100%{opacity:0}0%{transform:translate3d(-14px,-90px,0)}45%{opacity:.85}100%{transform:translate3d(27px,116px,0)}}
+}
+/* On-slope links, one per actual ski day. */
+.winter53 .range53{position:relative;isolation:isolate;overflow:clip;width:100%;margin:0;padding:clamp(30px,3vw,57px) 0 clamp(58px,6vw,110px);scroll-margin-top:var(--bar52,0px);background:linear-gradient(var(--air53),#e7eff4);color:var(--night53)}
+.range53:after{content:"";position:absolute;inset:0 0 0 auto;width:59%;z-index:-1;background:var(--map53) top right/100% auto no-repeat;opacity:.21;mask-image:linear-gradient(245deg,black,transparent 76%)}
+.overlook53{width:var(--measure53);margin-inline:auto}
+.ridgehead53{display:flex;align-items:baseline;gap:30px;border-bottom:1px solid #2b4c602e;padding-bottom:21px}
+.winter53 .ridgehead53 h3{font:600 clamp(29px,2.94vw,51px)/1.42 var(--mincho);letter-spacing:.07em;margin:0;color:var(--night53);outline:none}
+.ridgehead53 span{font:italic clamp(19px,2vw,32px)/1.4 Georgia,serif;letter-spacing:.03em;color:#577794}
+.crossing53{display:grid;grid-template-columns:1fr 1.13fr 1fr;margin-top:clamp(27px,3.2vw,60px);gap:2.8%;align-items:start}
+.segment53{display:block;position:relative;transition:color .25s}
+.view53{position:relative;aspect-ratio:1.32;isolation:isolate}
+.segment53:nth-child(2) .view53{aspect-ratio:1.49}
+.view53:before,.view53:after{content:"";position:absolute;pointer-events:none}
+.view53:before{inset:6% -1.8% -2% 4%;z-index:-1;transform:rotate(1.4deg);background:#9abace;clip-path:polygon(0 0,100% 4%,100% 95%,60% 100%,0 88%)}
+.segment53:nth-child(2) .view53:before{transform:rotate(-2deg);background:#b88451;opacity:.56}
+.view53 img{width:100%;height:100%;object-fit:cover;object-position:center 55%;clip-path:polygon(0 4%,65% 0,100% 2%,100% 88%,39% 100%,0 94%);transition:transform .78s cubic-bezier(.15,.7,.2,1)}
+.segment53:nth-child(2) img{clip-path:polygon(0 0,100% 4%,100% 94%,64% 92%,28% 98%,0 93%);object-position:50% 67%}
+.segment53:nth-child(3) img{clip-path:polygon(0 8%,100% 0,100% 95%,39% 99%,0 89%);object-position:50% 24%}
+.view53:after{inset:0;background:linear-gradient(0deg,#122f4eb3,transparent 58%);mask:linear-gradient(0deg,transparent 3%,black 13%,transparent 64%);clip-path:polygon(0 0,100% 0,100% 88%,50% 96%,0 89%)}
+.view53 i{color:white;position:absolute;left:7%;bottom:12%;font:italic clamp(28px,3.2vw,52px)/1.1 Georgia,serif;letter-spacing:.01em;z-index:1}
+.segment53:is(:hover,:focus-visible) img{transform:translateY(-5px) rotate(-.8deg)}
+.pitch53{padding:clamp(20px,2.1vw,36px) 3% 0}
+.winter53 .pitch53>p{color:var(--rust53);font:500 clamp(15px,1.1vw,19px)/1.6 var(--label-face);letter-spacing:.1em;margin:0}
+.pitch53>p i{font:italic 1.14em Georgia,serif;letter-spacing:0}
+.pitch53 .ic{margin-left:auto}
+.winter53 .pitch53 h4{color:inherit;font:600 clamp(21px,1.82vw,33px)/1.55 var(--mincho);letter-spacing:.035em;margin:.42em 0 .3em}
+.winter53 .pitch53>span{display:block;font:400 clamp(15px,1.12vw,18px)/1.9 var(--tc);letter-spacing:.039em}
+.segment53:is(:hover,:focus-visible){color:#853824}
+#classics .winter53 .pages52{background:#e7eff4;color:var(--night53)}
+.winter53 .heading52{padding-top:0;border-top:1px solid #99adbb75;padding-block:clamp(29px,3vw,48px)}
+#classics .winter53 .heading52 h3{font-size:clamp(24px,2.72vw,46px);color:var(--night53)}
+
+/* Snow days. One track on both the public guide and the separate trip page. */
+.field-ski,.dispatch46[data-land=ski]{--accent52:#a03e2c;--ink52:#19364c;--paper52:#f6f8f7;--wash52:#eaf1f5;--accent:var(--accent52);--rail52:81px;--map53:url(media/niseko/contour.svg)}
+.field-ski .rail52,.dispatch46[data-land=ski] .tab46{background:#f7fafb;color:#19354d;box-shadow:0 3px 6px #1328420a;border-block:1px solid #bdc9cf}
+.field-ski .rail52>div,.dispatch46[data-land=ski] .tab46{background-image:linear-gradient(transparent calc(100% - 22px),#617c90 calc(100% - 22px),#617c90 calc(100% - 21px),transparent calc(100% - 21px))}
+.field-ski .rail52 a,.dispatch46[data-land=ski] .tab46 a{position:relative;text-align:center;padding:12px 6px 36px;letter-spacing:.04em;gap:.53em}
+.field-ski .rail52 a:after,.dispatch46[data-land=ski] .tab46 a:after{content:"";position:absolute;inset:auto auto 18px 50%;height:7px;width:7px;transform:translateX(-50%) rotate(45deg);background:#426079;transition:background .25s}
+:is(.field-ski .rail52,.dispatch46[data-land=ski] .tab46) a[aria-current]:after{background:transparent}
+.field-ski .move52,.dispatch46[data-land=ski] .tab46 .stitch46{width:32px;height:29px;bottom:1px;background:url(media/niseko/gondola.svg) center/contain no-repeat;pointer-events:none;z-index:1}
+.field-ski .move52{transition:left .7s cubic-bezier(.22,.84,.27,1)}
+.field-ski .move52:before,.dispatch46[data-land=ski] .stitch46 img{display:none}
+.dispatch46[data-land=ski] .day46{scroll-margin-top:83px}
+.field-ski .leaf52,.dispatch46[data-land=ski] .day46{--tint53:#47768c;--cloud53:#f6f8f7;position:relative;isolation:isolate;background:linear-gradient(158deg,var(--cloud53) 52%,#dce7ee)}
+.field-ski .leaf52[data-n="2"],.dispatch46[data-land=ski] [data-number="2"]{--cloud53:#edf3fb;--tint53:#497292}
+.field-ski .leaf52[data-n="3"],.dispatch46[data-land=ski] [data-number="3"]{--cloud53:#f6f7f0;--tint53:#28635b}
+.field-ski .leaf52[data-n="4"],.dispatch46[data-land=ski] [data-number="4"]{--cloud53:#f6efe6;--tint53:#99613b}
+.field-ski .leaf52[data-n="5"],.dispatch46[data-land=ski] [data-number="5"]{--cloud53:#f1f6fb;--tint53:#436792}
+.field-ski .leaf52:before,.dispatch46[data-land=ski] .day46:before{position:absolute;content:"";inset:0;z-index:-1;background:var(--map53) right top /auto min(72%,680px) no-repeat;opacity:.27;mask-image:linear-gradient(235deg,#000 2%,transparent 39%);pointer-events:none}
+.field-ski .leaf52:nth-of-type(odd):before,.dispatch46[data-land=ski] .day46:nth-of-type(odd):before{transform:scaleX(-1)}
+.field-ski .leaf52:after,.dispatch46[data-land=ski] .day46:after{position:absolute;content:"";z-index:-1;inset:auto 0 0;height:27%;background:url(media/niseko/treeline.svg) left bottom/auto 100% repeat-x;opacity:.066;pointer-events:none}
+.field-ski .landscape52:before,.dispatch46[data-land=ski] .day46 :is(.frieze47,.grain47){display:none}
+.field-ski .sheet52{padding-top:clamp(48px,5.45vw,88px);align-items:start;column-gap:6.8%}
+.field-ski .sign52 i{font:italic 400 clamp(25px,2.15vw,38px)/1.15 Georgia,serif;color:#ad462f}
+.field-ski .walk52 li{position:relative;margin:0;padding-bottom:1.2em;gap:16px;grid-template-columns:3.95em 1fr}
+.field-ski .walk52 li:not(:last-child):after{content:"";position:absolute;top:2.2em;bottom:.47em;left:1em;width:1px;background:#6c869952}
+.field-ski .walk52 li h5{font:600 clamp(18px,1.36vw,24px)/1.5 var(--mincho);letter-spacing:.042em;color:var(--night53);margin-bottom:4px}
+.field-ski .walk52 li time{padding-top:2px}
+.field-ski .walk52 aside{border-top:1px solid #6d828852;padding:16px 0 0;margin:1px 0}
+.field-ski .menu52{background:#fff8;padding:18px 2%;border-block:1px solid #7995a452}
+.field-ski .menu52 div{padding-inline:3%}
+.field-ski .album52{padding-block:10px}
+.powder53{position:relative;isolation:isolate;margin-inline:0 1%;color:#fff}
+.powder53:before{content:"";position:absolute;inset:-4% -3% 2% 4%;border:1px solid var(--tint53);opacity:.58;transform:rotate(1.8deg);z-index:-1;pointer-events:none}
+.powder53:after{content:"";position:absolute;left:-2%;bottom:-3%;width:104%;height:28%;background:url(media/niseko/treeline.svg) center bottom/100% 100% no-repeat;clip-path:polygon(0 0,100% 0,100% 91%,75% 98%,48% 91%,25% 98%,0 91%);pointer-events:none;opacity:.95;z-index:1}
+.field-ski .landscape52 .powder53 button,.dispatch46[data-land=ski] .powder53 button{display:block;position:relative;aspect-ratio:1.427;max-height:none;overflow:hidden;width:100%;margin:0;padding:0;border:0;clip-path:none;cursor:zoom-in;background:#b2cbd9}
+.powder53 button img{display:block;object-fit:cover;width:100%;height:100%}
+.powder53 .wild53:after{content:"";position:absolute;inset:0;background:linear-gradient(151deg,#0f283ea6,transparent 52%),linear-gradient(0deg,#162f46a8,transparent 26%);pointer-events:none}
+.powder53 .from53{position:absolute;left:5%;top:6%;z-index:2;gap:.78em;pointer-events:none;line-height:1}
+.powder53 .from53 span{font:italic 400 clamp(30px,3.22vw,53px)/1.15 Georgia,serif;letter-spacing:.01em;color:inherit}
+.powder53 .from53 .rose53{width:clamp(29px,3vw,53px);height:auto;color:#ffefc7}
+.field-ski .landscape52 .powder53 .print53,.dispatch46[data-land=ski] .powder53 .print53{position:absolute;right:-3%;top:-4%;border:5px solid #fffdf6;box-shadow:1px 7px 14px #152f453b;transform:rotate(4deg);width:34%;aspect-ratio:1.59;transition:transform .4s;z-index:2}
+.field-ski .landscape52 .powder53 .print53:is(:hover,:focus-visible),.dispatch46[data-land=ski] .powder53 .print53:is(:hover,:focus-visible){transform:rotate(0) scale(1.08)}
+.field-ski .landscape52 .powder53.slope-day2 .print53,.dispatch46[data-land=ski] .powder53.slope-day2 .print53{top:auto;bottom:10%;border-width:4px;transform:rotate(-3deg)}
+.powder53.slope-day2:before,.powder53.slope-day4:before{inset:2% 3% -2% -2%;transform:rotate(-2.7deg);border-left-width:3px}
+.powder53.slope-day2:after{background:linear-gradient(-8deg,#edf3fb 22%,#78a1be 22.4% 23%,#ffffff9c 23.5% 27%,transparent 27.5%);clip-path:none;bottom:-1%;width:102%;left:0;opacity:1}
+.powder53.slope-day3:after{filter:hue-rotate(-22deg);transform:scaleX(-1)}
+.powder53 .trail53{position:absolute;bottom:4%;left:-2%;width:104%;z-index:2;color:#fff2da;pointer-events:none}
+.powder53.slope-day4:after{display:none}
+.powder53 .steam53{position:absolute;bottom:5%;right:5%;width:15%;color:#fff4cf;pointer-events:none}
+.powder53.slope-day4 .wild53{mask-image:linear-gradient(-15deg,transparent 4%,#000 25%)}
+.powder53.slope-day5 .wild53{border:7px solid #fff;box-shadow:0 3px 10px #1a304515;transform:rotate(-1.6deg)}
+.powder53.slope-day5:after{content:"";width:26%;height:auto;aspect-ratio:1;left:auto;right:-6%;top:-7%;opacity:.9;transform:rotate(15deg);clip-path:none;background:url(media/niseko/stamp.svg) center/contain no-repeat}
+.field-ski .landscape52>figcaption,.dispatch46[data-land=ski] .frame46>figcaption{display:flex;justify-content:end;margin:13px 0 0 33%;font:400 13px/1.65 var(--tc);text-align:right;color:#3b5567;letter-spacing:.06em}
+.dispatch46[data-land=ski] .frame46>figcaption i{display:none}
+.field-ski .kitchen52,.dispatch46[data-land=ski] .frame46 .meal47{display:grid;position:relative;z-index:2;grid-template-columns:36% 1fr;align-items:center;gap:5%;margin-top:12px}
+.field-ski .kitchen52 button,.dispatch46[data-land=ski] .frame46 .meal47 button{margin-top:-48%;transform:rotate(-4deg);height:auto;aspect-ratio:1;border:6px solid #fffdf6;box-shadow:1px 7px 15px #162c4426}
+.field-ski .leaf52:nth-of-type(even) .kitchen52 button,.dispatch46[data-land=ski] .day46:nth-of-type(even) .meal47 button{transform:rotate(3deg)}
+.field-ski .kitchen52 strong{color:var(--night53)}
+.field-ski .kitchen52 small{color:var(--rust53)}
+.field-ski .album52,.dispatch46[data-land=ski] .frame46{align-self:start}
+@media(min-width:1025px) and (min-height:800px){.field-ski .album52{position:sticky;top:calc(var(--bar52) + var(--rail52) + 4.5vw)}}
+@media(prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:view()){
+  .powder53 .print53,.powder53 .from53,.field-ski .kitchen52,.dispatch46[data-land=ski] .meal47{animation:settle53 linear both;animation-timeline:view();animation-range:entry 0% entry 87%}
+  @keyframes settle53{from{translate:0 18px;opacity:.57}to{translate:0 0;opacity:1}}
+ }
+}
+
+@media(min-width:1700px){.winter53 .snowdeck53{width:86%}.winter53 .peak53{top:40%;transform:translate3d(-50%,calc(-40% + var(--guide-shift,0px)),0)}}
+@media(max-width:1110px) and (min-width:821px){
+ .winter53 .peak53{left:56%;width:max(100%,790px)}
+ .winter53 .summit53{inset-inline-start:21%}
+ .winter53 .snowdeck53{padding-block:56px 82px}
+ .winter53 .snowdeck53 p.story53{width:32vw}
+ .winter53 .choose53{max-width:370px}
+ .winter53 .choose53 :is(a,button){font-size:15px}
+ .winter53 .pitch53 h4{font-size:20px}
+ .winter53 .pitch53>span{font-size:15px}
+}
+@media(max-width:820px){
+ .winter53{--measure53:89%}
+ .winter53 .snowcover53{display:block;min-height:0;padding:0 0 62px;background:#162f47}
+ .winter53 .summit53{inset:0 0 auto;height:75vw;min-height:0;mask-image:linear-gradient(0deg,transparent,#000 43%)}
+ .winter53 .peak53{inset:0;width:100%;transform:translateY(calc(var(--guide-shift,0px)*.35))}
+ .winter53 .snowdeck53{padding:54vw 0 0}
+ .winter53 .snowdeck53 :is(h2,h1){font-size:clamp(29px,6.94vw,49px);letter-spacing:.03em}
+ .winter53 .snowdeck53 :is(h2,h1)>span{display:inline}
+ .winter53 .snowdeck53 :is(h2,h1)>span:before{content:"・";font-size:.8em}
+ .winter53 .snowdeck53 p.story53{font-size:clamp(15px,2.7vw,18px);line-height:1.92;width:min(100%,33em);margin:.71em 0 .57em}
+ .winter53 .town53{font-size:14px;letter-spacing:.1em;gap:12px;margin:0 0 .7em}
+ .winter53 .town53 .rose53{width:1.72em;height:1.72em}
+ .winter53 .choose53{gap:22px 25px}
+ .winter53 .choose53 :is(a,button){font-size:15px;gap:10px}
+ .choose53 .ic{width:24px}
+ .snowcover53 .slope53{display:none}
+ .snowcover53:before{background:linear-gradient(0deg,#152e47 36%,transparent 57%);opacity:.34}
+ .snowcover53:after{inset:51% 0 0 26%;transform:scale(-1,-1);opacity:.25}
+ .winter53 .range53{padding:17px 0 30px;scroll-margin-top:var(--bar52,0px)}
+ .ridgehead53{align-items:baseline;gap:8px;justify-content:space-between;padding-bottom:14px}
+ .ridgehead53 span{font-size:clamp(14px,3.35vw,23px)}
+ .winter53 .ridgehead53 h3{font-size:clamp(22px,5.45vw,32px);letter-spacing:.03em}
+ .crossing53{display:flex;flex-direction:column;gap:27px;margin-top:24px;align-items:stretch}
+ .segment53{display:grid;grid-template-columns:40% 1fr;align-items:center;gap:6%}
+ .segment53:nth-child(2){grid-template-columns:1fr 40%}
+ .segment53:nth-child(2) .view53{order:1}
+ .segment53 .view53,.segment53:nth-child(2) .view53{aspect-ratio:1.23}
+ .view53 i{font-size:clamp(24px,5vw,38px)}
+ .pitch53{padding:0}
+ .winter53 .pitch53>p{font-size:14px;letter-spacing:.03em;gap:.7em}
+ .pitch53 .ic{width:22px}
+ .winter53 .pitch53 h4{margin:.35em 0;font-size:clamp(19px,3.2vw,26px);letter-spacing:.02em;line-height:1.5}
+ .winter53 .pitch53>span{font-size:15px;line-height:1.77;letter-spacing:.015em}
+ .field-ski{--rail52:80px}
+ .dispatch46[data-land=ski] .tab46 a,.field-ski .rail52 a{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:7px 5px 31px;min-width:20%}
+ .field-ski .rail52>div{width:100%;padding-inline:0}
+ .field-ski .rail52 a :is(i,b),.dispatch46[data-land=ski] .tab46 a :is(i,span){font-size:14px;margin:0;letter-spacing:0;line-height:1.36}
+ .field-ski .sheet52{padding:27px 0}
+ .field-ski .album52{padding:18px 0 5px}
+ .field-ski .walk52 li{gap:10px;grid-template-columns:3em 1fr}
+ .field-ski .walk52 li h5{font-size:18px}
+ .field-ski .kitchen52 button,.dispatch46[data-land=ski] .frame46 .meal47 button{border-width:4px}
+ .field-ski .landscape52 .powder53 .print53,.dispatch46[data-land=ski] .powder53 .print53{border-width:3px}
+ .field-ski .kitchen52,.dispatch46[data-land=ski] .frame46 .meal47{align-items:start;grid-template-columns:32% 1fr;gap:6%;margin-top:13px}
+ .field-ski .menu52{padding:14px 1%}
+ .field-ski .menu52 div{padding-inline:7%}
+ .dispatch46[data-land=ski] .frame46{margin-block:24px 12px;top:auto;padding-inline:0}
+ .dispatch46[data-land=ski] .day46{scroll-margin-top:80px}
+ .powder53 .from53 span{font-size:clamp(25px,6vw,38px)}
+ .powder53 .from53 .rose53{width:1.7em}
+}
+@media(max-width:565px){
+ .winter53 .snowdeck53 :is(h2,h1){font-size:7.25vw}
+ .segment53 .view53,.segment53:nth-child(2) .view53{aspect-ratio:.78}
+ .view53 i{font-size:clamp(22px,5.7vw,29px)}
+ .winter53 .pitch53 h4{font-size:clamp(18px,4.6vw,22px)}
+ .winter53 .pitch53>span{font-size:14px}
+ .segment53 .view53 img{object-position:70% 59%}
+ .segment53:nth-child(2) .view53 img{object-position:65% 55%}
+ .winter53 .heading52{gap:15px}
+ .field-ski .kitchen52 p{font-size:15px}
+ .powder53 .from53{gap:.4em}
+ .field-ski .kitchen52 button,.dispatch46[data-land=ski] .frame46 .meal47 button{margin-top:-46%}
+}
+@media(max-width:365px){
+ .winter53 .choose53{gap:15px}
+ .winter53 .choose53 :is(a,button){font-size:14px}
+ .ridgehead53 span{display:none}
+ .pitch53 .ic{width:17px}
+ .segment53{grid-template-columns:36% 1fr}
+ .segment53:nth-child(2){grid-template-columns:1fr 36%}
+ .view53 i{font-size:6vw}
+ .field-ski .rail52 a :is(i,b),.dispatch46[data-land=ski] .tab46 a :is(i,span){font-size:13px}
+ .field-ski .sheet52 .path52{font-size:14px;letter-spacing:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .winter53 *,.dispatch46[data-land=ski] .powder53 *{transition:none!important;animation:none!important}
+}
+/* 雪夜讓山屋的燈光留在畫面裡，遠景放在天空。 */
+.powder53.slope-day1 .wild53{aspect-ratio:1.55}
+.powder53.slope-day1 .wild53:after{background:linear-gradient(155deg,#07193182,transparent 40%)}
+.powder53.slope-day1:after{height:23%;background-position:center bottom;filter:brightness(.69)}
+.field-ski .landscape52 .powder53.slope-day1 .print53,.dispatch46[data-land=ski] .powder53.slope-day1 .print53{width:30%;top:-6%;aspect-ratio:1.77}

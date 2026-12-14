@@ -40,12 +40,17 @@
  const tabs=all('.tab46 a'),days=all('.day46'),bar=$('.tab46');
  if(days.length){
   const overview=$('#overview46'),runner=$('.stitch46');
+  const snowRoute=!!bar.closest('[data-land=ski]');
+  function showDay(dest){
+    const far=snowRoute&&Math.abs(dest.getBoundingClientRect().top-bar.offsetHeight)>innerHeight*1.4;
+    dest.scrollIntoView({behavior:calm.matches||far?'instant':'smooth',block:'start'});
+  }
   $('.open46').onclick=()=>overview.showModal();
   all('a',overview).forEach(link=>link.onclick=e=>{
     if(e.ctrlKey||e.metaKey)return;
     e.preventDefault();overview.close();
     const dest=document.getElementById(link.hash.slice(1));
-    dest.scrollIntoView({behavior:calm.matches?'instant':'smooth'});
+    showDay(dest);
     dest.tabIndex=-1;dest.focus({preventScroll:true});history.pushState({},'',link.hash);
   });
   let active=-1;
@@ -58,6 +63,10 @@
     runner.getAnimations().forEach(anim=>anim.cancel());
     runner.style.transform='translateX('+x+'px)';
     if(!slide||calm.matches||Math.abs(start-x)<2)return;
+    if(snowRoute){
+      runner.animate([{transform:'translateX('+start+'px)'},{transform:'translateX('+x+'px)'}],{duration:560,easing:'cubic-bezier(.3,.65,.2,1)'});
+      return;
+    }
     const way=Math.sign(x-start);
     const id=tab.dataset.engraving;
     const motion=/rail|taiwan-2|malaysia-2/.test(id)?'ride':/bali-3|egypt-1|diving/.test(id)?'sail':/lantern|blossom|leaf|bali-2|turkey-2|ski-3/.test(id)?'float':/temple|gate|shrine|castle|torii|bali-1/.test(id)?'print':'glide';
@@ -88,16 +97,24 @@
     tab.addEventListener('click',e=>{
       if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
       e.preventDefault();seek(i);history.pushState({},'',tab.hash);
-      days[i].scrollIntoView({behavior:calm.matches?'instant':'smooth'});
+      showDay(days[i]);
     });
     tab.addEventListener('keydown',e=>{
       const n=i+({ArrowLeft:-1,ArrowRight:1}[e.key]||0);
       if(n!==i&&tabs[n]){e.preventDefault();tabs[n].focus({preventScroll:true});tabs[n].click()}
     });
   });
+  if(snowRoute)all('.range53 a.segment53').forEach(link=>link.addEventListener('click',e=>{
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    const idx=tabs.findIndex(t=>t.hash===link.hash);
+    if(idx===-1)return;
+    e.preventDefault();tabs[idx].click();
+    if(!e.detail)tabs[idx].focus({preventScroll:true});
+  }));
   // A deliberate horizontal swipe on a photo moves one stop. Keep vertical reading and pinch zoom native.
   days.forEach((day,i)=>{
-   const photo=$('.print47 button',day);let begin=null;
+   const photo=$('.print47 button,.wild53',day);let begin=null;
+   if(!photo)return;
    photo.addEventListener('touchstart',e=>{begin=e.touches.length===1?e.touches[0]:null},{passive:true});
    photo.addEventListener('touchcancel',()=>{begin=null},{passive:true});
    photo.addEventListener('touchend',e=>{
