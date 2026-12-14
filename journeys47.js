@@ -63,12 +63,12 @@
   handle.addEventListener('click',e=>{if(dragged&&e.detail){e.preventDefault();e.stopImmediatePropagation();dragged=false}},true);
   handle.addEventListener('keydown',e=>{
     const dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
-    if(!dir)return;
+    if(!dir||e.target!==handle)return;
     e.preventDefault();e.stopPropagation();
     const r=node.getBoundingClientRect();inBox(node,r.left+dir[0]*22,r.top+dir[1]*22);save(node);
   });
  }
- dlg.classList.add('floating47');button.title='詢問 Donki，拖曳可移動';
+ dlg.classList.add('floating47');button.setAttribute('aria-description','拖曳可移動');
  drag(launcher,button);drag(dlg,grip);recall(launcher);
  dlg.addEventListener('dock',()=>{
    const r=launcher.getBoundingClientRect();

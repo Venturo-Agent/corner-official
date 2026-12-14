@@ -15,31 +15,38 @@
 <meta property="og:url" content="https://www.cornertravel.com.tw/hoian">
 <title>會安古城與秋盆河燈影五日｜角落旅行社 CORNER TRAVEL</title>
 <meta name="description" content="第一晚在船上看燈，第二晚走進燈下的街屋。連住四晚，留出量身、試衣的空檔，也能在店家開門前，沿著古城的黃牆散步。">
-<link rel="icon" href="media/worlds/corner-original.png">
-<link rel="preload" href="media/display-mincho.woff2?v=49" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="media/trips/hoian-cover.webp" as="image"><link rel="stylesheet" href="site.css?v=49">
-<link rel="stylesheet" href="scenery.css?v=49">
-<link rel="stylesheet" href="controls.css?v=49">
-<link rel="stylesheet" href="journey.css?v=49">
-<script defer src="media/gsap.min.js?v=49"></script>
-<script defer src="media/ScrollTrigger.min.js?v=49"></script>
-<script defer src="site.js?v=49"></script>
-<script defer src="scenery.js?v=49"></script>
-<link rel="stylesheet" href="korea.css?v=49"><link rel="stylesheet" href="busan.css?v=49"><link rel="stylesheet" href="kr-trip-line.css?v=49">
-<link rel="stylesheet" href="daybook.css?v=49">
-<script defer src="daybook.js?v=49"></script>
-<link rel="stylesheet" href="service.css?v=49">
-<script defer src="service.js?v=49"></script>
-<link rel="stylesheet" href="edition46.css?v=49">
-<script defer src="lake-water.js?v=49"></script><script defer src="portal46.js?v=49"></script><script defer src="edition46.js?v=49"></script>
-<link rel="stylesheet" href="journeys47.css?v=49">
-<script defer src="journeys47.js?v=49"></script>
-<link rel="stylesheet" href="journal49.css?v=49">
-<link rel="stylesheet" href="donki49.css?v=49">
-<script defer src="donki49.js?v=49"></script>
-<link rel="stylesheet" href="brand.css?v=49">
+<link rel="icon" type="image/png" sizes="32x32" href="media/brand51/corner-c-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="media/brand51/corner-c.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="media/brand51/corner-c-180.png">
+<link rel="preload" href="media/display-mincho.woff2?v=51" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/trips/hoian-cover.webp" as="image"><link rel="stylesheet" href="site.css?v=51">
+<link rel="stylesheet" href="scenery.css?v=51">
+<link rel="stylesheet" href="controls.css?v=51">
+<link rel="stylesheet" href="journey.css?v=51">
+<script defer src="media/gsap.min.js?v=51"></script>
+<script defer src="media/ScrollTrigger.min.js?v=51"></script>
+<script defer src="site.js?v=51"></script>
+<script defer src="scenery.js?v=51"></script>
+<link rel="stylesheet" href="korea.css?v=51"><link rel="stylesheet" href="busan.css?v=51"><link rel="stylesheet" href="kr-trip-line.css?v=51">
+<link rel="stylesheet" href="daybook.css?v=51">
+<script defer src="daybook.js?v=51"></script>
+<link rel="stylesheet" href="service.css?v=51">
+<script defer src="service.js?v=51"></script>
+<link rel="stylesheet" href="edition46.css?v=51">
+<script defer src="guide51.js?v=51"></script>
+<script defer src="portal46.js?v=51"></script><script defer src="edition46.js?v=51"></script>
+<link rel="stylesheet" href="journeys47.css?v=51">
+<script defer src="journeys47.js?v=51"></script>
+<link rel="stylesheet" href="journal49.css?v=51">
+<link rel="stylesheet" href="donki49.css?v=51">
+<script defer src="donki49.js?v=51"></script>
+<link rel="stylesheet" href="concierge50.css?v=51">
+<script defer src="concierge50.js?v=51"></script>
+<link rel="stylesheet" href="studio51.css?v=51">
+<script defer src="chat51.js?v=51"></script>
+<link rel="stylesheet" href="brand.css?v=51">
 </head>
-<body id="top" class="trip hoian" style="--door-photo:url('media/trips/lake-bank.webp');--accent:#885027">
+<body id="top" data-page51="hoian"  class="trip hoian" style="--journey-door:url('media/trips/hoian-cover.webp');--door-photo:var(--journey-door);--accent:#885027">
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <symbol id="arrow" viewBox="0 0 32 22"><path d="M1 11h29M21 2l9 9-9 9"/></symbol>
 <symbol id="up-right" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></symbol>
@@ -382,19 +389,17 @@
  <path class="kr-paw-front" d="M14 32l1 20 9 1 2-14m10 1 3 12h9l-1-15"/>
 </g></defs></svg><header class="mast">
  <a class="logo" href="/#top" aria-label="角落旅行社首頁"><img src="media/worlds/corner-original.png" alt="CORNER"><span>角落旅行社</span></a>
- <nav id="navigation" aria-label="主選單"><a href="/#top">世界之門</a><a href="/classics">經典路線</a><a href="/journeys">全部行程</a><a href="/about">關於角落</a><a href="/about#contact">聯絡我們</a></nav>
-  <button type="button" class="consult action portal-action book" aria-haspopup="dialog" aria-controls="consult"><span class="action-label">詢問旅程</span>
-<span class="action-end" aria-hidden="true"><span class="door-mark"><i></i></span></span></button>
- <button class="hamb" aria-label="開啟選單" aria-controls="navigation" aria-expanded="false"><i></i><i></i></button>
+ <nav id="navigation" aria-label="主選單"><a href="/#top">世界之門</a><a href="/classics">經典路線</a><a href="/journeys?days=1" data-day51>一日遊</a><a href="/journeys" data-tour51>全部行程</a><a href="/about">關於角落</a><a href="/about#contact">聯絡我們</a></nav>
+<button type="button" class="consult action portal-action book" aria-haspopup="dialog" aria-controls="consult"><span class="action-label">詢問旅程</span>
+<span class="action-end" aria-hidden="true"><span class="door-mark"><i></i></span></span></button> <button class="hamb" aria-label="開啟選單" aria-controls="navigation" aria-expanded="false"><i></i><i></i></button>
 </header>
 <main>
 <section class="trip-hero paper-cover" style="--cover-mask:url(#cover-hoian)">
  <div class="cover-copy wrap">
   <div class="place-line"><em lang="en">Hoi An</em><span>越南　/　會安</span></div>
   <h1>會安古城<span>與秋盆河燈影</span></h1>
-  <p>五天四夜<i></i>私人包團<i></i>老街與河燈</p>
-  <a class="down" href="#itinerary">每日行程 <svg class="ic i-arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
- </div>
+<p>五天四夜<i></i>私人包團<i></i>老街與河燈</p>
+  <a class="down" href="#itinerary">每日行程 <svg class="ic i-arrow" aria-hidden="true"><use href="#arrow"/></svg></a> </div>
  <figure class="postcard">
   <div class="postcard-scene"><img class="hero-img" src="media/trips/hoian-cover.webp" fetchpriority="high" alt="會安夜色裡的燈籠"></div>
   <svg class="postcard-thread" viewBox="0 0 600 380" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.1">
@@ -412,9 +417,8 @@
  </div>
  <div class="trip-action">
   <div class="trip-context"><span>越南　/　會安</span><b>會安古城與秋盆河燈影五日</b></div>
-   <button type="button" class="consult action portal-action " aria-haspopup="dialog" aria-controls="consult"><span class="action-label">詢問旅程</span>
-<span class="action-end" aria-hidden="true"><span class="door-mark"><i></i></span></span></button>
- </div>
+<button type="button" class="consult action portal-action " aria-haspopup="dialog" aria-controls="consult"><span class="action-label">詢問旅程</span>
+<span class="action-end" aria-hidden="true"><span class="door-mark"><i></i></span></span></button> </div>
 </nav>
 <section id="features" class="wrap">
  <div class="spread-head reveal"><div><em>旅程亮點</em><h2>日落前後的古城</h2></div><p>第一晚在船上看燈，第二晚走進燈下的街屋。連住四晚，留出量身、試衣的空檔，也能在店家開門前，沿著古城的黃牆散步。</p></div>
@@ -509,7 +513,7 @@
     
 <button type="button" data-summary="hoian-overview" aria-haspopup="dialog">五日速覽</button>    <button type="button" data-summary="hoian-booking" aria-haspopup="dialog">航班與費用</button>
     
-    <a href="hoian-itinerary.pdf?v=49" target="_blank" rel="noopener">行程單 PDF</a>
+    <a href="hoian-itinerary.pdf?v=51" target="_blank" rel="noopener">行程單 PDF</a>
    </div>
   </div>
 <svg class="ink-mark mark-boat" aria-hidden="true" viewBox="0 0 128 105" focusable="false"><use href="#mark-boat"/></svg> </header>
@@ -808,9 +812,8 @@
 <path d="M1 14h25m-8-8q2.5 5.5 8 8-5.5 3-8 8"/>
 </svg></button></div>
  </div>
-</section><a href="/summer" class="next">
- <img src="media/trips/summer-cover.webp" alt="沿古宇利大橋駛向島上" loading="lazy">
- <div class="wrap"><em>Next journey</em><h2>沖繩一日 <svg class="ic i-arrow" aria-hidden="true"><use href="#arrow"/></svg></h2><p>過一座橋，看看海有幾種藍</p></div>
+</section><a href="/#destination-vietnam" class="more-place50">
+ <div class="wrap"><span>會安 · 五日</span><h2>回到越南，再看沿途風景 <svg class="ic i-arrow" aria-hidden="true"><use href="#arrow"/></svg></h2></div>
 </a>
 </main>
 <footer id="contact">
@@ -831,7 +834,7 @@
   <button type="button" class="dismiss" aria-label="關閉"><svg class="ic i-close" aria-hidden="true"><use href="#close"/></svg></button>
  </div>
  <div class="brief-sub"><p>會安古城與秋盆河燈影　／　五天四夜</p>
-<a target="_blank" rel="noopener" href="hoian-itinerary.pdf?v=49">行程單 PDF</a></div>
+<a target="_blank" rel="noopener" href="hoian-itinerary.pdf?v=51">行程單 PDF</a></div>
  <ol>
   <li>
    <a href="#day-1" style="--cut:url(#cut-hoian-1)">
@@ -928,11 +931,19 @@
    <div><dt>報價確認</dt><dd>行程中的餐點、體驗與門票均為規劃範例。預訂前逐項確認包含項目、自付額、保險及取消條件。</dd></div>
  </dl>
  <button type="button" class="kr-ask" data-journey-ask>詢問日期與報價</button>
-</dialog><div class="donki-float47"><button type="button" class="ai46" aria-label="和 Donki 聊聊行程或一日包車" aria-controls="donki46" aria-haspopup="dialog"><span class="dk-cat" aria-hidden="true">
+</dialog><div class="donki-float47"><button type="button" class="ai46" aria-label="找 Donki，詢問行程或包車" aria-controls="donki46" aria-expanded="false" aria-haspopup="dialog">
+ <span class="dk-medal"><span class="dk-cat" aria-hidden="true">
  <span class="dk-body"><img src="media/donki49/default.webp" width="440" height="637" alt="" draggable="false">
  <img class="dk-blink" src="media/donki49/default-blink.webp" width="440" height="637" alt="" draggable="false"></span>
  <img class="dk-paw" src="media/donki49/default.webp" width="440" height="637" alt="" draggable="false">
- <span class="dk-mouth"><i></i></span></span><span class="dk-tag">問 Donki</span><span class="dk-whisper" aria-hidden="true">帶你去哪裡玩？</span></button></div>
+ <span class="dk-mouth"><i></i></span></span><span class="dk-voice" aria-hidden="true"><i></i><i></i><i></i></span></span>
+ <span class="dk-tag"><b>Donki</b><span>問行程</span></span>
+ <span class="dk-whisper" aria-hidden="true">想怎麼安排這趟旅行？</span>
+</button></div>
+<nav class="dock50" aria-label="旅程快捷選單">
+ <button type="button" class="dk-text50" data-concierge>問 Donki</button>
+<a href="hoian-itinerary.pdf?v=51" target="_blank" rel="noopener">行程單</a><button type="button" class="car50" data-inquire50>詢問旅程 <svg class="ic i-arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+</nav>
 <dialog id="donki46" aria-labelledby="donki-name" aria-describedby="dk-policy">
  <button class="dismiss" type="button" aria-label="關閉 Donki"><svg class="ic i-close" aria-hidden="true"><use href="#close"/></svg></button>
  <div class="donki-title" tabindex="0" aria-label="移動視窗，可拖曳或使用方向鍵">
@@ -941,25 +952,33 @@
  <img class="dk-blink" src="media/donki49/default-blink.webp" width="440" height="637" alt="" draggable="false"></span>
  <img class="dk-paw" src="media/donki49/default.webp" width="440" height="637" alt="" draggable="false">
  <span class="dk-mouth"><i></i></span></span></div>
-  <div><h2 id="donki-name">Donki</h2><p>角落旅行社的 AI 客服</p></div>
+  <div><h2 id="donki-name">Donki</h2><p>角落旅行社　<span class="role51">AI 客服</span></p></div>
  </div>
  <div class="dk-wrap">
   <section id="dk-start">
-   <p class="dk-welcome">嗨，想去哪裡走走？</p>
-   <p id="donki-context"></p>
-   <fieldset class="dk-topics">
-    <legend>想問的事</legend>
-     <label><input type="radio" name="dk-query" value="trip" checked><span>行程諮詢</span></label>
-     <label><input type="radio" name="dk-query" value="car" ><span>一日包車</span></label>
-     <label><input type="radio" name="dk-query" value="other" ><span>其他地點</span></label>
-   </fieldset>
-   <form id="dk-intro" method="dialog">
+   <button type="button" id="dk-reselect" hidden>‹　換個問題</button>
+   <p class="dk-welcome">想從哪裡開始？</p>
+   <div class="dk-current50" hidden><img alt="" hidden><p id="donki-context"></p></div>
+   <div class="mode51" hidden><button type="button" class="return51">‹　快速選單</button><button type="button" class="clear51">清除對話</button></div>
+   <div class="bubble51" role="log" aria-label="Donki 行程介紹" aria-live="polite" tabindex="0" hidden></div>
+   <div class="next51" hidden></div>
+   <form class="write51" method="dialog">
+     <label for="ask51" class="sr51">打字詢問行程</label>
+     <textarea id="ask51" rows="1" maxlength="300" enterkeyhint="send" placeholder="打字問行程、景點或餐食…" autocomplete="off"></textarea>
+     <button type="submit" aria-label="送出行程問題"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21V4M4 12l8-8 8 8"/></svg></button>
+   </form>
+   <div class="dk-topics" role="group" aria-label="想問的事">
+     <button type="button" data-topic="trip"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z M9 3v15M15 6v15"/></svg><span>規劃一趟旅行</span><svg class="ic i-arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+     <button type="button" data-topic="car"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10l2-6h12l2 6 M4 10h16l2 3v5H2v-5z M5 18v2m14-2v2M6 14h2m8 0h2"/></svg><span>詢問一日包車</span><svg class="ic i-arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+     <button type="button" data-topic="other"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M16 8l-2.5 5.5L8 16l2.5-5.5z"/></svg><span>問其他目的地</span><svg class="ic i-arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+   </div>
+   <form id="dk-intro" method="dialog" hidden>
     <div class="dk-split">
      <label>暱稱<input name="nickname" type="text" autocomplete="nickname" required maxlength="20" pattern=".*\S.*" placeholder="怎麼稱呼你"></label>
      <label>聯絡電話<input name="phone" type="tel" autocomplete="tel" required maxlength="24" placeholder="方便聯絡的號碼"></label>
     </div>
-    <p class="dk-note">下一步先填問題，送出後才會交給角落。</p>
-    <button class="dk-primary" type="submit"><span>和 Donki 聊聊</span><svg class="ic i-arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+    <p class="dk-note">接著填寫需求，確認送出後才會交給角落。</p>
+    <button class="dk-primary" type="submit"><span>下一步</span><svg class="ic i-arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
     <button id="dk-cancel" type="button" hidden>取消更正</button>
    </form>
   </section>
@@ -990,8 +1009,8 @@
   </section>
   <div class="dk-contact">
    <a class="dk-qr" href="https://lin.ee/Vwe6iYU" target="_blank" rel="noopener"><img alt="掃碼加入角落旅行社官方 LINE" width="98" height="98" src="media/donki49/line.svg"></a>
-   <div><a class="dk-line" href="https://line.me/R/ti/p/%40476grveu" target="_blank" rel="noopener"><b>LINE</b> 加入角落好友 <svg class="ic i-up-right" aria-hidden="true"><use href="#up-right"/></svg></a>
-    <p class="dk-pc">用手機掃碼，直接找顧問</p>
+   <div><a class="dk-line" href="https://line.me/R/ti/p/%40476grveu" target="_blank" rel="noopener">加 LINE 找顧問 <svg class="ic i-up-right" aria-hidden="true"><use href="#up-right"/></svg></a>
+    <p class="dk-pc">手機掃碼加入角落官方帳號</p>
     <a class="dk-tel" href="tel:+886277516051,9">02 7751 6051 分機 9</a>
    </div>
   </div>
@@ -1000,14 +1019,17 @@
 </dialog><dialog id="credits"   aria-labelledby="credit-title">
  <button class="dismiss" aria-label="關閉"><svg class="ic i-close" aria-hidden="true"><use href="#close"/></svg></button><em>Credits</em><h2 id="credit-title">影像與授權</h2>
  <p>詢問旅程的柴山潟照片由 Kakidai 拍攝，水紋改作採 CC BY-SA 4.0。照片轉為 WebP，部分畫面依景物輪廓裁切、疊字並加入動態遮罩。點選亮點與旅宿的照片可看完整構圖。各照片與衍生影像沿用所列授權。</p>
- <ul><li>會安夜色裡的燈籠<br><a href="https://commons.wikimedia.org/wiki/File:H%E1%BB%99i_An_lantern_festival_(45536262991).jpg" rel="noopener" target="_blank">Raita Futo</a> · <a href="https://creativecommons.org/licenses/by/2.0" rel="noopener" target="_blank">CC BY 2.0</a></li><li>會安・來遠橋與沿岸老屋<br><a href="https://commons.wikimedia.org/wiki/File:H%E1%BB%99i_An,_Ch%C3%B9a_C%E1%BA%A7u,_2020-01_CN-01.jpg" rel="noopener" target="_blank">Steffen Schmitz</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank">CC BY-SA 4.0</a></li><li>會安古城・夜色裡的燈船<br><a href="https://commons.wikimedia.org/wiki/File:Hoi_An_by_night_(53200).jpg" rel="noopener" target="_blank">Andre Hospers</a> · <a href="https://creativecommons.org/licenses/by/4.0" rel="noopener" target="_blank">CC BY 4.0</a></li><li>美山聖地山谷間的占婆紅磚塔群<br><a href="https://commons.wikimedia.org/wiki/File:My_Son_Sanctuary_Vietnam_06.jpg" rel="noopener" target="_blank">Philip Nalangan</a> · <a href="https://creativecommons.org/licenses/by/4.0" rel="noopener" target="_blank">CC BY 4.0</a></li><li>Little Hoi An 飯店臨水立面<br><a href="https://commons.wikimedia.org/wiki/File:Little_Hoi_An._A_Boutique_Hotel_%26_Spa.jpg" rel="noopener" target="_blank">Gaani.ii</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank">CC BY-SA 4.0</a></li><li>會安古城河畔的街屋與木船<br><a href="https://commons.wikimedia.org/wiki/File:Hoi_An_(I).jpg" rel="noopener" target="_blank">Supanut Arunoprayote</a> · <a href="https://creativecommons.org/licenses/by/4.0" rel="noopener" target="_blank">CC BY 4.0</a></li><li>沿古宇利大橋駛向島上<br><a href="https://commons.wikimedia.org/wiki/File:%E5%8F%A4%E5%AE%87%E5%88%A9%E5%B3%B6%E3%81%B8%E3%81%AE%E9%81%93%E8%B7%AF_-_panoramio.jpg" rel="noopener" target="_blank">hasano_jp</a> · <a href="https://creativecommons.org/licenses/by/3.0" rel="noopener" target="_blank">CC BY 3.0</a></li><li>會安古城裡一盞盞亮起的花燈<br><a href="https://commons.wikimedia.org/wiki/File:Lanterns_in_Hoi_An_2.jpg" rel="noopener" target="_blank">Christophe95</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank">CC BY-SA 4.0</a></li><li>會安高樓麵（料理實拍）<br><a href="https://commons.wikimedia.org/wiki/File:Cao_l%E1%BA%A7u_H%E1%BB%99i_An_%282024%29.jpg" rel="noopener" target="_blank">Chainwit.</a> · <a href="https://creativecommons.org/licenses/by/4.0" rel="noopener" target="_blank">CC BY 4.0</a></li><li>會安福建會館的紅牆與門樓<br><a href="https://commons.wikimedia.org/wiki/File:Fujian_Assembly_Hall,_Hoi_An_20190920.jpg" rel="noopener" target="_blank">Suicasmo</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank">CC BY-SA 4.0</a></li><li>白玫瑰餃（料理實拍）<br><a href="https://commons.wikimedia.org/wiki/File:B%C3%A1nh_bao_b%C3%A1nh_v%E1%BA%A1c_-_hoi_an_%282024%29.jpg" rel="noopener" target="_blank">Chainwit.</a> · <a href="https://creativecommons.org/licenses/by/4.0" rel="noopener" target="_blank">CC BY 4.0</a></li><li>會安迦南島水椰林裡的圓形竹籃船<br><a href="https://commons.wikimedia.org/wiki/File:Basket_Boat_and_the_Bamboo_forest_(Unsplash).jpg" rel="noopener" target="_blank">Chester Ho chesterho</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener" target="_blank">CC0</a></li><li>越南煉乳冰咖啡（料理實拍）<br><a href="https://commons.wikimedia.org/wiki/File:Viet-coffee.jpg" rel="noopener" target="_blank">Mike Verdone</a> · <a href="https://creativecommons.org/publicdomain/mark/1.0/" rel="noopener" target="_blank">Public domain</a></li><li>會安古城街角的黃牆老屋<br><a href="https://commons.wikimedia.org/wiki/File:H%E1%BB%99i_An,_Ancient_Town,_2020-01_CN-05.jpg" rel="noopener" target="_blank">Steffen Schmitz</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank">CC BY-SA 4.0</a></li><li>廣南麵・料理示意<br><a href="https://commons.wikimedia.org/wiki/File:M%C3%AC_Qu%E1%BA%A3ng,_Da_Nang,_Vietnam.jpg" rel="noopener" target="_blank">Christopher Crouzet</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener" target="_blank">CC BY-SA 4.0</a></li><li>越式法國麵包・料理示意<br><a href="https://commons.wikimedia.org/wiki/File:Banh_mi_and_cuon.jpg" rel="noopener" target="_blank">stu_spivack</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener" target="_blank">CC BY-SA 2.0</a></li><li>柴山潟湖畔與片山津浮御堂<br><a href="https://commons.wikimedia.org/wiki/File:Katayamadu_Shibayamagata.JPG" rel="noopener" target="_blank">Kakidai</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener" target="_blank">CC BY-SA 4.0</a></li><li>走近片山津浮御堂，從棧橋望向湖面<br><a href="https://commons.wikimedia.org/wiki/File:Katayamadu_ukimidou_2015.JPG" rel="noopener" target="_blank">Kakidai</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener" target="_blank">CC BY-SA 4.0</a></li></ul>
+ <ul><li>會安夜色裡的燈籠<br><a href="https://commons.wikimedia.org/wiki/File:H%E1%BB%99i_An_lantern_festival_(45536262991).jpg" rel="noopener" target="_blank">Raita Futo</a> · <a href="https://creativecommons.org/licenses/by/2.0" rel="noopener" target="_blank">CC BY 2.0</a></li><li>會安・來遠橋與沿岸老屋<br><a href="https://commons.wikimedia.org/wiki/File:H%E1%BB%99i_An,_Ch%C3%B9a_C%E1%BA%A7u,_2020-01_CN-01.jpg" rel="noopener" target="_blank">Steffen Schmitz</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank">CC BY-SA 4.0</a></li><li>會安古城・夜色裡的燈船<br><a href="https://commons.wikimedia.org/wiki/File:Hoi_An_by_night_(53200).jpg" rel="noopener" target="_blank">Andre Hospers</a> · <a href="https://creativecommons.org/licenses/by/4.0" rel="noopener" target="_blank">CC BY 4.0</a></li><li>美山聖地山谷間的占婆紅磚塔群<br><a href="https://commons.wikimedia.org/wiki/File:My_Son_Sanctuary_Vietnam_06.jpg" rel="noopener" target="_blank">Philip Nalangan</a> · <a href="https://creativecommons.org/licenses/by/4.0" rel="noopener" target="_blank">CC BY 4.0</a></li><li>Little Hoi An 飯店臨水立面<br><a href="https://commons.wikimedia.org/wiki/File:Little_Hoi_An._A_Boutique_Hotel_%26_Spa.jpg" rel="noopener" target="_blank">Gaani.ii</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank">CC BY-SA 4.0</a></li><li>會安古城河畔的街屋與木船<br><a href="https://commons.wikimedia.org/wiki/File:Hoi_An_(I).jpg" rel="noopener" target="_blank">Supanut Arunoprayote</a> · <a href="https://creativecommons.org/licenses/by/4.0" rel="noopener" target="_blank">CC BY 4.0</a></li><li>會安古城裡一盞盞亮起的花燈<br><a href="https://commons.wikimedia.org/wiki/File:Lanterns_in_Hoi_An_2.jpg" rel="noopener" target="_blank">Christophe95</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank">CC BY-SA 4.0</a></li><li>會安高樓麵（料理實拍）<br><a href="https://commons.wikimedia.org/wiki/File:Cao_l%E1%BA%A7u_H%E1%BB%99i_An_%282024%29.jpg" rel="noopener" target="_blank">Chainwit.</a> · <a href="https://creativecommons.org/licenses/by/4.0" rel="noopener" target="_blank">CC BY 4.0</a></li><li>會安福建會館的紅牆與門樓<br><a href="https://commons.wikimedia.org/wiki/File:Fujian_Assembly_Hall,_Hoi_An_20190920.jpg" rel="noopener" target="_blank">Suicasmo</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank">CC BY-SA 4.0</a></li><li>白玫瑰餃（料理實拍）<br><a href="https://commons.wikimedia.org/wiki/File:B%C3%A1nh_bao_b%C3%A1nh_v%E1%BA%A1c_-_hoi_an_%282024%29.jpg" rel="noopener" target="_blank">Chainwit.</a> · <a href="https://creativecommons.org/licenses/by/4.0" rel="noopener" target="_blank">CC BY 4.0</a></li><li>會安迦南島水椰林裡的圓形竹籃船<br><a href="https://commons.wikimedia.org/wiki/File:Basket_Boat_and_the_Bamboo_forest_(Unsplash).jpg" rel="noopener" target="_blank">Chester Ho chesterho</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener" target="_blank">CC0</a></li><li>越南煉乳冰咖啡（料理實拍）<br><a href="https://commons.wikimedia.org/wiki/File:Viet-coffee.jpg" rel="noopener" target="_blank">Mike Verdone</a> · <a href="https://creativecommons.org/publicdomain/mark/1.0/" rel="noopener" target="_blank">Public domain</a></li><li>會安古城街角的黃牆老屋<br><a href="https://commons.wikimedia.org/wiki/File:H%E1%BB%99i_An,_Ancient_Town,_2020-01_CN-05.jpg" rel="noopener" target="_blank">Steffen Schmitz</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank">CC BY-SA 4.0</a></li><li>廣南麵・料理示意<br><a href="https://commons.wikimedia.org/wiki/File:M%C3%AC_Qu%E1%BA%A3ng,_Da_Nang,_Vietnam.jpg" rel="noopener" target="_blank">Christopher Crouzet</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener" target="_blank">CC BY-SA 4.0</a></li><li>越式法國麵包・料理示意<br><a href="https://commons.wikimedia.org/wiki/File:Banh_mi_and_cuon.jpg" rel="noopener" target="_blank">stu_spivack</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener" target="_blank">CC BY-SA 2.0</a></li><li>柴山潟湖畔與片山津浮御堂<br><a href="https://commons.wikimedia.org/wiki/File:Katayamadu_Shibayamagata.JPG" rel="noopener" target="_blank">Kakidai</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener" target="_blank">CC BY-SA 4.0</a></li><li>走近片山津浮御堂，從棧橋望向湖面<br><a href="https://commons.wikimedia.org/wiki/File:Katayamadu_ukimidou_2015.JPG" rel="noopener" target="_blank">Kakidai</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener" target="_blank">CC BY-SA 4.0</a></li></ul>
 </dialog>
 <dialog id="lightbox" aria-label="放大照片"><button class="dismiss" aria-label="關閉"><svg class="ic i-close" aria-hidden="true"><use href="#close"/></svg></button><figure><img alt=""><figcaption></figcaption></figure></dialog>
 <dialog id="consult" class="bay46" aria-labelledby="ask-title">
-  <div class="waterscape" aria-hidden="true"><img class="shore-bank" src="media/trips/lake-bank.webp" alt=""><canvas class="waves" hidden></canvas></div>
-  <div class="bank46"><span>石川縣　柴山潟</span><button type="button" aria-pressed="false">只看湖景</button>
+  <div class="waterscape" aria-hidden="true"><img class="land51" decoding="async" alt=""><img class="land51" decoding="async" alt=""></div>
+  <div class="bank46">
+   <div class="projection51"><button type="button" class="hold51" aria-label="暫停換景"><i aria-hidden="true"></i></button>
+    <button type="button" class="forward51" aria-label="下一張風景"><span>沿途風景</span><svg class="ic i-arrow" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+   <button type="button" class="quiet51" aria-pressed="false">只看風景</button>
    <button class="dismiss" aria-label="關閉詢問"><svg class="ic i-close" aria-hidden="true"><use href="#close"/></svg></button></div>
-  <div class="letter-layer"><div class="float-wrap"><div class="paper46">
+  <div class="letter-layer"><div class="float-wrap"><div class="paper46" tabindex="-1">
   <div class="ask-heading">
     <img class="signature46" src="media/worlds/corner-original.png" alt="角落旅行社">
     <h2 id="ask-title" tabindex="-1" autofocus>詢問旅程</h2>
@@ -1041,7 +1063,7 @@
     </div></div></div>
     <fieldset class="svc-topics"><legend>想了解什麼 <small>可複選</small></legend>
 <label><input name="concern" value="出發日期" type="checkbox"><span>出發日期</span></label><label><input name="concern" value="行程報價" type="checkbox"><span>行程報價</span></label><label><input name="concern" value="餐食住宿" type="checkbox"><span>餐食住宿</span></label><label><input name="concern" value="親子同行" type="checkbox"><span>親子同行</span></label><label><input name="concern" value="包車接送" type="checkbox"><span>包車接送</span></label><label><input name="concern" value="員工旅遊" type="checkbox"><span>員工旅遊</span></label>    </fieldset>
-    <label>旅行偏好<textarea name="wish" placeholder="住宿、飲食、步調或企業活動" rows="2" maxlength="450"></textarea></label>
+    <label class="wish51">旅行偏好<textarea name="wish" placeholder="想多留哪一站？同行的人有什麼需要？" rows="2" maxlength="450"></textarea></label>
     <button type="submit" class="action primary"><span class="action-label">預覽詢問內容</span></button>
   </form>
   <div class="draft" hidden>

@@ -33,6 +33,10 @@ window.mountEntrance41 = ({stage,atlas,header,routes,destinations,onVisit,onGuid
      person.label.classList.toggle('picked',chosen);
      person.tag.classList.toggle('picked',chosen);
      person.tag.setAttribute('aria-pressed',String(chosen));
+     if(chosen&&person.img&&!person.img.hasAttribute('src')){
+       person.img.src=destinations[who];
+       through.append(person.img);
+     }
      person.img?.classList.toggle('visible',chosen);
    }
    arch.setAttribute('aria-label','從拱門走進'+people.get(id).name);
@@ -48,7 +52,7 @@ window.mountEntrance41 = ({stage,atlas,header,routes,destinations,onVisit,onGuid
    // The original photo already looks out onto Bukchon.
    let img;
    if(id!=='korea'){
-     img=new Image();img.alt='';img.fetchPriority='low';img.src=destinations[id];through.append(img);
+     img=new Image();img.alt='';img.decoding='async';
    }
    people.set(id,{name,spot,btn,tag,img,label});
    for(const b of [btn,tag]){

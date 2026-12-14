@@ -1,0 +1,147 @@
+/* 詢問旅程 • 把同行的照片留在信紙兩側 */
+dialog#consult.bay46{--green51:#123e39;--umber51:#914624;--line51:#28443f38;--safe51:max(68px,calc(56px + env(safe-area-inset-top)));color:#153935}
+dialog#consult.bay46 .waterscape{background:#254842;isolation:isolate}
+.bay46 .waterscape:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#05191f63,transparent 27%,#0d261e16 70%,#021b213d)}
+#consult .land51{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;opacity:0;transition:opacity 1.12s ease;pointer-events:none}
+#consult .land51.now51{opacity:1}
+#consult .land51:not([src]){visibility:hidden}
+dialog#consult.bay46 .bank46{background:none;color:#fffef5;gap:22px;padding:calc(16px + env(safe-area-inset-top)) 3.4vw 0;text-shadow:0 1px 9px #102c33aa;z-index:4}
+#consult .projection51{display:flex;align-items:center;gap:15px;margin-right:auto;min-width:0}
+#consult .projection51 button{display:inline-flex;align-items:center;justify-content:center;padding:0;min-width:0;min-height:44px;border:0;text-shadow:inherit}
+#consult .projection51 .hold51{width:40px;height:40px;min-height:40px;flex:none;border:1px solid #fff9;border-radius:50%;background:#08181722}
+.hold51 i{width:9px;height:12px;border-inline:2px solid currentColor}
+.hold51.stopped51 i{width:0;height:0;margin-left:3px;border:6px solid transparent;border-right:0;border-left:10px solid currentColor}
+.forward51 span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;font-weight:500;font-size:17px;letter-spacing:.105em}
+.forward51 .ic{width:20px;height:16px;margin:0 0 0 12px;transition:transform .25s;flex:none}
+.forward51:hover .ic{transform:translateX(5px)}
+#consult .quiet51{flex:none;font-size:15px;letter-spacing:.07em;text-shadow:inherit}
+dialog#consult.bay46 .bank46 .dismiss{flex:none;background:#04191829}
+dialog#consult.bay46 .letter-layer{padding:var(--safe51) 0;align-items:center;justify-content:center}
+dialog#consult.bay46 .float-wrap{width:min(550px,92vw);animation:none;box-shadow:0 26px 70px #09232136,0 4px 14px #071a1826}
+dialog#consult.bay46 .paper46{max-height:calc(100dvh - 2 * var(--safe51));padding:clamp(20px,3.3vh,32px) clamp(23px,3.2vw,40px);color:#153935;background:#fffdf6;scrollbar-color:#bfad91 transparent;border-top:3px solid #d59c42;outline:none}
+dialog#consult.bay46 .ask-heading{margin:0 0 15px}
+dialog#consult.bay46 .ask-heading h2{font-size:clamp(24px,2.4vw,31px);letter-spacing:.09em;line-height:1.45}
+#consult .paper46 .signature46{width:91px}
+#consult .paper46 .svc-short{margin:0 0 15px;padding:2px 0;border-color:var(--line51)}
+#consult .form-channels a{min-height:53px;color:#225049;gap:8px}
+#consult .form-channels a:hover{color:var(--umber51)}
+#consult .form-channels small{font:400 12px/1.3 var(--tc)}
+#consult.bay46 .paper46 form{display:grid;gap:17px}
+#consult.bay46 .paper46 form[hidden],#consult.bay46 .paper46 [hidden]{display:none!important}
+#consult.bay46 .paper46 label,#consult.bay46 .paper46 legend{font:500 14px/1.6 var(--tc);letter-spacing:.065em;margin:0;color:var(--green51)}
+#consult.bay46 .paper46 form>.svc-where{min-height:28px;margin-bottom:-17px}
+#consult.bay46 .paper46 select{font:500 14px/1.45 var(--tc);letter-spacing:.04em;padding-block:5px;cursor:pointer;color:var(--umber51)}
+#consult.bay46 .paper46 input:not([type=checkbox]),#consult.bay46 .paper46 textarea{display:block;width:100%;padding:8px 0;margin:0;font:400 16px/1.55 var(--tc);letter-spacing:.025em;background:none;border:0;border-bottom:1px solid #21473f5c;border-radius:0;box-shadow:none;min-height:41px;color:#162f2a}
+#consult.bay46 .paper46 #place-input{font:500 17px/1.5 var(--tc);padding:6px 0 9px}
+#consult.bay46 .paper46 :is(input,textarea):focus{border-color:#a35a27}
+#consult .paper46 .pair{grid-template-columns:1fr .9fr;gap:26px;align-items:end}
+#consult .paper46 .quantity{display:grid;grid-template-columns:39px 1fr 39px;align-items:center;min-height:41px;margin:0;border:0;border-bottom:1px solid #21473f5c}
+#consult .paper46 .quantity input[type=number]{height:40px;min-height:40px;padding:0;border:none;text-align:center;appearance:textfield}
+#consult .paper46 .quantity button{width:37px;height:37px}
+#consult .paper46 .quantity button:not(:disabled){color:var(--green51)}
+#consult.bay46 .paper46 .svc-topics{margin:0;padding:0;border:0;min-width:0;gap:7px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#consult .paper46 legend{padding:0 0 7px}
+#consult .paper46 legend small{font:400 12px var(--tc);color:#7a715f}
+#consult.bay46 .paper46 .svc-topics label{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;color:#314740;letter-spacing:.05em;min-height:39px;font-size:15px;font-weight:400;transition:background .22s,color .22s;background:#f3f0e6;box-shadow:inset 0 0 0 1px #12383313}
+#consult .paper46 .svc-topics input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+#consult .svc-topics label:before{display:block;content:"";width:11px;height:11px;background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat,linear-gradient(currentColor,currentColor) center/1px 100% no-repeat;opacity:.7}
+#consult.bay46 .paper46 .svc-topics label:has(:checked){background:var(--green51);color:#fffdf7}
+#consult .svc-topics label:has(:checked):before{background:none;width:11px;height:6px;border-left:1.6px solid;border-bottom:1.6px solid;transform:rotate(-45deg);opacity:1;margin-top:-4px}
+#consult .svc-topics label:has(:focus-visible){outline:2px solid #923e19;outline-offset:2px}
+@media(hover:hover){#consult.bay46 .paper46 .svc-topics label:not(:has(:checked)):hover{background:#e2e9df}}
+#consult.bay46 .paper46 .wish51 textarea{height:51px;min-height:42px;resize:vertical}
+#consult .paper46 .action.primary{width:100%;min-height:50px;margin:0;display:flex;align-items:center;justify-content:center;background:var(--green51);color:#fffdf4;letter-spacing:.15em}
+#consult .paper46 .transfer .action{width:auto}
+#consult .paper46 .draft-options{margin-top:10px}
+#consult .paper46 .action.primary:hover{background:#22564c}
+@media(max-height:800px){
+ dialog#consult.bay46 .paper46{padding-block:18px}
+ #consult.bay46 .paper46 form{gap:12px}
+ #consult.bay46 .paper46 form>.svc-where{margin-bottom:-12px}
+ dialog#consult.bay46 .ask-heading,#consult .paper46 .svc-short{margin-bottom:8px}
+ #consult .form-channels a{min-height:45px}
+}
+@media(max-width:640px){
+ dialog#consult.bay46{--safe51:max(62px,calc(54px + env(safe-area-inset-top)))}
+ dialog#consult.bay46 .bank46{gap:12px;padding:calc(9px + env(safe-area-inset-top)) 4.2vw 0}
+ #consult .projection51{gap:9px}
+ #consult .projection51 .hold51{width:34px;height:34px;min-height:34px}
+ #consult .forward51 span{font-size:14px;letter-spacing:.04em}
+ #consult .quiet51{font-size:14px;min-height:38px;letter-spacing:.04em}
+ .forward51 .ic{display:none}
+ dialog#consult.bay46 .bank46 .dismiss{width:36px;height:36px}
+ dialog#consult.bay46 .paper46{padding:20px 5vw}
+ #consult .paper46 .signature46{width:78px}
+ #consult.bay46 .paper46 .svc-topics label{gap:4px;font-size:14px;min-height:42px;letter-spacing:.015em}
+ #consult.bay46 .paper46 form{gap:14px}
+ #consult.bay46 .paper46 form>.svc-where{margin-bottom:-13px}
+ #consult .paper46 .pair{gap:15px;grid-template-columns:1fr 1fr}
+ #consult .paper46 .quantity{grid-template-columns:32px 1fr 32px}
+ #consult .paper46 .quantity button{width:32px}
+ #consult .paper46 .form-channels a{padding-inline:0;gap:5px;flex-direction:row;font-size:13px}
+ #consult .paper46 .form-channels small{display:none}
+ #consult .form-channels svg{width:17px;height:17px;margin:0}
+ #consult .paper46 .svc-topics{column-gap:5px}
+ #consult .paper46 .draft-options{font-size:13px}
+}
+@media(max-width:359px){
+ #consult.bay46 .paper46 .svc-topics label{font-size:13px}
+ #consult .paper46 .form-channels a{font-size:12px}
+ dialog#consult.bay46 .paper46{padding-inline:4vw}
+}
+@media(max-height:525px){
+ dialog#consult.bay46{--safe51:49px}
+ dialog#consult.bay46 .bank46{padding-top:3px}
+}
+@media(prefers-reduced-motion:reduce){
+ #consult .land51,.forward51 .ic,#consult .paper46 *{transition:none!important}
+}
+/* Donki · typing and the contact form are independent. */
+#donki46 .sr51{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#donki46 .write51{display:flex;align-items:end;gap:6px;background:white;border:1px solid #8ba699;padding:5px 5px 5px 12px;border-radius:18px;margin:12px 0 7px}
+#donki46 .write51:focus-within{box-shadow:0 0 0 2px #45786322;border-color:#296352}
+#donki46 .write51 textarea{background:transparent;border:none;padding:10px 0;color:#163e38;resize:none;min-height:42px;max-height:90px;box-shadow:none;outline:none;line-height:22px;font-size:16px;letter-spacing:0;margin:0;flex:1;min-width:0}
+#donki46 .write51 textarea::placeholder{color:#6a766d}
+#donki46 .write51 button{display:grid;place-items:center;color:#fffdf8;background:#14473e;width:42px;height:42px;flex:none;border-radius:14px}
+#donki46 .write51 button:hover{background:#914624}
+#donki46 #dk-start:not(:has(#dk-intro[hidden])) .write51,#donki46 #dk-start:has(.dk-topics[hidden]) .write51{display:none}
+#donki46 .mode51{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+#donki46 .mode51 button{color:#89451d;font:500 14px/1.6 var(--tc);padding:7px 2px;min-height:41px}
+#donki46 .mode51 button:last-child{font-size:13px;color:#5a6f65}
+#donki46.typing51 .dk-wrap{padding:0 16px 12px}
+#donki46.typing51 #dk-start .dk-welcome,#donki46.typing51 .dk-current50,#donki46.typing51 #dk-start .dk-topics,#donki46.typing51 .dk-contact,#donki46.typing51 #dk-policy{display:none!important}
+#donki46 .bubble51{background:#f3f1e8;border-block:1px solid #123c3b1f;height:clamp(135px,calc(var(--dk-space,100dvh) - 365px),350px);margin:0 -16px 5px;padding:18px 14px 9px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#a79d88 transparent}
+#donki46 .bubble-in51,#donki46 .bubble-out51{display:flex;gap:8px;align-items:start;margin-bottom:15px}
+#donki46 .bubble-out51{justify-content:flex-end}
+#donki46 .portrait51{display:block;width:32px;aspect-ratio:1;object-fit:cover;flex:none;border-radius:100%;background:#f6ddb3}
+#donki46 .words51{padding:12px 15px;max-width:calc(100% - 47px);border-radius:2px 18px 18px;background:#fffef9;box-shadow:0 2px 4px #1925130a;color:#153c37;overflow-wrap:anywhere}
+#donki46 .words51 p{font:400 15.5px/1.76 var(--tc);letter-spacing:.01em;text-align:left;white-space:pre-line;margin:0}
+#donki46 .bubble-out51 .words51{background:#164740;color:#fffef8;border-radius:18px 2px 18px 18px}
+#donki46 .link51{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid #38675934;color:#85401a;font:500 14px/1.55 var(--tc);letter-spacing:0}
+#donki46 .link51 img{width:58px;height:50px;object-fit:cover;flex:none}
+#donki46 .link51 .go51{margin-left:auto;flex:none}
+#donki46 .link51:hover{text-decoration:underline;text-underline-offset:3px}
+#donki46 .next51{display:flex;overflow-x:auto;gap:17px;scrollbar-width:none;align-items:center;overscroll-behavior-inline:contain}
+#donki46 .next51 button{white-space:nowrap;font:500 14px/1.5 var(--tc);color:#85401a;flex:none;padding:10px 0;text-underline-offset:5px}
+#donki46 .next51 button:hover,#donki46 .mode51 button:hover{text-decoration:underline}
+#donki46.typing51 .write51{margin:3px 0 0}
+#donki46 .mode51[hidden],#donki46 .next51[hidden],#donki46 .bubble51[hidden]{display:none!important}
+#donki46 .bubble-in51:last-child .words51{animation:voice51 .22s ease-out}
+@keyframes voice51{from{transform:translateY(6px);opacity:.33}}
+@media(max-width:760px){
+ #donki46 .bubble51{height:clamp(94px,calc(var(--dk-space,100dvh) - 285px - env(safe-area-inset-bottom)),445px)}
+ #donki46 .words51 p{font-size:16px}
+ #donki46.typing51 .dk-wrap{padding-bottom:max(14px,env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){#donki46 .bubble-in51:last-child .words51{animation:none}}
+
+
+/* Solid paper header */
+body.directory .mast #navigation a[aria-current="page"]{color:#904022}
+body.directory .mast #navigation a[aria-current="page"]:after{background:#bd5426;transform:scaleX(1);transform-origin:left}
+@media(min-width:1160px){
+ body.directory .mast{height:clamp(74px,5.65vw,92px)}
+ body.directory .mast #navigation{gap:clamp(20px,2.7vw,55px)}
+ body.directory .mast #navigation a{letter-spacing:.045em;transition:color .25s}
+ body.directory .mast #navigation a:hover{color:#904022}
+}

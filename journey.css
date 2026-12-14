@@ -1,14 +1,14 @@
 /* 角落 Season 2.6  •  中文旅誌 */
 @font-face {
-  font-family:"源流明體"; src:url("media/display-mincho.woff2?v=49") format("woff2");
+  font-family:"源流明體"; src:url("media/display-mincho.woff2?v=51") format("woff2");
   font-weight:600; font-display:swap;
 }
 @font-face {
-  font-family:"源石黑體"; src:url("media/gothic-medium.woff2?v=49") format("woff2");
+  font-family:"源石黑體"; src:url("media/gothic-medium.woff2?v=51") format("woff2");
   font-weight:500; font-display:swap;
 }
 @font-face {
-  font-family:"思源黑體"; src:url("media/body-regular.woff2?v=49") format("woff2");
+  font-family:"思源黑體"; src:url("media/body-regular.woff2?v=51") format("woff2");
   font-weight:400; font-display:swap;
 }
 @font-face {
@@ -91,7 +91,7 @@ body:not(.winter) .mast:not(.open) .logo img { filter:brightness(0) invert(1); }
 body .mast .logo { align-items:center; gap:12px; }
 body .mast .logo span { line-height:1.2; letter-spacing:0; }
 body:not(.winter) .mast nav a { font-size:.9375rem; }
-body:not(.winter) .mast:not(.open) :is(nav a,.logo) { text-shadow:0 1px 7px #0d182ad1; }
+body:not(.winter) .mast:not(.open) :is(nav a,.logo) { text-shadow:none; }
 .home .collection { padding-top:clamp(64px,7vw,120px); }
 .home .collection-title { margin-bottom:clamp(32px,4vw,64px); align-items:center; }
 .home .folio .inviting { background:linear-gradient(transparent 50%,#0c1926b8); opacity:var(--near,0); }

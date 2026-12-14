@@ -11,7 +11,7 @@ body.directory{--ink:#163538;--accent:#854223;--rail:clamp(68px,6vw,90px);color:
 .directory .mast .logo span{font:600 16px/1 var(--mincho);text-shadow:none}
 .directory .mast .portal-action,.hello46 .portal-action,.notes46 .portal-action{background:#153639;color:#fff9ea;--door-frame:#d9c6a3;padding:10px 20px;min-height:44px;border:0}
 .directory .mast .portal-action:hover,.hello46 .portal-action:hover,.notes46 .portal-action:hover{background:var(--accent)}
-body .mast .portal-action{--door-photo:url('media/trips/lake-bank.webp')!important}
+body .mast .portal-action{--door-photo:var(--journey-door)!important}
 .mast .ai46{margin-left:auto;margin-right:clamp(10px,1.8vw,28px)}
 body .mast .ai46+.book{margin-left:0}
 .ai46{display:inline-flex;align-items:center;justify-content:center;font:500 15px/1.3 var(--label-face);letter-spacing:.035em;min-height:42px;white-space:nowrap}

@@ -44,9 +44,11 @@
  message.addEventListener('input', () => showCopied(false));
  all('.consult').forEach(a=>a.onclick=e=>{
    e.preventDefault();
-   const changedGuide=a.hasAttribute('data-guide-consult')&&a.dataset.where!==form.where.dataset.hint;
+   const volume=document.querySelector('body.destination-reading .destination-guide:not([hidden]) .korea-plan-sheet:not([hidden]) [data-guide-consult]');
+   const preset=a.dataset.where||volume?.dataset.where||window.atlasDestination?.()||'';
+   const changedGuide=(a.hasAttribute('data-guide-consult')||volume)&&preset!==form.where.dataset.hint;
    if(($('#atlas')||changedGuide)&&(changedGuide||!form.where.value||form.where.value===form.where.dataset.hint)){
-      form.where.value=a.dataset.where||window.atlasDestination?.()||'';
+      form.where.value=preset;
       form.where.dataset.hint=form.where.value;
    }
    if(changedGuide){form.hidden=false;draft.hidden=true}
@@ -103,20 +105,78 @@
    all('.about-photo img,.hero-img').forEach(el=>gs.fromTo(el,{yPercent:-5},{yPercent:6,ease:'none',scrollTrigger:{trigger:el.parentElement,start:'top bottom',end:'bottom top',scrub:.52}}));
    if($('.cover-copy'))gs.from('.cover-copy > *',{y:22,opacity:0,duration:.96,stagger:.09,ease:'power3.out'});
  }
- const filters=all('.filters button, .pace-options button');
- filters.forEach(button=>button.onclick=()=>{
-   const group=button.parentElement;
-   all('button',group).forEach(b=>b.setAttribute('aria-pressed',b===button));
-   const country=$('.filters button[aria-pressed=true]').dataset.place;
-   const days=$('.pace-options button[aria-pressed=true]').dataset.duration;
-   $('.shelf').classList.toggle('filtered',country!=='全部'||days!=='all');
-   all('.folio').forEach(a=>a.hidden=(country!=='全部'&&a.dataset.country!==country)||(days!=='all'&&a.dataset.duration!==days));
-   const shown=all('.folio:not([hidden])');
-   $('.no-trips').hidden=shown.length!==0;
-   if(shown.length)reveal(shown);
-   window.ScrollTrigger?.refresh();
- });
- if(filters.length) $('.no-trips button').onclick=()=>$('.pace-options [data-duration=all]').click();
+ const catalogue=$('.collection');
+ if(catalogue){
+   const buttons=all('.filters button,.pace-options button',catalogue);
+   const tiles=all('.folio',catalogue);
+   const empty=$('.no-trips',catalogue);
+   const toggle=$('.place-toggle50',catalogue);
+   const inDayView=()=>catalogue.classList.contains('day-focus50');
+   const showAreas=visible=>{
+     toggle.setAttribute('aria-expanded',String(visible));
+     catalogue.classList.toggle('areas-open50',visible);
+     toggle.textContent=visible?'收起':'換地點';
+   };
+   toggle.onclick=()=>showAreas(toggle.getAttribute('aria-expanded')!=='true');
+   catalogue.addEventListener('keydown',e=>{
+     if(e.key==='Escape'&&inDayView()&&toggle.getAttribute('aria-expanded')==='true'){
+       showAreas(false);toggle.focus({preventScroll:true});
+     }
+   });
+   const choose=(kind,country,animate)=>{
+     const place=buttons.some(b=>b.dataset.place===country)?country:'全部';
+     const days=kind==='1'?'short':kind==='multi'?'long':'all';
+     for(const b of buttons)b.setAttribute('aria-pressed',b.dataset.place===place||b.dataset.duration===days);
+     const matches=tiles.filter(a=>place==='全部'||a.dataset.country===place);
+     tiles.forEach(a=>a.hidden=!matches.includes(a)||(days!=='all'&&a.dataset.duration!==days));
+     all('.day-option50',catalogue).forEach(row=>row.hidden=$('a.folio',row).hidden);
+     const shown=tiles.filter(a=>!a.hidden);
+     const short=days==='short';
+     const hasFocus=$('.filters',catalogue).contains(document.activeElement);
+     catalogue.classList.toggle('day-focus50',short);
+     for(const a of all('#navigation :is([data-day51],[data-tour51])')){
+       if(a.hasAttribute('data-day51')===short)a.setAttribute('aria-current','page');
+       else a.removeAttribute('aria-current');
+     }
+     showAreas(false);
+     if(short&&hasFocus)toggle.focus({preventScroll:true});
+     $('.shelf').classList.toggle('filtered',place!=='全部'||days!=='all');
+     $('h1',catalogue).textContent=short?'一日遊':days==='long'?'多日包團':'全部行程';
+     const interest=['滑雪','潛水'].includes(place);
+     const lead=shown.length?'東京、那霸或大阪，選一座城市出發。從市區飯店接你，當天送回。':'想從別的地方出發？把日期和人數告訴我們，讓顧問幫你查。';
+     $('.shelf-lead50').textContent=short?lead:'選個目的地，看看每天去哪裡、吃什麼。天數和停留的地方都能調整。';
+     empty.hidden=shown.length>0;
+     $('.count50').hidden=!shown.length;
+     const city=place==='全部'?'':place;
+     const dayArea=[...new Set(shown.map(a=>a.dataset.country))].join('、');
+     $('[data-count50]').textContent=(city||(short?dayArea:'全部目的地'))+'　／　'+shown.length+' 條'+(short?'一日包車路線':'行程');
+     all('[data-charter]:not([data-route50])',catalogue).forEach(el=>el.dataset.place=city);
+     if(!empty.hidden){
+       $('[data-ask-place]').textContent=interest?'想安排一天'+place+'接送？':'想在'+place+'包車一天？';
+       const cover=matches[0]?.querySelector('img');
+       $('figure',empty).hidden=!cover;
+       if(cover)$('img',empty).src=cover.getAttribute('src');
+     }
+     if(animate&&shown.length)reveal(shown);
+     window.ScrollTrigger?.refresh();
+   };
+   function sync(){
+     const q=new URLSearchParams(location.search);
+     choose(q.get('days'),q.get('place'),false);
+   }
+   buttons.forEach(button=>button.onclick=()=>{
+     const url=new URL(location.href),q=url.searchParams;
+     if(button.dataset.duration){
+       const d={short:'1',long:'multi'}[button.dataset.duration];
+       if(d)q.set('days',d);else q.delete('days');
+     }else if(button.dataset.place==='全部')q.delete('place');else q.set('place',button.dataset.place);
+     url.hash='';
+     if(url.href!==location.href)history.replaceState(history.state,'',url);
+     choose(q.get('days'),q.get('place'),true);
+   });
+   $('[data-more50]').onclick=()=>$('.pace-options [data-duration=long]').click();
+   sync();addEventListener('popstate',sync);
+ }
  all('[data-hotel]').forEach((button,i,group)=>button.onclick=()=>{
    if(button.getAttribute('aria-pressed')==='true')return;
    group.forEach(b=>b.setAttribute('aria-pressed',b===button));
