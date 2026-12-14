@@ -142,3 +142,66 @@ details.table56 summary{cursor:pointer;display:flex;align-items:center;gap:.5em;
  :is(.kitchen52,.meal47) details.table56 summary b{grid-column:1}
  :is(.kitchen52,.meal47) details.table56 summary:after{grid-column:2;grid-row:1/3}
 }
+/* 沿著日次的地方小印，日曆與文字的高度維持原樣。 */
+[data-volume52="winter"]{--station-art:url(media/stations57/winter.svg);--wash52:#e4eded;--accent52:#85452d}
+[data-volume52="tohoku"]{--station-art:url(media/stations57/tohoku.svg);--wash52:#e1edec;--ink52:#193d4b;--accent52:#236366}
+[data-volume52="hokkaido"]{--station-art:url(media/stations57/hokkaido.svg);--paper52:#f0f5f5;--wash52:#e1edf2;--ink52:#193955;--accent52:#225676}
+[data-volume52="kanto"]{--station-art:url(media/stations57/kanto.svg)}
+[data-volume52="kansai"]{--station-art:url(media/stations57/kansai.svg);--paper52:#faf1e8;--wash52:#f5e5d7;--accent52:#9d4027}
+[data-volume52="shikoku"]{--station-art:url(media/stations57/shikoku.svg);--paper52:#f3f5e8;--wash52:#e5eedf;--accent52:#536623}
+[data-volume52="kyushu"]{--station-art:url(media/stations57/kyushu.svg);--paper52:#faf3e6;--wash52:#f8e6d5;--accent52:#974524}
+[data-volume52="okinawa"]{--station-art:url(media/stations57/okinawa.svg);--paper52:#f1f8f4;--wash52:#e4f2ef;--ink52:#13474a;--accent52:#07665f}
+[data-volume52="chiangmai"]{--station-art:url(media/stations57/chiangmai.svg);--ink52:#28462e}
+[data-volume52="chiangrai"]{--station-art:url(media/stations57/chiangrai.svg);--paper52:#f1f5f6;--wash52:#e2edf6;--ink52:#213856;--accent52:#325b7f}
+[data-volume52="bangkok"]{--station-art:url(media/stations57/bangkok.svg);--paper52:#f9f1de;--wash52:#f7e7d1;--ink52:#263b41;--accent52:#924020}
+[data-volume52="pattaya"]{--station-art:url(media/stations57/pattaya.svg);--paper52:#eff6f0;--wash52:#e4f1f3;--accent52:#126667}
+.field52:is(.field-japan,.field-thailand) .rail52 .move52{width:44px;height:27px;bottom:1px;background:var(--station-art) no-repeat center / contain}
+.field52:is(.field-japan,.field-thailand) .rail52 .move52:after{display:none}
+.field52:is(.field-japan,.field-thailand) .rail52 a[aria-current]{color:var(--accent52)}
+.field52:is(.field-japan,.field-thailand) .kitchen52 figcaption strong{color:var(--ink52)}
+.field52:is(.field-japan,.field-thailand) .landscape52 button{position:relative;isolation:isolate}
+.field52:is(.field-japan,.field-thailand) .landscape52:after{position:absolute;pointer-events:none;content:"";z-index:2}
+.field52:is(.field-japan,.field-thailand) .landscape52:before{border-radius:0;inset:-5% -4% 24% 45%;width:auto;aspect-ratio:auto;background:var(--print57,var(--edge52)) center/cover;opacity:.67;mask-image:linear-gradient(140deg,transparent 12%,#000 64%,transparent)}
+.field52:is(.field-japan,.field-thailand) .leaf52:nth-of-type(even) .landscape52:before{inset:-6% 48% 30% -6%;mask-image:linear-gradient(235deg,transparent 18%,#000 55%,transparent)}
+.field52.field-japan .landscape52 .motif48{width:23%;bottom:11%}
+.field52.field-japan .leaf52:nth-of-type(even) .motif48{inset:auto -4% 11% auto;width:20%}
+.field52.field-japan .leaf52:nth-of-type(3) .motif48{display:none}
+.field-japan:is([data-volume52="winter"],[data-volume52="hokkaido"],[data-volume52="tohoku"]) .landscape52:before{--print57:url(media/folio47/snowflakes.svg);background-size:93px;opacity:.66}
+.field-japan[data-volume52="winter"] .landscape52:after{background:var(--station-art) center/contain no-repeat;right:-3%;top:1%;width:19%;aspect-ratio:1.35}
+.field52[data-volume52="hokkaido"] .landscape52 button{mask:url(media/field/swell53.svg) center/100% 100% no-repeat}
+.field52[data-volume52="hokkaido"] .landscape52:after{width:60%;height:25%;inset:auto -1% 6% auto;background:var(--tide48) 0/80px;mask-image:linear-gradient(168deg,transparent 42%,#000);opacity:.68}
+.field52[data-volume52="tohoku"] .landscape52:before{--print57:url(media/folio47/nami.svg);background-size:72px}
+.field52[data-volume52="tohoku"] .leaf52:nth-of-type(2) .landscape52 button{mask:url(media/field/swell53.svg) center/100% 100% no-repeat}
+.field52[data-volume52="kanto"] .landscape52:before{inset:-4% -3% auto auto;aspect-ratio:1;width:31%;opacity:1;mask-image:none;background:repeating-linear-gradient(transparent 72%,#fff7e4 72% 86%,transparent 86%) 0/100% 10px,#ad3924;clip-path:circle(49%)}
+.field52[data-volume52="kanto"] .leaf52:nth-of-type(even) .landscape52:before{inset:-3% auto auto -3%}
+.field52[data-volume52="kansai"] .landscape52:before{inset:-8% -2% auto auto;width:58%;aspect-ratio:1.6;mask:none;clip-path:polygon(2% 16%,18% 7%,34% 3%,50% 2%,66% 3%,82% 7%,98% 16%,50% 100%);background:repeating-conic-gradient(from -60deg at 50% 100%,#9c3e26 0 7deg,#bd6d3d 7deg 8deg,#dca55f 8deg 12deg);opacity:.89;rotate:12deg}
+.field52[data-volume52="kansai"] .leaf52:nth-of-type(even) .landscape52:before{inset:-6% auto auto -4%;rotate:-15deg}
+.field52[data-volume52="shikoku"] .landscape52:before{inset:-6% -5% 25% 57%;background:repeating-radial-gradient(ellipse at 73% 43%,transparent 4px 8px,#527054 9px 10px,transparent 11px 12px);opacity:.52}
+.field52[data-volume52="kyushu"] .landscape52:before{background:var(--scales48) center/70px #d89352;clip-path:ellipse(48% 38% at 55% 43%);opacity:.8}
+.field52[data-volume52="kyushu"] .leaf52:nth-of-type(odd) .motif48{bottom:11%;left:-2%}
+.field52[data-volume52="okinawa"] .landscape52:before{--print57:url(media/folio47/spray.svg);background-size:90px;opacity:1}
+.field52[data-volume52="okinawa"] .landscape52 button{mask:url(media/field/swell53.svg) center/100% 100% no-repeat}
+.field52[data-volume52="okinawa"] .landscape52:after{inset:auto -3% 10% auto;width:16%;aspect-ratio:1.4;background:var(--station-art) center/contain no-repeat}
+.field52[data-volume52="okinawa"] .leaf52:nth-of-type(even) .landscape52:after{left:-3%}
+.field52.field-thailand .landscape52:after{background:var(--station-art) center/contain no-repeat;width:17%;aspect-ratio:1.32;inset:auto -4% 9% auto;filter:drop-shadow(0px 3px 3px #34210932)}
+.field52.field-thailand .leaf52:nth-of-type(even) .landscape52:after{inset:auto auto 9% -3%}
+.field52[data-volume52="chiangmai"] .landscape52:before{background:var(--lotus47) 0/90px;opacity:.9}
+.field52[data-volume52="chiangmai"] .landscape52:after{inset:-6% -2% auto auto;width:16%;aspect-ratio:1}
+.field52[data-volume52="chiangmai"] .leaf52:nth-of-type(even) .landscape52:after{inset:-5% auto auto -5%}
+.field52[data-volume52="chiangrai"] .landscape52 button{clip-path:polygon(0 12%,16% 12%,22% 8%,39% 8%,50% 1%,61% 8%,78% 8%,84% 12%,100% 12%,100% 92%,86% 96%,14% 96%,0 92%)}
+.field52[data-volume52="chiangrai"] .landscape52:before{inset:-6% 0 13% 5%;background:var(--lotus47) 50% 0/115px;opacity:.82;mask-image:linear-gradient(180deg,#000,transparent 62%)}
+.field52[data-volume52="bangkok"] .landscape52 button{clip-path:none;mask:url(media/print48/washi.webp) center/100% 100% no-repeat}
+.field52[data-volume52="bangkok"] .landscape52:before{background:var(--edge52) 72% bottom / auto 110%;opacity:.86}
+.field52[data-volume52="bangkok"] .landscape52:after{width:26%}
+.field52[data-volume52="pattaya"] .landscape52 button{clip-path:none;mask:url(media/field/swell53.svg) center/100% 100% no-repeat}
+.field52[data-volume52="pattaya"] .landscape52:before{background:url(media/folio47/nami.svg) right/73px}
+@media(prefers-reduced-motion:no-preference){
+ .field52:is(.field-japan,.field-thailand) .rail52 .move52{transition:left .59s cubic-bezier(.18,.77,.3,1),rotate .45s ease-out}
+ .field52:is(.field-japan,.field-thailand) .rail52:has(a:nth-child(even)[aria-current]) .move52{rotate:-8deg}
+}
+@media(max-width:700px){
+ .field52:is(.field-japan,.field-thailand) .rail52 .move52{height:22px;bottom:3px}
+ .field52:is(.field-japan,.field-thailand) .rail52 a{padding-bottom:27px}
+ .field52.field-japan .landscape52 .motif48{left:-2%;width:21%}
+ .field52.field-japan .leaf52:nth-of-type(even) .motif48{left:auto;right:-2%}
+}

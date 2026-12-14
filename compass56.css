@@ -234,3 +234,29 @@
  #map52 h2{margin:8px 0 0;font-size:20px}
  #map52 .map-note56{align-self:start;text-align:left;font-size:13px;margin:10px 0 0}
 }
+/* 位置相近時，圓點沿各自的引線分開，底圖與路線座標保留原位。 */
+.locator56 a i:after{inset:-2px}
+.locator56 a[data-stop56="taiwan-day-1"] i{left:39.715%;top:54.660%}
+.locator56 a[data-stop56="taiwan-day-2"] i{left:49.370%;top:52.023%}
+.locator56 a[data-stop56="taiwan-day-3"] i{left:39.820%;top:49.423%}
+.locator56 a[data-stop56="malaysia-day-1"] i{left:26.659%;top:28.125%}
+.locator56 a[data-stop56="malaysia-day-2"] i{left:32.371%;top:28.595%}
+.locator56 a[data-stop56="malaysia-day-3"] i{left:75.922%;top:84.368%}
+.locator56 a[data-stop56="malaysia-day-4"] i{left:73.511%;top:89.413%}
+.locator56 a[data-stop56="malaysia-day-5"] i{left:66.435%;top:87.058%}
+.locator56 a[data-stop56="diving-day-1"] i{left:36.961%;top:62.815%}
+.locator56 a[data-stop56="diving-day-2"] i{left:35.327%;top:66.769%}
+.locator56 a[data-stop56="diving-day-3"] i{left:32.132%;top:72.022%}
+.locator56 a[data-stop56="diving-day-4"] i{left:59.112%;top:50.966%}
+.locator56 a[data-stop56="diving-day-5"] i{left:63.562%;top:51.513%}
+.locator56 a[data-stop56="hoian-day-1"] i{left:67.952%;top:57.622%}
+.locator56 a[data-stop56="hoian-day-2"] i{left:65.131%;top:53.215%}
+.locator56 a[data-stop56="hoian-day-3"] i{left:73.891%;top:53.660%}
+.locator56 a[data-stop56="jiangnan-day-1"] i{left:70.497%;top:30.908%}
+.locator56 a[data-stop56="jiangnan-day-2"] i{left:64.986%;top:34.586%}
+.locator56 a[data-stop56="jiangnan-day-4"] i{left:26.483%;top:76.638%}
+.locator56 a[data-stop56="jiangnan-day-5"] i{left:20.747%;top:75.475%}
+.locator56 a[data-stop56="ski-day-1"] i{left:21.310%;top:62.498%}
+.locator56 a[data-stop56="ski-day-2"] i{left:28.542%;top:58.873%}
+.locator56 a[data-stop56="ski-day-3"] i{left:23.843%;top:58.999%}
+.locator56 a[data-stop56="ski-day-4"] i{left:23.285%;top:67.939%}
