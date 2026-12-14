@@ -104,16 +104,35 @@
    status.textContent=text;
    fit();
  }
+ // 先顯示收件狀態，再提供原文。回到表單只供編輯，絕不自動重送。
+ editor.before(status);
+ const review=document.createElement('button');
+ review.type='button';review.id='dk-review';review.hidden=true;
+ review.textContent='返回編輯';
+ const reminder=document.createElement('p');
+ reminder.className='dk-note';
+ reminder.textContent='關閉對話 15 分鐘後會清除原文。';
+ $('#dk-draft').after(reminder);
+ handoff.append(review);
+ review.addEventListener('click',()=>{
+   if(pending||!awaitingCheck||review.hidden)return;
+   awaitingCheck=false;handoff.hidden=true;editor.hidden=false;back.hidden=false;
+   send.querySelector('span').textContent='確認後重送';
+   presentStatus('請先向角落確認尚未收到，再重新送出。');
+   status.focus({preventScroll:true});fit();
+ });
  function handOver(text,info){
+   awaitingCheck=allowed;
    handoff.hidden=false;
    $('#dk-draft').value=text;
    $('#dk-copy').textContent='複製訊息';
-   editor.hidden=!allowed;
-   if(allowed){
-     send.querySelector('span').textContent='確認後重送';
-     if(!car.hidden)car.disabled=false;
-   }
+   editor.hidden=true;back.hidden=allowed;review.hidden=!allowed;
+   if(!car.hidden)car.disabled=false;
    presentStatus(info);
+   if(dlg.open){
+     status.focus({preventScroll:true});
+     dlg.scrollTop=0;
+   }
    speaking(dlg);
  }
  function screen(isStart){
@@ -332,9 +351,7 @@
      const result=await res.json();
      if(turn!==token)return;
      if(!result.pendingHuman&&(!result.reply?.trim()||result.reply.includes('目前客服比較忙'))){
-       awaitingCheck=true;
        handOver(combined,'目前無法確認客服是否收到。請先用 LINE 或電話確認，避免重複送出。');
-       editor.hidden=true;back.hidden=true;
        return;
      }
      const display=sent&&!carFollowup?text:message.split('\n').filter(x=>!x.startsWith('姓名：')&&!x.startsWith('電話：')).join('\n');
@@ -357,7 +374,7 @@
      }else reply(result.reply.trim());
      nickname.value=phone.value='';
    }catch{
-     if(turn===token)handOver(combined,'目前無法確認回覆。原文已保留，請先確認再重送，或複製到角落官方 LINE。');
+     if(turn===token)handOver(combined,'目前無法確認收件。請先用 LINE 或電話向角落確認，避免重複送出。');
    }finally{
      clearTimeout(timeout);
      pending=false;send.disabled=back.disabled=$('#dk-clear').disabled=false;
@@ -365,8 +382,17 @@
    }
  });
  $('#dk-copy').onclick=async()=>{
-   try{await navigator.clipboard.writeText($('#dk-draft').value);presentStatus('已複製，請到角落官方 LINE 貼上再送出。')}
-   catch{$('#dk-draft').focus();$('#dk-draft').select();presentStatus('請複製已選取的訊息，再貼到角落官方 LINE。')}
+   const turn=token;
+   try{
+     await navigator.clipboard.writeText($('#dk-draft').value);
+     if(turn!==token||handoff.hidden)return;
+     $('#dk-copy').textContent='已複製訊息';
+     presentStatus(allowed?'已複製。收件狀態仍待確認，請先向角落查詢。':'已複製，請到角落官方 LINE 貼上再送出。');
+   }catch{
+     if(turn!==token||handoff.hidden)return;
+     $('#dk-draft').focus();$('#dk-draft').select();
+     presentStatus(allowed?'請複製已選取的訊息。送出前請先向角落確認是否收到。':'請複製已選取的訊息，再貼到角落官方 LINE。');
+   }
  };
  // Expire closed conversations on a shared device. Keep active retries in this tab only.
  let expiry;

@@ -128,5 +128,10 @@ body #donki46 button:disabled{cursor:progress}
 #dk-contact-check{font-size:14px;letter-spacing:.045em;margin-top:7px;color:#765433}
 #dk-cancel{display:block;margin:10px auto;text-decoration:underline;text-underline-offset:4px}
 #dk-handoff{margin-top:13px}
-#dk-send:not([hidden])+#dk-handoff:not([hidden]) .dk-primary{background:#fff;color:#173f3c;border:1px solid #173f3c}
-#dk-dialogue:has(#dk-send:not([hidden])+#dk-handoff:not([hidden])) #dk-draft{max-height:85px}
+#donki46 #dk-dialogue:has(#dk-handoff:not([hidden])) #dk-status{
+  margin:14px 0 16px;padding:11px 14px;border-left:3px solid #ac5a30;
+  color:#713b23;background:#f8ebda;font:500 15px/1.68 var(--tc);text-wrap:pretty
+}
+#donki46 #dk-dialogue:has(#dk-handoff:not([hidden])) #dk-thread{max-height:100px}
+#donki46 #dk-handoff #dk-draft{line-height:1.6;min-height:125px;max-height:23dvh}
+#donki46 #dk-review{display:block;margin:4px auto 0;padding:9px 14px;min-height:44px;font:500 14px/1.5 var(--tc);color:#17413f;text-decoration:underline;text-underline-offset:4px}

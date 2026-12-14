@@ -1,7 +1,7 @@
 @font-face{font-family:Lora;font-style:italic;src:url("media/Lora-Italic.ttf") format("truetype");font-display:swap}
 /* Korea · one coastal panorama. Scene masks follow the photographed silhouettes. */
 @font-face {font-family:"Corner Hand";src:url("media/NothingYouCouldDo-Regular.ttf") format("truetype");font-display:swap}
-@font-face {font-family:"Corner Ink";src:url("media/guide51/ink.woff2?v=53") format("woff2");font-weight:700;font-display:swap}
+@font-face {font-family:"Corner Ink";src:url("media/guide51/ink.woff2?v=54") format("woff2");font-weight:700;font-display:swap}
 .guide-korea {
  --kr-paper:#faf8f1;--kr-ink:#183a43;--kr-red:#a13c26;--kr-muted:#486165;--kr-line:#30546138;
  --kr-hand:"Corner Hand",Gloock,serif;--kr-max:min(88vw,1350px);--kr-bar:65px;--kr-stations:74px;
