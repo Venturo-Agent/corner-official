@@ -12,7 +12,7 @@
    root.classList.toggle('gate50',home);
    if(!mobile.matches||!gate||home)return;
    const guide=document.querySelector('.destination-guide:not([hidden])');
-   const local=guide?.querySelector('.korea-plan-sheet:not([hidden])');
+   const local=guide?.querySelector('.korea-plan-sheet:not([hidden]),.choice47:not([hidden]),.pages52');
    const pdf=local?.querySelector('a[href*=".pdf"]');
    const item=dock.querySelector('a:not(.car50)');
    const ask=dock.querySelector('[data-local50]');
@@ -38,7 +38,7 @@
    addEventListener('hashchange',queue);
    const watch=new MutationObserver(queue);
    watch.observe(root,{attributes:true,attributeFilter:['class']});
-   for(const target of document.querySelectorAll('.korea-plan-sheet,.destination-guide'))
+   for(const target of document.querySelectorAll('.korea-plan-sheet,.choice47,.destination-guide'))
      watch.observe(target,{attributes:true,attributeFilter:['hidden']});
  }
  mobile.addEventListener('change',queue);show();

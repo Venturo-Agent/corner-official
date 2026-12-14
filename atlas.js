@@ -335,7 +335,7 @@
    placesLink.textContent=['japan','thailand'].includes(id)?'各地區':'旅行亮點';
    placesLink.href='#places-'+id;
    planLink.href='#plan-'+id;
-   planLink.textContent=id==='korea'?'選路線':'經典行程';
+   planLink.textContent=id==='korea'?'選路線':'每日行程';
    koreaGuideMenu();
    showPanel(trips.includes(requested)?requested:trips[0]||null,false);
    if(animate&&normal()){
@@ -722,6 +722,15 @@
    all('dialog[open]').forEach(dialog=>dialog.close());
    volumes.forEach(v=>v.releaseDay());
    if(entry)entry.idle();
+   const leaf=document.getElementById(location.hash.slice(1));
+   if(leaf?.matches('.leaf52')){
+     const guide=leaf.closest('[data-guide]'),key=leaf.closest('[data-volume52]').dataset.volume52;
+     stop();stopSweep();autoScope=true;
+     guide.querySelectorAll('.choice47').forEach(p=>p.hidden=p!==leaf.closest('.choice47'));
+     guide.querySelectorAll('[data-area]').forEach(a=>{if(a.dataset.area===key)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+     choose(dict(guide.dataset.guide),false);scope(true,false);
+     leaf.scrollIntoView({block:'start',behavior:'instant'});paint(true);paintGuide();return;
+   }
    const sheet=volumes.find(v=>'#'+v.panel.id===location.hash);
    if(sheet){
      sheet.prepare();

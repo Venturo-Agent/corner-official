@@ -16,7 +16,7 @@
 @container (aspect-ratio < 155/100){
  .tableau{bottom:50%;transform:translate(-50%,50%)}
 }
-.through{clip-path:url(#arch-wide);mask-image:linear-gradient(black 35%,transparent 45%)}
+.through{pointer-events:none}
 .through img{position:absolute;left:36%;width:25%;top:8.8%;height:35.8%;object-fit:cover;opacity:0;transform:scale(1.095);transition:opacity .34s,transform .7s var(--ease)}
 .through img.visible{opacity:1;transform:none}
 .arch41{position:absolute;left:36.6%;top:9.7%;width:23.3%;height:22%;border-radius:50% 50% 0 0;outline-offset:-5px}
@@ -42,7 +42,7 @@
 @media (max-aspect-ratio:11/10){
  .tableau{width:clamp(100cqw,56.28cqh,105cqw);max-width:none;aspect-ratio:941/1672;bottom:50%;transform:translate(-50%,50%)}
  .tableau::before,.tableau::after{display:none}
- .through{clip-path:url(#arch-tall);mask-image:linear-gradient(black 31%,transparent 36%)}
+
  .through img{top:11.9%;left:21%;height:25%;width:54%}
  .arch41{left:23%;top:12.4%;width:51%;height:16%}
  .travellers button{left:var(--mx);top:var(--my);width:var(--mw);height:var(--mh);clip-path:var(--mshape,none)}

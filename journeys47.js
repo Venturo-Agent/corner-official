@@ -12,6 +12,7 @@
      a.setAttribute('aria-current','true');
      const pick=document.getElementById(a.getAttribute('aria-controls'));
      all('.choice47',pages).forEach(p=>p.hidden=p!==pick);
+     guide.dispatchEvent(new CustomEvent('select52',{bubbles:true,detail:a.dataset.area}));
      if(!scroll)return;
      const url=new URL(location.href);
      url.searchParams.set('area',a.dataset.area);url.hash='plan-'+id;
@@ -19,7 +20,17 @@
      if(!still.matches) $('header img',pick).animate([{transform:'scale(1.06)'},{transform:'none'}],{duration:1060,easing:'ease-out'});
      move(pages);$('h3',pick).focus({preventScroll:true});
    };
-   const sync=()=>{const choice=new URLSearchParams(location.search).get('area');const a=all('[data-area]',menu).find(a=>a.dataset.area===choice);if(a)set(a,false)};
+   guide.addEventListener('mapchoice52',e=>{
+     const button=all('[data-area]',menu).find(a=>a.dataset.area===e.detail);
+     if(!button)return;
+     set(button,false);
+     const url=new URL(location.href);
+     url.searchParams.set('area',button.dataset.area);url.hash='plan-'+id;
+     history.pushState({world:id,section:'plan'},'',url);
+     move(pages,'instant');
+     $('h3',document.getElementById(button.getAttribute('aria-controls'))).focus({preventScroll:true});
+   });
+   const sync=()=>{const choice=document.getElementById(location.hash.slice(1))?.closest('[data-volume52]')?.dataset.volume52||new URLSearchParams(location.search).get('area');const a=all('[data-area]',menu).find(a=>a.dataset.area===choice);if(a)set(a,false)};
    sync();addEventListener('popstate',sync);
    all('[data-area]',menu).forEach(a=>a.addEventListener('click',event=>{
     if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;

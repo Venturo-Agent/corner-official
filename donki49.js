@@ -53,18 +53,19 @@
  function viewPosition(){
    const node=s=>document.querySelector(s);
    const guide=document.body.classList.contains('destination-reading')?node('.destination-guide:not([hidden])'):null;
-   const day=[...document.querySelectorAll('.day46,.busan-day')].find(el=>{
+   const day=[...document.querySelectorAll('.day46,.busan-day,.leaf52')].find(el=>{
      const b=el.getBoundingClientRect();
      const y=el.matches('.day46')?(node('.tab46')?.offsetHeight||0)+Math.min(130,innerHeight*.18):Math.max(190,Math.min(innerHeight*.37,280));
      return b.width&&b.top<=y&&b.bottom>y;
    });
-   const trip=node('.dispatch46')?.dataset.journey||
+   const openBook=day?.closest('[data-volume52]')||guide?.querySelector('.choice47:not([hidden]) [data-volume52],.pages52 [data-volume52]');
+   const trip=openBook?.dataset.name52||node('.dispatch46')?.dataset.journey||
      (document.body.classList.contains('trip')?document.title.split('｜')[0]:'')||
      (guide?.dataset.guide==='korea'?tidy(guide.querySelector('.korea-plan-sheet:not([hidden]) [id^=plan-name-]')):'')||
      (guide?tidy(guide.querySelector('.ink-country')):tidy(node('.arrival:not([hidden]) .arrival-art:not([hidden]) .arrival-place')));
    const label=[trip,day?'第 '+day.id.split('-').at(-1)+' 天　'+tidy(day.querySelector('h2,h4')):''].filter(Boolean).join(' · ');
-   const track=tidy(day?.querySelector('.track46,.kr-path'));
-   const picture=day?.querySelector('.kr-landscape img,.print47 button img')||node('.postcard-scene img,.hero48 img,.cover46 img');
+   const track=tidy(day?.querySelector('.track46,.kr-path,.path52'));
+   const picture=day?.querySelector('.kr-landscape img,.print47 button img,.landscape52 img')||node('.postcard-scene img,.hero48 img,.cover46 img');
    if(!day && !trip && triggerPlace() && triggerPlace()!=='全部')return {label:triggerPlace(),detail:triggerPlace()};
    return {picture,label:label||'',detail:[label,track].filter(Boolean).join('\n')};
  }
@@ -77,7 +78,7 @@
    if(routeSource){
      current=routeSource.dataset.route50;
      contextText=current+'（'+routeSource.dataset.pick50+'往返）';
-     at.picture=routeSource.closest('.day-option50').querySelector('.folio-image img');
+     at.picture=routeSource.closest('.day-option50,[data-volume52]')?.querySelector('.folio-image img,.landscape52 img');
    }else if(requestedPlace){current=requestedPlace;contextText=requestedPlace}
    if(form.hidden||topic!=='other'){
      routeBox.hidden=!current;
@@ -181,6 +182,15 @@
     chooseService(button.dataset.topic);
     if(!phoneLayout.matches)nickname.focus({preventScroll:true});else change.focus({preventScroll:true});
  };
+ dlg.addEventListener('charter52',event=>{
+   if(pending||sent||editing||awaitingCheck||start.hidden){
+     event.preventDefault();return;
+   }
+   chooseService('car');
+   const text=event.detail;
+   if(text&&!(topics.car||'').includes(text))topics.car=[topics.car,text].filter(Boolean).join('\n').slice(0,question.maxLength);
+   nickname.focus({preventScroll:true});
+ });
  change.onclick=()=>{const prev=topic;chooseService('');$('[data-topic="'+prev+'"]').focus({preventScroll:true})};
  open.addEventListener('pointerenter',ev=>{
    open.parentElement.classList.toggle('on-right',open.getBoundingClientRect().right>innerWidth-258);

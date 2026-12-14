@@ -19,7 +19,7 @@
    el.scrollIntoView({behavior:motion.matches?'instant':'smooth',block:'start'});
    if(location.hash!==href)history.pushState({},'',href);
  };
- all('a[href^="#"]:not(.consult)').forEach(a=>a.onclick=e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();navigate(a.hash)});
+ all('a[href^="#"]:not(.consult):not([data-leaf52])').forEach(a=>a.onclick=e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();navigate(a.hash)});
  const form=$('#consult form'), draft=$('.draft'), message=$('textarea',draft);
  const party = form.elements.namedItem('size');
  const stepButtons = all('[data-step]',form);
@@ -44,7 +44,7 @@
  message.addEventListener('input', () => showCopied(false));
  all('.consult').forEach(a=>a.onclick=e=>{
    e.preventDefault();
-   const volume=document.querySelector('body.destination-reading .destination-guide:not([hidden]) .korea-plan-sheet:not([hidden]) [data-guide-consult]');
+   const volume=document.querySelector('body.destination-reading .destination-guide:not([hidden]) :is(.korea-plan-sheet:not([hidden]),.choice47:not([hidden]),.pages52) [data-guide-consult]');
    const preset=a.dataset.where||volume?.dataset.where||window.atlasDestination?.()||'';
    const changedGuide=(a.hasAttribute('data-guide-consult')||volume)&&preset!==form.where.dataset.hint;
    if(($('#atlas')||changedGuide)&&(changedGuide||!form.where.value||form.where.value===form.where.dataset.hint)){

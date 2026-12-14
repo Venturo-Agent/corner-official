@@ -198,6 +198,20 @@
    if(/(?:\d[\s+-]?){8,}|[\w.+-]+@[\w.-]+/.test(q)){
      add('這裡只查公開行程，不用留電話或信箱。需要顧問聯絡時，請用快速選單填資料。');return;
    }
+   const hire=q.replace(/\d{1,2}月\d{1,2}日|\d{1,2}日(?=出發|到達|接機)/g,'');
+   const longer=/(?:多|[兩二三四五六七八九十幾]|[2-9]|\d\d+)(?:天|日)/.test(hire);
+   if(/包車/.test(hire)&&!/(?:不要|不想|不需|不含|不用).{0,3}包車/.test(hire)&&(!longer||/(?:一日|一天|當日|1日|1天)包車/.test(hire))){
+     add(q,true);
+     const msg=add('想包車去哪裡？把這段話帶到用車表單，填好接送地點和聯絡方式。確認送出後，角落顧問才會收到。');
+     const btn=node('button','charter52','填寫一日包車需求 →');
+     btn.type='button';
+     btn.onclick=()=>{
+       if(!panel.dispatchEvent(new CustomEvent('charter52',{detail:q,cancelable:true}))){
+         add('請先完成目前的詢問，或從快速選單重新選擇一日包車。');
+       }
+     };
+     msg.append(btn);scroll();return;
+   }
    const run=++ticket;
    add(q,true);waiting=true;stream.setAttribute('aria-busy','true');form.querySelector('button').disabled=true;
    try{

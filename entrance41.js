@@ -17,7 +17,7 @@ window.mountEntrance41 = ({stage,atlas,header,routes,destinations,onVisit,onGuid
   ['thailand','泰國','清邁',[1242,215,1558,851,1359,'0 28%,15% 0,100% 0,100% 34%,57% 38%,52% 100%,6% 100%,12% 50%'],[538,690,861,1537,664,'0 17%,20% 0,65% 0,100% 21%,100% 100%,45% 100%']]
  ];
  const people=new Map();
- let selected='korea',current,ignoreHoverUntil=0;
+ let selected='japan',current,ignoreHoverUntil=0;
  const clear=()=>!document.querySelector('dialog[open],.mast.open');
  const compactCoords=(el,[x,y,r,b,pin,shape],mobile)=>{
    const w=mobile?941:1794,h=mobile?1672:877,p=mobile?'--m':'--';
@@ -66,8 +66,10 @@ window.mountEntrance41 = ({stage,atlas,header,routes,destinations,onVisit,onGuid
    }
    pins.append(btn,label);strip.append(tag);
  }
+ // Keep the country controls in visual and keyboard order.
+ strip.insertBefore(people.get('japan').tag,people.get('korea').tag);
  const query=new URLSearchParams(location.search);
- select(people.has(query.get('host'))?query.get('host'):'korea');
+ select(people.has(query.get('host'))?query.get('host'):'japan');
  arch.onclick=e=>visit(selected,!e.detail);
  arrival.querySelector('.back-to-hall').onclick=e=>onBack(!e.detail);
  for(const link of arrival.querySelectorAll('.walk-on'))link.onclick=e=>{
@@ -89,7 +91,7 @@ window.mountEntrance41 = ({stage,atlas,header,routes,destinations,onVisit,onGuid
  // Each shot is tied to the distance between two actual scroll positions.
  // The same layers run backwards on the way up. Nothing stays pinned in the itinerary.
  const menu=arrival.querySelector('.arrival-menu'),bar=routes.querySelector('.guide-bar');
- const doorTime=1220, guideTime=1560;
+ const doorTime=780, guideTime=690;
  let flight=0,tracks=[],swipe,sign=0,lastPulse=-Infinity,restingUntil=0;
  function idle(resetGesture=true){
    cancelAnimationFrame(flight);flight=0;
@@ -173,7 +175,7 @@ window.mountEntrance41 = ({stage,atlas,header,routes,destinations,onVisit,onGuid
    routes.inert=!!flight||scrollY+innerHeight<=atlas.offsetHeight+1;
  }
  function settle(dir){
-   sign=dir;lastPulse=performance.now();restingUntil=lastPulse+(reduced.matches?360:540);
+   sign=dir;lastPulse=performance.now();restingUntil=lastPulse+(reduced.matches?145:210);
  }
  function glide(from,to,duration,prepare,done){
    const start=scrollY,low=Math.min(from,to),distance=Math.abs(to-from);
@@ -205,7 +207,7 @@ window.mountEntrance41 = ({stage,atlas,header,routes,destinations,onVisit,onGuid
    if(animateIn&&scrollY<door-2){
      glide(0,door,doorTime,doorway,focus);settle(1);
    }else if(animateIn&&samePlace&&scrollY>door+2&&scrollY<=end+2){
-     glide(end,door,1190,descend,focus);settle(-1);
+     glide(end,door,610,descend,focus);settle(-1);
    }else{
      window.scrollTo({top:door,behavior:'instant'});paint();focus();
      if(animateIn&&!reduced.matches&&current.animate){
@@ -216,7 +218,7 @@ window.mountEntrance41 = ({stage,atlas,header,routes,destinations,onVisit,onGuid
  function returnToHall(animateOut,done){
    idle();
    const door=stage.offsetHeight;
-   glide(door,0,animateOut&&scrollY<=door+2?980:0,doorway,done);
+   glide(door,0,animateOut&&scrollY<=door+2?650:0,doorway,done);
    if(animateOut)settle(-1);
  }
  function continueToGuide(key){
@@ -242,7 +244,7 @@ window.mountEntrance41 = ({stage,atlas,header,routes,destinations,onVisit,onGuid
    if(e.defaultPrevented||!clear()||e.ctrlKey||e.metaKey||e.shiftKey||!e.deltaY||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
    const now=performance.now(),dir=Math.sign(e.deltaY);
    const rebound=sign&&dir!==sign&&Math.abs(e.deltaY)<5&&now-lastPulse<90;
-   if(flight||rebound||(dir===sign&&(now<restingUntil||now-lastPulse<255))){
+   if(flight||rebound||(dir===sign&&(now<restingUntil||now-lastPulse<105))){
      if(e.cancelable)e.preventDefault();
      lastPulse=now;return;
    }
@@ -265,7 +267,7 @@ window.mountEntrance41 = ({stage,atlas,header,routes,destinations,onVisit,onGuid
    const run=dy>0?swipe.up:swipe.down;
    if(!run)return;
    if(e.cancelable)e.preventDefault();
-   if(Math.abs(dy)>22){swipe.done=true;run()}
+   if(Math.abs(dy)>13){swipe.done=true;run()}
  },{passive:false});
  for(const ev of ['touchend','touchcancel'])window.addEventListener(ev,()=>{swipe=null},{passive:true});
  window.addEventListener('keydown',e=>{
@@ -279,7 +281,7 @@ window.mountEntrance41 = ({stage,atlas,header,routes,destinations,onVisit,onGuid
    if(run){e.preventDefault();if(!e.repeat)run()}
  });
  function move(step){
-   const ids=[...people.keys()],at=ids.indexOf(selected);
+   const ids=[...strip.children].map(t=>t.dataset.person),at=ids.indexOf(selected);
    select(ids[(at+step+ids.length)%ids.length]);
    if(hall.contains(document.activeElement))people.get(selected).tag.focus({preventScroll:true});
  }

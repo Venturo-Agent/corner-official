@@ -29,15 +29,8 @@ body .donki-float47 .ai46:is(:hover,:focus-visible) .dk-whisper{transform:transl
 }
 @keyframes dk-note50{35%{transform:translateY(-2.3px)}}
 @media(min-width:761px){
- body:not(.gate50) .donki-float47{left:clamp(5px,.52vw,14px)}
- body:not(.gate50) .donki-float47 button.ai46[aria-controls][aria-expanded]{
-  --size50:clamp(44px,3.34vw,56px);flex-direction:column;height:calc(var(--size50) + 24px);border-radius:60px 60px 8px 8px;
-  background:#163c3c;box-shadow:0 3px 14px #18332e2e,0 0 0 1px #fff6e5;justify-content:start}
- body:not(.gate50) .donki-float47 button.ai46[aria-controls] .dk-medal{box-shadow:none}
- body:not(.gate50) .donki-float47 button.ai46[aria-controls] .dk-tag{display:block!important;position:static;transform:none;color:#fff8da;font:400 clamp(12px,.92vw,14px)/20px Gloock,Georgia,serif;background:none;box-shadow:none;letter-spacing:.018em;padding:0}
- body:not(.gate50) .donki-float47 button.ai46[aria-controls] .dk-tag b{font-weight:400}
- body:not(.gate50) .donki-float47 button.ai46[aria-controls] .dk-tag span{display:none}
-
+ body:not(.gate50) .donki-float47{left:clamp(14px,1.45vw,28px)}
+ body:not(.gate50) .donki-float47 button.ai46[aria-controls][aria-expanded]{--size50:clamp(48px,3.75vw,58px)}
  .gate50 .ticket41{padding-left:max(14vw,212px)}
  .gate50 .ticket41 .invite41{display:none}
  .gate50 .departures{width:79%;max-width:1040px}
@@ -306,3 +299,9 @@ body #journeys .no-trips:not([hidden]){margin:20px 0 0;padding:0;display:grid;gr
  .day-focus50 .quick-car50{gap:4px;padding-inline:2px;font-size:14px}
  .directory #journeys.day-focus50 .day-option50 .read{font-size:14px}
 }
+
+/* Only the talking portrait participates in the drag target. */
+body .donki-float47 button.ai46[aria-controls][aria-expanded][aria-haspopup]{height:var(--size50)!important;width:var(--size50)!important;background:none;padding:0;box-shadow:none;transform:none}
+body .donki-float47 .ai46 .dk-medal{margin:0!important}
+#donki46 .words51 .charter52{display:block;text-align:left;border-bottom:1px solid currentColor;padding:10px 0 5px;margin:5px 0;color:#135654;cursor:pointer;font-weight:600}
+#donki46 .words51 .charter52:is(:hover,:focus-visible){color:#9b4525}
