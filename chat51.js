@@ -121,7 +121,7 @@
         showList('這個地區目前只有多日行程範例。若只想包一天車，可以在快速選單選「詢問一日包車」，請顧問確認接送。',source,['日本一日遊']);return;
      }
      if(dayTrips.length>1){
-        showList('目前一日遊有三種走法。東京看富士山、那霸走海岸、大阪逛奈良和宇治，都是從市區飯店當天往返。',dayTrips,['東京一日遊','那霸一日遊','大阪一日遊']);return;
+        showList('日本有三條一日遊範例。其他國家也能詢問包車，例如，輸入「釜山包車」就能開始規劃。',dayTrips,['東京一日遊','那霸一日遊','大阪一日遊']);return;
      }
      picked=dayTrips;
    }else if(count>1){
@@ -202,8 +202,8 @@
    const longer=/(?:多|[兩二三四五六七八九十幾]|[2-9]|\d\d+)(?:天|日)/.test(hire);
    if(/包車/.test(hire)&&!/(?:不要|不想|不需|不含|不用).{0,3}包車/.test(hire)&&(!longer||/(?:一日|一天|當日|1日|1天)包車/.test(hire))){
      add(q,true);
-     const msg=add('想包車去哪裡？把這段話帶到用車表單，填好接送地點和聯絡方式。確認送出後，角落顧問才會收到。');
-     const btn=node('button','charter52','填寫一日包車需求 →');
+     const msg=add('我會帶著這段訊息，跟你一項一項確認用車需求。');
+     const btn=node('button','charter52','和 Donki 安排包車');
      btn.type='button';
      btn.onclick=()=>{
        if(!panel.dispatchEvent(new CustomEvent('charter52',{detail:q,cancelable:true}))){

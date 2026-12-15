@@ -205,3 +205,371 @@ details.table56 summary{cursor:pointer;display:flex;align-items:center;gap:.5em;
  .field52.field-japan .landscape52 .motif48{left:-2%;width:21%}
  .field52.field-japan .leaf52:nth-of-type(even) .motif48{left:auto;right:-2%}
 }
+
+/* 日本選區沿用展廳的實景。 */
+#map52[data-chart="japan"] {
+  background:transparent;
+  box-shadow:none;
+  color:#fffaf1;
+}
+#map52[data-chart="japan"]::backdrop {
+  background:rgba(13,23,26,.71);
+  backdrop-filter:blur(5px);
+}
+#map52[data-chart="japan"]::before { content:none }
+#map52[data-chart="japan"] .map-note56 { display:none }
+#map52[data-chart="japan"] .map-name56 { color:#f8d69e }
+#map52[data-chart="japan"] .islands52 img { opacity:.94; filter:none }
+#map52[data-chart="japan"] .islands52 a span { font-weight:600 }
+body #places-japan.paint47 {
+  margin-bottom:0;
+  padding-block:18px 12px;
+  scrollbar-color:#a276546e transparent;
+}
+body #places-japan .place48[data-area] .ink48 {
+  background:transparent;
+  padding:0;
+  text-shadow:none;
+}
+body #places-japan .place48[data-area] .ink48 i { background:transparent }
+body #places-japan .place48[data-area]:nth-of-type(n) {
+  --inset48:3% 2% 58px 5%;
+  --loc48:auto 0 -5% auto;
+  --size48:31%;
+}
+body #places-japan .place48[data-area] .scene48::before {
+  mask-image:radial-gradient(ellipse closest-side,#000 32%,transparent);
+}
+body .regions47 .portfolios47 { padding-bottom:0 }
+body .regions47 .portfolios47 .back47 {
+  margin-block:0;
+  padding-block:10px 18px;
+}
+body .regions47 .portfolios47 .after52 { padding-block:20px }
+body .regions47 .portfolios47 .choice47 { padding-bottom:0 }
+
+/* 每日頁。用和紙、藍染與地紋連接照片和餐桌。 */
+.field52.field-japan .leaf52 {
+  --ground:#fbf8f1;
+  background:var(--ground);
+}
+.field52.field-japan .leaf52:nth-of-type(even) { --ground:#eef2ef }
+.field52.field-japan .leaf52::before {
+  background:var(--tide48,url(media/print48/wave.svg)) center / 126px auto;
+  inset:auto 0 0 auto;
+  width:min(70%,800px);
+  height:55%;
+  opacity:.19;
+  mask-image:radial-gradient(ellipse farthest-side at right bottom,#000,transparent);
+}
+.field52.field-japan .leaf52:nth-of-type(even)::before {
+  inset:auto auto 0 0;
+  transform:scaleX(-1);
+}
+.field52.field-japan .leaf52:nth-of-type(n)::after {
+  background:url(media/washi.svg);
+  opacity:.17;
+  mask-image:none;
+}
+.field52.field-japan .sheet52 {
+  column-gap:5%;
+  padding-block:clamp(32px,3.5vw,58px) 12px;
+}
+.field52.field-japan .album52 { align-self:center }
+/* 影像留在原比例，描線沿底片外緣走。 */
+:is(.field-japan,.japan48,#places-japan) {
+  --cut58:url(media/hokuriku/edge-1.svg);
+  --rule58:url(media/hokuriku/line-1.svg);
+}
+:is(.field-japan .leaf52,.japan48 .date48,#places-japan .place48):nth-of-type(5n+2) {
+  --cut58:url(media/hokuriku/edge-2.svg);
+  --rule58:url(media/hokuriku/line-2.svg);
+}
+:is(.field-japan .leaf52,.japan48 .date48,#places-japan .place48):nth-of-type(5n+3) {
+  --cut58:url(media/hokuriku/edge-3.svg);
+  --rule58:url(media/hokuriku/line-3.svg);
+}
+:is(.field-japan .leaf52,.japan48 .date48,#places-japan .place48):nth-of-type(5n+4) {
+  --cut58:url(media/hokuriku/edge-4.svg);
+  --rule58:url(media/hokuriku/line-4.svg);
+}
+:is(.field-japan .leaf52,.japan48 .date48,#places-japan .place48):nth-of-type(5n+5) {
+  --cut58:url(media/hokuriku/edge-5.svg);
+  --rule58:url(media/hokuriku/line-5.svg);
+}
+body #places-japan .place48[data-area] .scene48:before { right:0 }
+body #places-japan .place48[data-area] .scene48 .motif48 { right:2%; transform:none }
+body #places-japan .place48[data-area] .aperture48 {
+  mask:var(--cut58) center/100% 100% no-repeat;
+  clip-path:none;
+  transform:none;
+}
+body #places-japan .place48[data-area] .aperture48 img { transform:none; scale:1 }
+body #places-japan .place48[data-area] .scene48:after {
+  content:"";
+  position:absolute; inset:0;
+  background:var(--rule58) center/100% 100% no-repeat;
+  pointer-events:none;
+}
+:is(.field52.field-japan .leaf52,.japan48 .day46.date48) :is(.landscape52,.view48) button {
+  position:relative;
+  isolation:isolate;
+  overflow:visible;
+  aspect-ratio:auto;
+  background:none;
+  mask:none;
+  clip-path:none;
+}
+:is(.field52.field-japan .leaf52,.japan48 .day46.date48) :is(.landscape52,.view48) button img {
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:auto;
+  mask:var(--cut58) center/100% 100% no-repeat;
+  transform:none;
+  scale:1;
+  animation:none;
+}
+:is(.field52.field-japan .leaf52,.japan48 .day46.date48) :is(.landscape52,.view48) button:after {
+  content:""; pointer-events:none;
+  position:absolute; inset:0;
+  background:var(--rule58) center/100% 100% no-repeat;
+}
+.field52.field-japan .leaf52 .landscape52:after,
+.japan48[data-land=winter] .day46 .view48:after {
+  content:""; pointer-events:none;
+  position:absolute; inset:auto auto 2% -4%;
+  width:44%; height:auto; aspect-ratio:4;
+  mask:none;
+  background:url(media/hokuriku/cord.svg) center/contain no-repeat;
+  z-index:1;
+}
+.field52.field-japan .leaf52:nth-of-type(n) .landscape52 .motif48,
+.japan48[data-land=winter] .day46 .view48 .motif48 {
+  display:block; inset:auto auto 0 -4%; width:26%;
+  transform:none;
+  transition:translate .65s cubic-bezier(.2,.74,.18,1);
+}
+.field52.field-japan .leaf52 .landscape52 figcaption {
+  margin:3px 0 0 auto; max-width:64%;
+}
+.japan48[data-land=winter] .day46 .view48 :is(.water48,.seal48) { display:none }
+:is(.field-japan[data-volume52=winter],.japan48[data-land=winter]) :is(.landscape52,.view48) {margin-top:clamp(12px,2vw,26px)}
+:is(.field52.field-japan[data-volume52=winter],.japan48[data-land=winter]) :is(.leaf52,.day46):nth-of-type(n) :is(.landscape52,.view48):before {
+  content:"";
+  position:absolute; inset:-17% -9% 18% 1%;
+  width:auto; aspect-ratio:auto;
+  background:var(--scales48,url(media/print48/scales.svg)) center/72px auto;
+  mask-image:radial-gradient(ellipse closest-side at 74% 31%,#000,transparent);
+  opacity:.50;
+  z-index:-1;
+}
+/* 雪晶以單枚定錨，外緣留白，不平鋪。 */
+:is(.field-japan[data-volume52],.japan48[data-land]):is([data-volume52=winter],[data-land=winter],[data-volume52=hokkaido],[data-volume52=tohoku]) :is(.landscape52,.view48) button:before {
+  content:""; position:absolute; inset:-9% -4% -1%;
+  pointer-events:none; z-index:2;
+  background:url(media/hokuriku/indigo.svg) 98% 0/13% auto no-repeat,
+             url(media/hokuriku/ivory.svg) 87% 15%/7% auto no-repeat,
+             url(media/hokuriku/ivory.svg) 95% 24%/4% auto no-repeat;
+}
+.field-japan:is([data-volume52=hokkaido],[data-volume52=tohoku]) .landscape52:before {
+  background:var(--scales48,url(media/print48/scales.svg)) center/88px;
+}
+:is(.field52[data-volume52=winter],.japan48[data-land=winter]) :is([data-n="2"],[data-number="2"]) :is(.landscape52,.view48) button:before {
+  transform:scaleX(-1);
+}
+:is(.field52[data-volume52=winter],.japan48[data-land=winter]) :is([data-n="2"],[data-number="2"]):nth-of-type(n) :is(.landscape52,.view48) .motif48 {
+  inset:-8% -4% auto auto;
+  width:36%; aspect-ratio:1.45;
+  background:url(media/folio47/matsu.webp) right top/contain no-repeat;
+  mask-image:linear-gradient(90deg,#000 87%,transparent);
+}
+:is(.field52[data-volume52=winter],.japan48[data-land=winter]) :is([data-n="3"],[data-number="3"]) :is(.landscape52,.view48) button:before {
+  background:url(media/hokuriku/glass.svg) right top/22% auto no-repeat;
+}
+:is(.field52[data-volume52=winter],.japan48[data-land=winter]) :is([data-n="3"],[data-number="3"]):nth-of-type(n) :is(.landscape52,.view48) .motif48 {
+  background:url(media/print48/north.webp) 100% 0/200% 200% no-repeat;
+  width:23%; inset:auto auto 1% -3%;
+}
+:is(.field52[data-volume52=winter],.japan48[data-land=winter]) :is([data-n="4"],[data-number="4"]):nth-of-type(n) :is(.landscape52,.view48) .motif48 {
+  background:url(media/print48/south.webp) 0 100%/200% 200% no-repeat;
+}
+:is(.field52[data-volume52=winter],.japan48[data-land=winter]) :is([data-n="5"],[data-number="5"]):nth-of-type(n) :is(.landscape52,.view48) .motif48 {
+  width:33%; aspect-ratio:1.5;
+  background:url(media/folio47/shio.webp) left bottom/contain no-repeat;
+  mask-image:linear-gradient(90deg,transparent,#000 9% 78%,transparent);
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  .field52.field-japan .landscape52:has(button:is(:hover,:focus-visible)) .motif48 {translate:2% -6%}
+  body #places-japan .place48[data-area]:hover .aperture48 img {scale:1.035}
+}
+
+.field52.field-japan .walk52 li {
+  grid-template-columns:3.1em 1fr;
+  padding-bottom:0;
+  gap:.85em;
+  margin-bottom:14px;
+}
+.field52.field-japan .walk52 aside {
+  margin-top:19px;
+  border-top:0;
+  padding:0 0 0 17px;
+  border-left:2px solid #ae8761;
+}
+.field52.field-japan .walk52 aside b { color:#865737 }
+.field52.field-japan .kitchen52 {
+  gap:5%;
+  grid-template-columns:38% minmax(0,1fr);
+  align-items:center;
+}
+.field52.field-japan .leaf52 .kitchen52 button {
+  margin:0;
+  filter:none;
+  transform:rotate(-2deg);
+  aspect-ratio:auto;
+  position:relative;
+  padding:4px; background:#fffdf6;
+  box-shadow:1px 3px 9px #47341824;
+  border:0;
+}
+.field52.field-japan .leaf52 .kitchen52 button::before {
+  content:"";
+  position:absolute; z-index:-1; inset:14px -9px -9px 14px;
+  mask-image:linear-gradient(145deg,transparent 27%,#000 85%);
+  background:var(--tide48,url(media/print48/wave.svg)) center / 68px auto;
+  opacity:.65;
+  clip-path:none;
+}
+.field52.field-japan .leaf52:nth-of-type(n) .kitchen52 button img {
+  clip-path:none;
+  mask:none;
+}
+.field52.field-japan .kitchen52 figcaption { padding:0 }
+.field52.field-japan .kitchen52 figcaption p { margin:0 }
+.field52.field-japan .kitchen52 details:not([open]) { border:none }
+.field52.field-japan .kitchen52 summary { margin:0; padding:0 }
+.field52.field-japan .leaf52 .kitchen52 button { overflow:visible }
+.field52.field-japan .leaf52 .kitchen52 button img { object-fit:contain; height:auto; aspect-ratio:auto }
+.field52.field-japan .leaf52 .kitchen52 button:hover img { scale:1.025 }
+.field52.field-japan .leaf52 .kitchen52 button::after { content:none }
+.field52.field-japan .leaf52:nth-of-type(even) .kitchen52 { grid-template-columns:minmax(0,1fr) 38% }
+.field52.field-japan .leaf52:nth-of-type(even) .kitchen52 button { order:2 }
+.field52.field-japan .kitchen52 details {
+  padding:0;
+  margin:3px 0 0;
+  font-size:14px;
+  overflow-wrap:anywhere;
+}
+.field52.field-japan .kitchen52 summary {
+  display:flex;
+  gap:.5em;
+  align-items:center;
+  min-height:36px;
+  list-style:none;
+}
+.field52.field-japan .kitchen52 summary::after { content:"＋"; font-size:16px }
+.field52.field-japan .kitchen52 details[open] summary::after { content:"－" }
+.field52.field-japan .kitchen52 summary::-webkit-details-marker { display:none }
+.field52.field-japan .menu52 {
+  margin-top:22px;
+  padding:15px 0;
+  gap:1.6em;
+}
+.field52.field-japan .menu52 div { gap:.65em }
+@media (min-width:921px) {
+  .field52.field-japan .sheet52 { grid-template-rows:auto auto auto; align-content:start }
+  .field52.field-japan .title52 { align-self:end }
+  .field52.field-japan .sheet52 .title52 h4 { margin-block:8px; line-height:1.4 }
+  .field52.field-japan .walk52 ol { margin-top:16px }
+}
+@media (max-width:920px) {
+  .field52.field-japan .sheet52 { gap:16px; padding-top:26px }
+  .field52.field-japan .album52 { align-self:start }
+  .field52.field-japan .menu52 { gap:10px 15px; margin-top:4px }
+  .field52.field-japan .kitchen52 { margin-top:10px }
+  .field52.field-japan .kitchen52 details { margin-top:0 }
+  .field52.field-japan .kitchen52 summary { min-height:44px }
+  .field52.field-japan .landscape52 figcaption { margin-left:0 }
+}
+@media(max-width:560px) {
+  body #places-japan .place48[data-area]:nth-of-type(n) { height:max(214px,64vw) }
+  .field52.field-japan .menu52 { grid-template-columns:1fr 1fr }
+}
+
+
+/* 每個停靠位置都以完整地區為單位。 */
+body #places-japan.paint47 {
+  width:85%;
+  margin-inline:auto;
+  padding-inline:0;
+  scroll-padding-inline:0;
+  scrollbar-width:none;
+}
+body #places-japan.paint47::-webkit-scrollbar { display:none }
+body #places-japan .place48[data-area]:nth-of-type(n) {
+  flex-basis:calc((100% - 4.8vw) / 3);
+  scroll-snap-stop:normal;
+}
+@media (max-width:1040px) {
+  body #places-japan .place48[data-area]:nth-of-type(n) {
+    flex-basis:calc((100% - 2.4vw) / 2);
+  }
+}
+@media (max-width:760px) {
+  body #places-japan.paint47 { gap:6vw; width:89% }
+  body #places-japan .place48[data-area]:nth-of-type(n) {
+    flex-basis:100%;
+    height:clamp(243px,71vw,385px);
+  }
+}
+
+body #plan-japan .choice47 header>img {
+  mask:url(media/hokuriku/edge-2.svg) center/100% 100% no-repeat;
+}
+@media(min-width:761px) {
+  body #plan-japan .choice47 header>img { width:46%; right:6%; height:92%; top:4% }
+}
+body #plan-japan .choice47 header:before {
+  display:block;
+  background:url(media/print48/wave.svg) center / 120px;
+  opacity:.29;
+  mask-image:radial-gradient(ellipse farthest-side at bottom right,#000,transparent);
+  inset:auto 0 0 auto;
+  width:64%; height:70%;
+  z-index:-2;
+}
+.field52.field-japan .leaf52 .kitchen52 button {align-self:start; margin-top:6%}
+.field52.field-japan .kitchen52 {margin-top:clamp(15px,1.5vw,25px)}
+.field52.field-japan .leaf52:nth-of-type(even) .kitchen52 button {transform:rotate(2deg)}
+
+.japan48 .day46.date48 .sight48 .food48 button {
+  aspect-ratio:auto;
+  margin:0;
+  mask:none;
+  border:4px solid #fffdf6;
+  box-shadow:1px 4px 10px #30281029;
+  transform:rotate(-2deg);
+}
+.japan48 .day46.date48 .food48 button img { height:auto; scale:1 }
+.japan48 .day46.date48 .food48 {margin-top:20px; margin-left:0}
+.field52.field-japan:is([data-volume52=hokkaido],[data-volume52=tohoku]) .leaf52:nth-of-type(n) .landscape52:before {
+  mask-image:radial-gradient(ellipse closest-side,#000,transparent);
+}
+.field52.field-japan:is([data-volume52=hokkaido],[data-volume52=tohoku]) .landscape52 {margin-top:14px}
+.field52.field-japan[data-volume52=winter] .leaf52:nth-of-type(n)::before {
+  background:var(--local58) right bottom/100% 100% no-repeat;
+  width:clamp(350px,48vw,820px); height:auto; aspect-ratio:1.92;
+  opacity:.24;
+  mask-image:radial-gradient(ellipse closest-side at 55% 61%,#000,transparent);
+}
+.field52.field-japan[data-volume52=winter] .leaf52 .sheet52:after {
+  content:""; position:absolute;
+  inset:auto 0 0 0; height:32%; z-index:-1;
+  background:url(media/print48/wave.svg) center/104px;
+  opacity:.19; mask-image:linear-gradient(transparent,#000);
+}
+#winter-day-1 { --local58:url(media/hokuriku/yukitsuri.svg) }
+#winter-day-2 { --local58:url(media/hokuriku/ridge.svg) }
+#winter-day-3 { --local58:url(media/hokuriku/cedar.svg) }
+#winter-day-4 { --local58:url(media/hokuriku/shoji.svg) }
+#winter-day-5 { --local58:url(media/hokuriku/lake.svg) }

@@ -135,3 +135,118 @@ body #donki46 button:disabled{cursor:progress}
 #donki46 #dk-dialogue:has(#dk-handoff:not([hidden])) #dk-thread{max-height:100px}
 #donki46 #dk-handoff #dk-draft{line-height:1.6;min-height:125px;max-height:23dvh}
 #donki46 #dk-review{display:block;margin:4px auto 0;padding:9px 14px;min-height:44px;font:500 14px/1.5 var(--tc);color:#17413f;text-decoration:underline;text-underline-offset:4px}
+
+/* Donki • 旅程對話 */
+#donki46.guided58 :is(#dk-start,#dk-dialogue){display:none!important}
+#donki46 #dk-start:not([hidden]){display:flex;flex-direction:column}
+#donki46 #dk-start .write51{order:10}
+#donki46:not(.typing51) #dk-start .dk-welcome{font:500 16px/1.7 var(--tc);letter-spacing:.015em;margin:0 10% 14px 0;background:#f0ecdf;border-radius:3px 18px 18px 18px;padding:12px 16px;width:fit-content}
+#donki46:not(.typing51) #dk-start .dk-topics{align-items:end;gap:8px;margin:4px 0}
+#donki46:not(.typing51) #dk-start .dk-topics button{width:auto;min-height:44px;border:1px solid #98b2a7;background:#f5f9f5;border-radius:19px 19px 3px;padding:8px 17px;gap:9px}
+#donki46 #dk-start .dk-topics button svg:not(.ic){height:18px;width:18px}
+#donki46 #dk-start .dk-topics button .ic{display:none}
+#donki46 #dk-start .dk-topics button span{font-size:15px;letter-spacing:.03em}
+#donki46.guided58 .dk-wrap{padding:0 19px 14px}
+#donki46 #dk-talk .talk-bar{display:flex;align-items:center;justify-content:space-between;font-size:14px;margin:0;gap:4px}
+#donki46 .talk-bar button,#donki46 .talk-return{color:#8e4729;min-height:44px;padding:0 3px;font-size:14px}
+#donki46 .talk-bar button:disabled{visibility:hidden}
+#donki46 .talk-log{margin:0 -19px 14px;padding:15px 17px 10px;background:#f1eee5;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;height:clamp(148px,calc(var(--dk-space,100dvh) - 455px),305px)}
+#donki46 .talk-log .words51{overflow-wrap:anywhere;min-width:0}
+#donki46 .talk-log .words51 p{font-size:15px;line-height:1.65;white-space:pre-wrap}
+#donki46 .talk-log .bubble-in51 .words51{background:#fffefa}
+#donki46 .talk-replies{margin:0}
+#donki46 .talk-buttons{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#donki46 .talk-answer{padding:9px 15px;min-height:44px;border-radius:19px 19px 3px;background:#f5f9f5;border:1px solid #98b2a7;font:500 15px/1.45 var(--tc);color:#15453d;transition:background .2s}
+#donki46 .write-answer{color:#904522;border-color:#c7a78b;background:#fffdf7}
+#donki46 .talk-write{display:flex;gap:8px;align-items:center;padding:5px;border:1px solid #8ba699;border-radius:17px;background:white}
+#donki46 .talk-write:focus-within{border-color:#17443e}
+#donki46 .talk-write :is(input,textarea){display:block;flex:1;min-width:0;width:100%;font:400 16px/1.5 var(--tc);color:#143d39;border:0;background:transparent;outline:none;resize:none;padding:8px;min-height:42px;box-shadow:none}
+#donki46 .talk-write button{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:#13463d;color:white}
+#donki46 .talk-context{font:500 14px/1.55 var(--tc);text-align:center;color:#835235;padding:0 0 8px;overflow-wrap:anywhere}
+#donki46 .talk-quote{font-size:14px;line-height:1.6;color:#31514a;border-left:2px solid #c6a171;padding:6px 12px;margin:0 0 6px 40px;white-space:pre-wrap;overflow-wrap:anywhere}
+#donki46 .talk-row{width:100%;display:grid;grid-template-columns:4.4em minmax(0,1fr) auto;text-align:left;padding:8px 0;gap:7px;align-items:center;min-height:44px;border-bottom:1px solid #778c833a;font-size:14px}
+#donki46 .talk-row span {color:#48635c}
+#donki46 .talk-row b {font-weight:500;font-size:15px;overflow-wrap:anywhere;white-space:pre-wrap}
+#donki46 .talk-row i {font-style:normal;color:#954523;font-size:13px}
+#donki46 .talk-confirm{display:block;width:100%;min-height:48px;background:#15433e;border-radius:6px;color:white;font-size:16px;letter-spacing:.045em}
+#donki46 .talk-note{font-size:13px;line-height:1.6;color:#51635f;margin:0 0 9px}
+#donki46 .talk-buttons .talk-answer:is(:active,:focus-visible),#donki46:not(.typing51) #dk-start .dk-topics button:hover,#donki46 .talk-buttons .talk-answer:hover {background:#e4ede5;color:#103732}
+#donki46.guided58 .dk-contact{margin-top:13px}
+#donki46 #dk-talk[data-step=review] .talk-log{height:auto;max-height:clamp(192px,calc(var(--dk-space,100dvh) - 379px),480px)}
+@media(max-width:760px){
+ #donki46 .talk-log{height:clamp(120px,calc(var(--dk-space,100dvh) - 410px - env(safe-area-inset-bottom)),350px)}
+ #donki46 .talk-answer{padding:9px 12px}
+ #donki46 .talk-bar span{font-size:13px}
+ #donki46 .talk-bar button{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){#donki46 .bubble-in51:last-child .words51{animation:none}}
+#donki46 #dk-talk:not([data-step=review]) .talk-log{max-height:clamp(120px,calc(var(--dk-space,100dvh) - 442px),336px);height:auto}
+#donki46 #dk-talk[data-step=count] .talk-buttons:not([hidden]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#donki46 #dk-talk[data-step=count] .talk-buttons button{padding:7px 4px}
+#donki46 #dk-talk[data-step=count] .write-answer{grid-column:span 2}
+#donki46 .talk-log:focus{outline-offset:-2px}
+#donki46 .talk-log:focus:not(:focus-visible){outline:none}
+#donki46 .talk-log .bubble-in51:last-child{margin-bottom:4px}
+@media(max-width:760px){
+ #donki46 #dk-talk:not([data-step=review]) .talk-log{max-height:clamp(110px,calc(var(--dk-space,100dvh) - 407px - env(safe-area-inset-bottom)),342px)}
+}
+@media(max-height:620px){
+ #donki46.guided58 .dk-contact{margin-top:6px}
+ #donki46.guided58 .talk-log{margin-bottom:8px}
+}
+#donki46 .talk-note:empty {display:none}
+#donki46 .talk-note[role=alert] {color:#963d22}
+/* Donki 聯絡捷徑 */
+#donki46::backdrop{background:rgba(8,26,26,.14);backdrop-filter:none}
+#donki46 .dk-mast{position:sticky;top:0;z-index:6;color:#fffaf0}
+#donki46 .dk-mast .donki-title {padding-right:110px}
+#donki46 .dk-tools{position:absolute;top:50%;right:14px;transform:translateY(-50%);display:flex;align-items:center;gap:3px}
+#donki46 .dk-tools>a{
+ display:grid;place-items:center;width:44px;height:44px;min-height:44px;border:0;border-radius:50%;
+ background:transparent;margin:0;padding:0;text-decoration:none;color:#fffaf0;
+ transition:background-color .18s ease,color .18s ease
+}
+#donki46 .dk-tools>a svg{width:30px;height:30px;display:block}
+#donki46 .dk-tools .dk-tel svg{width:27px;height:27px}
+#donki46 .dk-tools>a:is(:active,[aria-expanded=true]){background:#fff3}
+#donki46 .dk-tools>a:focus-visible{outline:2px solid #fae4b9;outline-offset:-1px}
+#donki46 .dk-tools>section {
+ position:absolute;right:0;top:calc(100% + 13px);display:flex;align-items:center;gap:13px;
+ background:#fffdf7;color:#103f3b;box-shadow:0 6px 24px #17302f2e,0 1px 4px #17302f12;
+ width:max-content;max-width:calc(100vw - 32px);border:1px solid #163c3c22;border-radius:13px;
+ padding:13px 16px;font:400 14px/1.6 var(--tc)
+}
+#donki46 .dk-tools>section:before{content:"";position:absolute;right:16px;top:-6px;width:12px;height:12px;background:#fffdf7;transform:rotate(45deg)}
+#donki46 .dk-tools #dk-scan58:before{right:63px}
+#donki46 .dk-tools .dk-qr{display:block;width:112px;border:0;padding:0}
+#donki46 .dk-tools b{font-size:16px;font-weight:600;letter-spacing:.02em}
+#donki46 .dk-tools #dk-call58 b{font-size:19px;font-variant-numeric:tabular-nums;user-select:text}
+#donki46 .dk-tools p{font-size:13px;letter-spacing:.01em;color:#556861}
+#donki46 .dk-tools .dk-copy,#donki46 .dk-tools .dk-open-line{
+ display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border-radius:7px;background:#e5eee7;color:#10493e;font-size:14px
+}
+#donki46 .dk-tools .dk-open-line{margin-top:6px}
+#donki46 .dk-mast .dk-collapse{position:absolute;top:15px;left:14px;width:1px;height:1px;padding:0;clip-path:inset(50%);overflow:hidden;white-space:nowrap;pointer-events:none}
+#donki46 .dk-mast .dk-collapse:focus-visible{clip-path:none;background:#fffaf0;color:#123c3b;height:46px;width:100px;border-radius:7px;pointer-events:auto}
+#donki46 .dk-wrap #dk-policy{
+ display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 -5px;padding:0;
+ color:#596862;line-height:1.5;letter-spacing:.01em;font-size:12px
+}
+#donki46 #dk-policy a{display:inline-flex;align-items:center;color:#375850;min-height:30px;text-decoration:none}
+#donki46 #dk-policy a:before{content:"";width:1px;height:11px;background:#a5b6ab;margin-right:10px}
+@media(hover:hover){
+ #donki46 .dk-tools>a:hover{background:#fff2}
+ #donki46 .dk-tools :is(.dk-copy,.dk-open-line):hover{background:#d7e6db}
+ #donki46 #dk-policy a:hover{text-decoration:underline;text-underline-offset:3px}
+}
+@media(max-width:760px){
+ body dialog#donki46.floating47{max-height:calc(var(--dk-space,100dvh) - 52px)}
+ #donki46::backdrop{background:#07191955}
+ #donki46 .dk-tools{right:10px}
+}
+@media(max-width:360px){
+ #donki46 .dk-mast .donki-title{gap:9px;padding-left:14px;padding-right:99px}
+ #donki46 .dk-mast .donki-title p{letter-spacing:.04em}
+ #donki46 .dk-tools{right:5px}
+ #donki46 .dk-tools>section{padding:10px;gap:9px}
+}
