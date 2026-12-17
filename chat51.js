@@ -25,7 +25,7 @@
  function add(text,guest=false){
    const line=node('div',guest?'bubble-out51':'bubble-in51');
    if(!guest){
-     const pic=node('img','portrait51');pic.alt='';pic.src='media/donki49/face.webp';
+     const pic=node('img','portrait51');pic.alt='';pic.src='/media/donki49/face.webp';
      line.append(pic);
    }
    const content=node('div','words51');

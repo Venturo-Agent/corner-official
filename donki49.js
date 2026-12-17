@@ -72,7 +72,7 @@
  function line(text,guest=false){
    const el=make('div',guest?'bubble-out51':'bubble-in51');
    if(!guest){
-     const img=make('img','portrait51');img.alt='';img.src='media/donki49/face.webp';el.append(img);
+     const img=make('img','portrait51');img.alt='';img.src='/media/donki49/face.webp';el.append(img);
    }
    const body=make('div','words51');body.append(make('p','',text));el.append(body);log.append(el);
  }

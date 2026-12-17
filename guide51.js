@@ -1,7 +1,7 @@
 'use strict';
 (()=>{
  let catalog;
- const load=()=>catalog ||= fetch('media/guide51/catalog.json?v=58',{credentials:'omit'}).then(res=>{
+ const load=()=>catalog ||= fetch('/media/guide51/catalog.json?v=58',{credentials:'omit'}).then(res=>{
    if(!res.ok)throw new Error('資料暫時無法讀取');
    return res.json();
  }).catch(e=>{catalog=null;throw e});
